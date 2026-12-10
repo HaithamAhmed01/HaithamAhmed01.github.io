@@ -428,7 +428,7 @@ const reopen = () => (opened === "@contact" ? openContact() : openProject(opened
 function closeProject() { opened = null; document.activeElement?.blur(); modal.classList.remove("on"); modal.setAttribute("aria-hidden", "true"); document.documentElement.style.overflow = ""; }
 $("modalX").onclick = closeProject;
 addEventListener("keydown", (e) => { if (e.key === "Escape") closeProject(); if (e.key === "Enter" && e.target.dataset?.open) openProject(e.target.dataset.open); });
-document.addEventListener("click", (e) => { const c = e.target.closest('.btn[href="#contact"]'); if (c) { e.preventDefault(); return openContact(); } const t = e.target.closest("[data-open]"); if (t) openProject(t.dataset.open); else if (e.target.matches(".shots img")) window.open(e.target.src, "_blank", "noopener"); });
+document.addEventListener("click", (e) => { const c = e.target.closest('.btn[href="#contact"]'); if (c) { e.preventDefault(); return openContact(); } const t = e.target.closest("[data-open]"); if (t) openProject(t.dataset.open); else if (e.target.matches(".shots img") && matchMedia("(hover: hover)").matches) window.open(e.target.src, "_blank", "noopener"); });
 
 /* contact form */
 async function sendForm(e) {

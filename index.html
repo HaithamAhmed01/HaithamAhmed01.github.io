@@ -129,10 +129,12 @@
 
   @media (max-width: 900px) {
     .wrap { grid-template-columns: 1fr; gap: 0; } .side { position: static; height: auto; padding-bottom: 32px; } nav { display: none; } .acts { margin-top: 26px; }
+    .rot { font-size: 15px; } .fan { width: 44%; } .v2 { gap: 12px; }
     main { padding-top: 0; } h2 { display: block; } .item { grid-template-columns: 1fr; gap: 6px; padding: 18px; margin: 0 -18px; } .grid, .end .inner, .modal .cols { grid-template-columns: 1fr; } .wide .cover img:nth-child(n+3) { display: none; } .wide .cover img { width: 40%; } .wide .cover img:nth-child(2) { left: 52%; } .wide .cover, .cover { height: 200px; } .shots img { height: 56vh; } .fan { width: 52%; } .nums { grid-template-columns: 1fr 1fr; }
     .list:hover .item:not(:hover) { opacity: 1; } .spot { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .pre { display: none; } }
+  @media (max-width: 370px) { .rot { font-size: 13px; } .v2 { padding: 0 14px; } }
 </style>
 </head>
 <body>

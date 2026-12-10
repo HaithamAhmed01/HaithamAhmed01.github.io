@@ -41,7 +41,8 @@
   .live { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #6ee7b7; margin-bottom: 18px; }
   .live i { width: 8px; height: 8px; border-radius: 50%; background: #6ee7b7; animation: pulse 1.8s infinite; }
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(110,231,183,.5); } 70%, 100% { box-shadow: 0 0 0 8px rgba(110,231,183,0); } }
-  h1 { display: flex; gap: .26em; white-space: nowrap; color: var(--ink); font-size: clamp(34px, 4vw, 54px); line-height: 1.1; letter-spacing: -.035em; font-weight: 700; }
+  [dir="rtl"] h1 { justify-content: flex-end; }
+  h1 { direction: ltr; display: flex; gap: .26em; white-space: nowrap; color: var(--ink); font-size: clamp(34px, 4vw, 54px); line-height: 1.1; letter-spacing: -.035em; font-weight: 700; }
   .role { color: var(--ink); font-size: clamp(17px, 1.6vw, 22px); margin-top: 12px; font-weight: 500; }
   .tag { max-width: 22em; margin-top: 14px; }
   .line { overflow: hidden; display: block; } .line > span { display: block; animation: rise .9s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--d, 0) * 90ms + 1.5s); }

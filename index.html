@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haitham Ahmed · Senior Flutter Developer</title>
+<meta name="description" content="Haitham Ahmed, Senior Flutter Developer. 5 years building iOS and Android apps for the Saudi market.">
+<meta property="og:title" content="Haitham Ahmed · Senior Flutter Developer">
+<meta property="og:description" content="5 years building iOS and Android apps for the Saudi market.">
+<meta property="og:image" content="assets/daar-1.jpg">
+<style>
+  :root { --bg: #0e1422; --ink: #e6e9f2; --body: #97a1b8; --dim: #64708a; --line: rgba(148,163,184,.14); --a: #9aa8ff; --card: rgba(148,163,184,.06); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--body); font-family: Inter, -apple-system, "Segoe UI", Roboto, "SF Arabic", "Geeza Pro", Tahoma, sans-serif; font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--a); color: #0e1422; }
+  /* light that follows the pointer */
+  .spot { position: fixed; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(600px circle at var(--mx, 30%) var(--my, 20%), rgba(120,140,255,.10), transparent 70%); }
+
+  /* preloader: a greeting, then the curtain lifts */
+  .pre { position: fixed; inset: 0; z-index: 50; background: #08090d; display: grid; place-items: center; color: #fff; font-size: clamp(28px, 4vw, 52px); transition: translate .9s cubic-bezier(.76, 0, .24, 1), border-radius .9s; }
+  .pre.up { translate: 0 -100%; border-radius: 0 0 50% 50% / 0 0 18% 18%; }
+  .swap { position: fixed; inset: 0; z-index: 60; background: #08090d; display: grid; place-items: center; color: #fff; font-size: clamp(34px, 6vw, 84px); font-weight: 500; letter-spacing: -.03em; translate: 0 100%; border-radius: 50% 50% 0 0 / 18% 18% 0 0; visibility: hidden; }
+  .swap.in { visibility: visible; translate: 0 0; border-radius: 0; transition: translate .7s cubic-bezier(.76, 0, .24, 1), border-radius .7s; }
+  .swap.in.out { translate: 0 -100%; border-radius: 0 0 50% 50% / 0 0 18% 18%; }
+  .swap span { opacity: 0; translate: 0 40px; } .swap.in span { opacity: 1; translate: 0 0; transition: opacity .45s .25s, translate .6s .25s cubic-bezier(.2, .8, .2, 1); } .swap.in.out span { opacity: 0; translate: 0 -40px; transition: opacity .3s, translate .5s; }
+  .pre span::before { content: ""; display: inline-block; width: .28em; height: .28em; border-radius: 50%; background: #fff; margin-inline-end: .4em; vertical-align: middle; }
+
+  .wrap { position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 80px); }
+  .side { position: sticky; top: 0; height: 100dvh; padding: clamp(40px, 9vh, 96px) 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .live { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #6ee7b7; margin-bottom: 18px; }
+  .live i { width: 8px; height: 8px; border-radius: 50%; background: #6ee7b7; animation: pulse 1.8s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(110,231,183,.5); } 70%, 100% { box-shadow: 0 0 0 8px rgba(110,231,183,0); } }
+  h1 { color: var(--ink); font-size: clamp(38px, 4.6vw, 62px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; }
+  .role { color: var(--ink); font-size: clamp(17px, 1.6vw, 22px); margin-top: 12px; font-weight: 500; }
+  .tag { max-width: 22em; margin-top: 14px; }
+  .line { overflow: hidden; display: block; } .line > span { display: block; animation: rise .9s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--d, 0) * 90ms + 1.5s); }
+  @keyframes rise { from { translate: 0 110%; } }
+  nav { display: grid; gap: 4px; margin: 34px 0; }
+  nav a { display: flex; align-items: center; gap: 14px; padding: 7px 0; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); transition: color .25s; width: max-content; }
+  nav a::before { content: ""; width: 32px; height: 1px; background: currentColor; transition: width .25s; }
+  nav a:hover, nav a.on { color: var(--ink); } nav a:hover::before, nav a.on::before { width: 64px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 40px; padding: 10px 18px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: background .25s, border-color .25s, color .25s, translate .35s cubic-bezier(.2, .8, .2, 1); will-change: translate; }
+  .btn:hover { border-color: var(--a); color: #fff; } .btn.main { background: var(--a); border-color: var(--a); color: #0e1422; font-weight: 600; } .btn.main:hover { background: #fff; border-color: #fff; color: #0e1422; }
+  .btn.ghost { border: 0; background: none; padding: 10px 8px; color: var(--body); } .btn.ghost:hover { color: var(--ink); }
+
+  main { padding: clamp(40px, 9vh, 96px) 0 40px; min-width: 0; }
+  section { padding-bottom: clamp(64px, 10vh, 120px); scroll-margin-top: clamp(40px, 9vh, 96px); }
+  h2 { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); margin-bottom: 22px; display: none; }
+  section p + p { margin-top: 14px; } section p b, .item li b { color: var(--ink); font-weight: 500; }
+
+  /* hero stage */
+  .stage { cursor: pointer; height: clamp(220px, 34vh, 320px); border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(154,168,255,.10), rgba(148,163,184,.03)); overflow: hidden; position: relative; margin-bottom: 36px; }
+  .stage > div { position: absolute; inset: 0; display: flex; }
+  .v2 { align-items: center; justify-content: space-between; padding: 0 clamp(18px, 4vw, 48px); gap: 20px; }
+  .v2 > div:first-child { flex: 1; min-width: 0; }
+  .rot { height: 2.6em; overflow: hidden; font-size: clamp(17px, 2vw, 27px); font-weight: 600; color: var(--ink); letter-spacing: -.02em; } .rot span { display: flex; align-items: flex-end; overflow: hidden; height: 2.6em; line-height: 1.3em; text-wrap: balance; animation: roll 10s cubic-bezier(.7, 0, .2, 1) infinite; }
+  @keyframes roll { 0%, 20% { translate: 0 0; } 25%, 45% { translate: 0 -100%; } 50%, 70% { translate: 0 -200%; } 75%, 95% { translate: 0 -300%; } 100% { translate: 0 -400%; } }
+  .v2 small { display: block; margin-top: 8px; font-size: 13px; color: var(--dim); } .v2 .go { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 600; color: var(--a); }
+  .fan { flex: none; position: relative; width: 48%; height: 100%; }
+  .fan img { position: absolute; width: 43%; border-radius: 12px; box-shadow: 0 24px 40px -18px #000, 0 0 0 1px rgba(255,255,255,.08); animation: float 5s ease-in-out infinite alternate; transition: scale .4s cubic-bezier(.2, .8, .2, 1); }
+  .fan img:nth-child(1) { left: 0; top: 24%; rotate: -7deg; } .fan img:nth-child(2) { left: 28.5%; top: 9%; z-index: 2; animation-delay: -1.6s; } .fan img:nth-child(3) { left: 57%; top: 24%; rotate: 7deg; animation-delay: -3.2s; }
+  @keyframes float { to { translate: 0 -10px; } }
+  .stage:hover .fan img { scale: 1.04; }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 30px; } .nums div { border-top: 1px solid var(--line); padding-top: 12px; }
+  .nums b { display: block; color: var(--ink); font-size: clamp(24px, 2.6vw, 36px); letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; } .nums span { font-size: 12.5px; line-height: 1.35; display: block; margin-top: 4px; }
+
+  /* experience */
+  .list:hover .item:not(:hover) { opacity: .45; }
+  .item { display: grid; grid-template-columns: 132px 1fr; gap: 18px; padding: 22px; margin: 0 -22px; border-radius: 16px; border: 1px solid transparent; transition: opacity .25s, background .25s, border-color .25s; }
+  .item:hover { background: var(--card); border-color: var(--line); }
+  .when { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); padding-top: 4px; }
+  .item h3 { color: var(--ink); font-size: 16.5px; font-weight: 600; line-height: 1.35; } .item h3 em { font-style: normal; color: var(--a); } .item .where { font-size: 13px; color: var(--dim); }
+  .item ul { margin-top: 10px; display: grid; gap: 7px; } .item li { list-style: none; font-size: 14.5px; line-height: 1.55; padding-inline-start: 16px; position: relative; } .item li::before { content: ""; position: absolute; inset-inline-start: 0; top: .7em; width: 6px; height: 1px; background: var(--dim); }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; } .chips i { font-style: normal; font-size: 12px; font-weight: 500; color: var(--a); background: rgba(154,168,255,.10); border-radius: 20px; padding: 3px 11px; }
+  .more { display: inline-flex; gap: 8px; margin-top: 26px; color: var(--ink); font-weight: 600; border-bottom: 1px solid transparent; transition: border-color .2s, gap .2s; } .more:hover { border-color: var(--a); gap: 12px; }
+
+  /* projects */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .proj { border: 1px solid var(--line); border-radius: 18px; background: var(--card); padding: 14px 14px 18px; cursor: pointer; transition: translate .35s cubic-bezier(.2, .8, .2, 1), border-color .25s; } .proj:hover { translate: 0 -5px; border-color: var(--a); }
+  .proj.wide { grid-column: 1 / -1; }
+  .cover { position: relative; height: 210px; border-radius: 12px; overflow: hidden; background: linear-gradient(140deg, rgba(154,168,255,.20), rgba(154,168,255,.03)); margin-bottom: 14px; }
+  .cover img { position: absolute; top: 14%; width: 40%; border-radius: 10px; box-shadow: 0 18px 30px -14px #000; transition: translate .5s cubic-bezier(.2, .8, .2, 1), rotate .5s; }
+  .cover img:nth-child(1) { left: 8%; rotate: -5deg; } .cover img:nth-child(2) { left: 52%; top: 24%; rotate: 5deg; }
+  .wide .cover { height: 250px; } .wide .cover img { width: 21%; } .wide .cover img:nth-child(1) { left: 3%; } .wide .cover img:nth-child(2) { left: 27%; } .wide .cover img:nth-child(3) { left: 51.5%; top: 14%; rotate: -4deg; } .wide .cover img:nth-child(4) { left: 76%; top: 24%; rotate: 5deg; }
+  .proj:hover .cover img { translate: 0 -12px; rotate: 0deg; }
+  .cover.land img:nth-child(1) { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center; rotate: 0deg; border-radius: 0; box-shadow: none; transition: scale .6s cubic-bezier(.2, .8, .2, 1); }
+  .proj:hover .cover.land img { translate: 0 0; scale: 1.06; }
+  .proj .head .mono { width: 42px; height: 42px; border-radius: 10px; flex: none; display: grid; place-items: center; background: rgba(154,168,255,.14); color: var(--ink); font-weight: 700; font-size: 18px; }
+  .sep { grid-column: 1 / -1; margin-top: 26px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+  .proj .head { display: flex; align-items: center; gap: 12px; } .proj .head img { width: 42px; height: 42px; border-radius: 10px; flex: none; } .proj .head span { margin-inline-start: auto; color: var(--dim); transition: color .2s, translate .2s; } .proj:hover .head span { color: var(--a); translate: 0 -3px; }
+  .proj h3 { color: var(--ink); font-size: 17px; line-height: 1.2; } .proj .stat { color: var(--a); font-weight: 600; font-size: 13px; } .proj p { font-size: 14px; line-height: 1.5; margin-top: 10px; }
+  .chips i[data-open] { cursor: pointer; transition: background .2s, color .2s; } .chips i[data-open]:hover { background: var(--a); color: #0e1422; }
+
+  /* project detail: slides up over the page */
+  .modal { position: fixed; inset: 0; z-index: 40; background: #08090d; translate: 0 102%; border-radius: 40px 40px 0 0; transition: translate .75s cubic-bezier(.76, 0, .24, 1), border-radius .75s; overflow-y: auto; overscroll-behavior: contain; visibility: hidden; }
+  .modal.on { translate: 0 0; border-radius: 0; visibility: visible; } .modal:not(.on) { transition: translate .6s cubic-bezier(.76, 0, .24, 1), border-radius .6s, visibility 0s .6s; }
+  .modal .box { max-width: 1240px; margin: 0 auto; padding: clamp(64px, 10vh, 100px) clamp(20px, 5vw, 72px) 60px; }
+  .modal .x { position: fixed; top: 18px; inset-inline-end: 18px; z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: #151821; color: #fff; font-size: 17px; cursor: pointer; }
+  .modal .top { display: flex; align-items: center; gap: 18px; } .modal .top img { width: clamp(56px, 7vw, 84px); border-radius: 22%; }
+  .modal h2 { display: block; font-size: clamp(36px, 6vw, 80px); letter-spacing: -.04em; text-transform: none; line-height: 1; font-weight: 500; color: #fff; margin: 0; }
+  .modal .sub { color: var(--a); font-weight: 600; font-size: 14px; margin-top: 6px; }
+  .modal .cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px); margin-top: 34px; }
+  .modal .lead { font-size: clamp(17px, 1.7vw, 21px); color: var(--ink); line-height: 1.5; }
+  .modal h4 { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 30px 0 12px; } .modal .cols > div > h4:first-child { margin-top: 0; }
+  .modal ul { display: grid; gap: 10px; } .modal li { list-style: none; padding-top: 10px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.55; }
+  .shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; padding: 34px 0 18px; margin-top: 10px; scrollbar-width: thin; scrollbar-color: #2a2f3d transparent; }
+  .shots img { flex: none; height: min(62vh, 560px); border-radius: 18px; scroll-snap-align: start; cursor: zoom-in; opacity: 0; translate: 0 30px; transition: opacity .6s, translate .6s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i) * 70ms + 450ms); }
+  .modal.on .shots img { opacity: 1; translate: 0 0; }
+  .ct h2 { font-size: clamp(44px, 8vw, 120px); margin-bottom: 26px; } .ct h2 .ln { display: block; overflow: hidden; padding-bottom: .08em; }
+  .ct h2 .ln span { display: block; translate: 0 115%; transition: translate .9s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i) * 110ms + 380ms); } .modal.on .ct h2 .ln span { translate: 0 0; }
+  .ct .up { opacity: 0; translate: 0 26px; transition: opacity .6s, translate .7s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i) * 80ms + 650ms); } .modal.on .ct .up { opacity: 1; translate: 0 0; }
+  .ct .lead { max-width: 30em; } .ct .cols { margin-top: 36px; align-items: start; }
+  .credit { font-size: 12px; color: var(--dim); }
+  .skills { display: grid; gap: 18px; } .skills h3 { color: var(--ink); font-size: 14px; font-weight: 600; }
+
+  /* closing block, full width */
+  .end { position: relative; z-index: 2; background: #08090d; border-radius: 40px 40px 0 0; padding: clamp(56px, 10vh, 120px) clamp(20px, 5vw, 72px) 90px; overflow: hidden; }
+  .end .inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+  .end h2 { display: block; font-size: clamp(40px, 6vw, 88px); letter-spacing: -.04em; text-transform: none; line-height: 1; font-weight: 500; color: #fff; margin-bottom: 20px; }
+  .end .acts { margin-top: 26px; }
+  form { display: grid; gap: 12px; } form input, form textarea { font: inherit; font-size: 15px; color: var(--ink); background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px; width: 100%; outline: none; transition: border-color .2s, background .2s; }
+  form input:focus, form textarea:focus { border-color: var(--a); background: rgba(154,168,255,.08); } form textarea { min-height: 120px; resize: vertical; } form .btn { justify-self: start; } .status { font-size: 13px; min-height: 1.4em; } .status.ok { color: #6ee7b7; }
+  .foot { max-width: 1240px; margin: 60px auto 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--dim); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  .js .rv { opacity: 0; translate: 0 26px; transition: opacity .8s, translate .8s cubic-bezier(.2, .8, .2, 1); } .js .rv.in { opacity: 1; translate: 0 0; }
+
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: 1fr; gap: 0; } .side { position: static; height: auto; padding-bottom: 32px; } nav { display: none; } .acts { margin-top: 26px; }
+    main { padding-top: 0; } h2 { display: block; } .item { grid-template-columns: 1fr; gap: 6px; padding: 18px; margin: 0 -18px; } .grid, .end .inner, .modal .cols { grid-template-columns: 1fr; } .wide .cover img:nth-child(n+3) { display: none; } .wide .cover img { width: 40%; } .wide .cover img:nth-child(2) { left: 52%; } .wide .cover, .cover { height: 200px; } .shots img { height: 56vh; } .fan { width: 52%; } .nums { grid-template-columns: 1fr 1fr; }
+    .list:hover .item:not(:hover) { opacity: 1; } .spot { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .pre { display: none; } }
+</style>
+</head>
+<body>
+<div class="pre" id="pre"><span id="preWord">Hello</span></div>
+<div class="spot" id="spot"></div>
+<div class="swap" id="swap"><span id="swapWord"></span></div>
+
+<div class="wrap">
+  <header class="side">
+    <div>
+      <span class="live"><i></i><span data-ar="متاح لفرص جديدة">Open to new roles</span></span>
+      <h1><span class="line"><span style="--d:0">Haitham</span></span><span class="line"><span style="--d:1">Ahmed</span></span></h1>
+      <p class="role line"><span style="--d:2" data-ar="مطوّر Flutter أول">Senior Flutter Developer</span></p>
+      <p class="tag line"><span style="--d:3" data-ar="5 سنوات في بناء تطبيقات iOS و Android للسوق السعودي.">5 years building iOS and Android apps for the Saudi market.</span></p>
+      <nav id="nav">
+        <a href="#about" data-ar="نبذة">About</a><a href="#experience" data-ar="الخبرة">Experience</a><a href="#projects" data-ar="المشاريع">Projects</a><a href="#skills" data-ar="المهارات">Skills</a><a href="#contact" data-ar="تواصل">Contact</a>
+      </nav>
+    </div>
+    <div class="acts">
+      <a class="btn main mag" href="Haitham_Ahmed_CV.pdf" target="_blank" rel="noopener" data-ar="السيرة الذاتية ↓">Résumé ↓</a>
+      <a class="btn mag" href="#contact" data-ar="تواصل معي">Contact me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/haitham-ahmed-a4626a19b/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/HaithamAhmed01" target="_blank" rel="noopener">GitHub</a>
+      <button class="btn ghost" id="lang">العربية</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="stage rv" id="stage" data-open="daar" role="button" tabindex="0">
+        <div class="v2"><div><div class="rot"><span data-ar="دفع NoonPay: بطاقات ومدى">NoonPay: cards and mada</span><span data-ar="شات لحظي يعمل بدون إنترنت">Real-time chat, works offline</span><span data-ar="أمان متوافق مع OWASP MASVS">OWASP MASVS-aligned security</span><span data-ar="+3,000 اختبار آلي">3,000+ automated tests</span><span data-ar="دفع NoonPay: بطاقات ومدى">NoonPay: cards and mada</span></div><small data-ar="من عملي الحالي في Daar">From my current work at Daar</small><span class="go" data-ar="شاهد التطبيق ←">View the app →</span></div>
+          <div class="fan"><img src="assets/daar-2.jpg" alt=""><img src="assets/daar-1.jpg" alt="Daar app, store screenshot"><img src="assets/daar-3.jpg" alt=""></div></div>
+      </div>
+      <h2 data-ar="نبذة">About</h2>
+      <div class="rv">
+        <p data-ar="مطوّر Flutter أول بخبرة <b>5 سنوات</b> في بناء تطبيقات iOS و Android للسوق السعودي. خبرة في <b>Clean Architecture</b> و <b>BLoC</b> و REST APIs وبوابات الدفع والشات اللحظي وأمان التطبيقات.">Senior Flutter Developer with <b>5 years</b> of experience building iOS and Android apps for the Saudi market. Experienced in <b>Clean Architecture</b>, <b>BLoC</b>, REST APIs, payment gateways, real-time chat and app security.</p>
+        <p data-ar="أقود مشاريع الموبايل من المتطلبات حتى النشر على <b>App Store</b> و <b>Google Play</b>. حاليًا المطوّر الوحيد للموبايل في <b>Daar</b>.">I lead mobile projects from requirements to <b>App Store</b> and <b>Google Play</b> release. Currently the sole mobile developer at <b>Daar</b>.</p>
+      </div>
+      <div class="nums rv" id="nums">
+        <div><b data-n="5" data-s="">5</b><span data-ar="سنوات خبرة">years of experience</span></div>
+        <div><b data-n="3000" data-s="+">3,000+</b><span data-ar="اختبار unit و widget في Daar">unit and widget tests in Daar</span></div>
+        <div><b data-n="13" data-s="K+">13K+</b><span data-ar="تحميل لتطبيق Fitpod">Fitpod downloads</span></div>
+        <div><b data-n="10" data-s="K+">10K+</b><span data-ar="تحميل لتطبيق Seyamy">Seyamy downloads</span></div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 data-ar="الخبرة">Experience</h2>
+      <div class="list" id="xp"></div>
+      <a class="more rv" href="Haitham_Ahmed_CV.pdf" target="_blank" rel="noopener"><span data-ar="عرض السيرة الذاتية كاملة">View full résumé</span> <span>↗</span></a>
+    </section>
+
+    <section id="projects">
+      <h2 data-ar="المشاريع">Projects</h2>
+      <div class="grid" id="pj"></div>
+    </section>
+
+    <section id="skills">
+      <h2 data-ar="المهارات">Skills</h2>
+      <div class="skills" id="sk"></div>
+    </section>
+  </main>
+</div>
+
+<section class="end" id="contact">
+  <div class="inner">
+    <div class="rv">
+      <h2 data-ar="خلّينا نشتغل سوا">Let's work together</h2>
+      <p data-ar="متاح لفرص جديدة. راسلني مباشرة أو اكتب لي من هنا.">Open to new roles. Reach me directly, or write to me right here.</p>
+      <div class="acts">
+        <a class="btn main mag" href="mailto:haithamahmed0000@gmail.com">haithamahmed0000@gmail.com</a>
+        <a class="btn mag" href="https://wa.me/201018198902" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn mag" href="https://www.linkedin.com/in/haitham-ahmed-a4626a19b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn mag" href="Haitham_Ahmed_CV.pdf" download data-ar="تنزيل السيرة الذاتية ↓">Download résumé ↓</a>
+      </div>
+    </div>
+    <form id="form" class="rv">
+      <input name="name" required autocomplete="name" placeholder="Your name" data-ph-ar="اسمك">
+      <input name="email" type="email" required autocomplete="email" dir="ltr" placeholder="Your email" data-ph-ar="إيميلك">
+      <textarea name="message" required placeholder="Your message" data-ph-ar="رسالتك"></textarea>
+      <button class="btn main mag" type="submit" data-ar="إرسال">Send</button><div class="status" id="status"></div>
+    </form>
+  </div>
+  <div class="foot"><span>© 2026 Haitham Ahmed</span><span>Senior Flutter Developer</span></div>
+</section>
+
+<div class="modal" id="modal" aria-hidden="true"><button class="x" id="modalX" aria-label="Close">✕</button><div class="box" id="modalBox"></div></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+document.documentElement.classList.add("js");
+let ar = false;
+const L = (en, a) => (ar ? a : en);
+const EMAIL = "haithamahmed0000@gmail.com";
+const FORM_KEY = ""; /* Web3Forms access key. While empty, the form opens the visitor's email app instead. */
+
+const XP = [
+  { when: ["Sep 2026 – Present", "سبتمبر 2026 – الآن"], co: "Daar", role: ["Senior Flutter Developer", "مطوّر Flutter أول"], where: ["Remote · Riyadh, Saudi Arabia", "عن بُعد · الرياض، السعودية"],
+    pts: [["Sole mobile developer of Daar, a booking app on Google Play and the App Store.", "المطوّر الوحيد للموبايل في Daar، تطبيق حجوزات على Google Play و App Store."], ["Real-time chat over WebSocket that works offline: messages queue in SQLite and send on reconnect.", "شات لحظي عبر WebSocket يعمل بدون إنترنت: الرسائل تُحفظ في SQLite وتُرسل عند عودة الاتصال."], ["App security aligned with OWASP MASVS: certificate pinning and secure data storage.", "أمان التطبيق متوافق مع OWASP MASVS: تثبيت الشهادات وتخزين آمن للبيانات."], ["NoonPay checkout (cards, mada) with a timed booking hold, plus Firebase push notifications.", "دفع NoonPay (بطاقات، مدى) مع حجز مؤقت بوقت محدد، وإشعارات Firebase."], ["Architecture rules enforced by 3,000+ unit and widget tests, releases automated with Codemagic CI/CD.", "قواعد المعمارية محمية بأكثر من 3,000 اختبار unit و widget، والإصدارات آلية عبر Codemagic CI/CD."]],
+    chips: ["Flutter", "WebSocket", "SQLite", "NoonPay", "OWASP MASVS", "Codemagic"], open: ["daar"] },
+  { when: ["Jan 2025 – Dec 2026", "يناير 2025 – ديسمبر 2026"], co: "Mufead", role: ["Senior Flutter Developer", "مطوّر Flutter أول"], where: ["Remote · Riyadh, Saudi Arabia", "عن بُعد · الرياض، السعودية"],
+    pts: [["Owned a legal services app (8K+ downloads) as sole mobile developer, on Google Play and the App Store.", "مسؤول عن تطبيق خدمات قانونية (+8 آلاف تحميل) كمطوّر الموبايل الوحيد، على Google Play و App Store."], ["Client and lawyer apps in one codebase, with biometric authentication and Moyasar payments (Apple Pay).", "تطبيق العميل والمحامي في كود واحد، مع الدخول بالبصمة ودفع Moyasar (Apple Pay)."], ["Directed the designer and backend developers on how each feature should be built, and kept the delivery timeline.", "وجّهت المصمم ومطوّري الـ backend في طريقة بناء كل خاصية، وحافظت على مواعيد التسليم."], ["Localized into Arabic, English and Urdu with RTL and dark mode.", "التطبيق بالعربية والإنجليزية والأردية مع RTL والوضع الداكن."]],
+    chips: ["Flutter", "Moyasar", "Apple Pay", "Biometrics", "RTL"], open: ["mufead"] },
+  { when: ["Oct 2023 – May 2026", "أكتوبر 2023 – مايو 2026"], co: "Elmam", role: ["Senior Flutter Developer / Mobile Lead", "مطوّر Flutter أول / قائد الموبايل"], where: ["Riyadh, Saudi Arabia", "الرياض، السعودية"],
+    pts: [["Gathered requirements on site with the Fitpod client and led delivery of the app (13K+ downloads).", "جمعت المتطلبات في الموقع مع عميل Fitpod وقدت تسليم التطبيق (+13 ألف تحميل)."], ["Managed a team of 3 on Laundry Locker, set the timeline and shipped customer and driver apps.", "أدرت فريقًا من 3 في Laundry Locker، حددت الجدول الزمني وسلّمت تطبيقي العميل والسائق."], ["Delivered MskCare, a clinic and home-visit booking app with doctor schedules and in-app payments.", "سلّمت MskCare، تطبيق حجز عيادات وزيارات منزلية مع جداول الأطباء والدفع داخل التطبيق."]],
+    chips: [], open: ["fitpod", "laundry", "mskcare"] },
+  { when: ["Jan 2022 – Oct 2024", "يناير 2022 – أكتوبر 2024"], co: "Freelance", role: ["Flutter Developer", "مطوّر Flutter"], where: ["", ""],
+    pts: [["Built client apps: Fuel Station (customer and driver), Health Rific (medical), Gradvest and Sonaa Alheer.", "بنيت تطبيقات لعملاء: Fuel Station (العميل والسائق)، Health Rific (طبي)، Gradvest و Sonaa Alheer."]], chips: [], open: ["gradvest"] },
+  { when: ["May 2022 – Dec 2022", "مايو 2022 – ديسمبر 2022"], co: "Marslia", role: ["Flutter Developer", "مطوّر Flutter"], where: ["", ""],
+    pts: [["Shipped Bareeq (car wash, customer and worker apps), Sata Express (shipping) and Done Deal (real estate).", "سلّمت Bareeq (غسيل سيارات، تطبيقا العميل والعامل)، Sata Express (شحن) و Done Deal (عقارات)."]], chips: [], open: ["bareeq", "satax", "donedeal"] },
+  { when: ["Jan 2022 – May 2022", "يناير 2022 – مايو 2022"], co: "Grids Apps", role: ["Flutter Developer", "مطوّر Flutter"], where: ["", ""],
+    pts: [["Built FFF Real Estate (user and agent apps), Freeline (e-commerce) and IBAL (education).", "بنيت FFF Real Estate (تطبيقا المستخدم والوكيل)، Freeline (تجارة إلكترونية) و IBAL (تعليم)."]], chips: [], open: ["fff"] },
+];
+const AS = "https://apps.apple.com/sa/app/id", GP = "https://play.google.com/store/apps/details?id=";
+const PJ = [
+  { id: "daar", n: "Daar", ext: "jpg", shots: 6, wide: true, s: ["3,000+ tests", "+3,000 اختبار"], sub: ["Senior Flutter Developer · Sep 2026 – Present", "مطوّر Flutter أول · سبتمبر 2026 – الآن"],
+    d: ["Booking app for stays across Saudi Arabia. Sole mobile developer.", "تطبيق حجز إقامات في السعودية. المطوّر الوحيد للموبايل."],
+    lead: ["A Saudi platform for booking stays: chalets, apartments, resorts and hotels. I am the sole mobile developer.", "منصة سعودية لحجز الإقامات: شاليهات وشقق ومنتجعات وفنادق. أنا المطوّر الوحيد للموبايل."], xp: 0,
+    links: [["App Store", AS + "6791325905"], ["Google Play", GP + "com.daarapp.customer"]] },
+  { id: "mufead", n: "Mufead", ext: "jpg", shots: 5, s: ["8K+ downloads", "+8 آلاف تحميل"], sub: ["Senior Flutter Developer · Jan 2025 – Dec 2026", "مطوّر Flutter أول · يناير 2025 – ديسمبر 2026"],
+    d: ["Legal services app in Arabic, English and Urdu.", "تطبيق خدمات قانونية بالعربية والإنجليزية والأردية."],
+    lead: ["A legal services app that connects clients with lawyers. I owned it as sole mobile developer.", "تطبيق خدمات قانونية يربط العملاء بالمحامين. كنت مسؤولًا عنه كمطوّر الموبايل الوحيد."], xp: 1,
+    links: [["App Store", AS + "6747154007"], ["Google Play", GP + "com.elmam.mufead"]] },
+  { id: "fitpod", n: "Fitpod", ext: "jpg", shots: 6, s: ["13K+ downloads", "+13 ألف تحميل"], sub: ["Mobile Lead at Elmam", "قائد الموبايل في Elmam"],
+    d: ["Gym app. Led delivery with the client.", "تطبيق جيم. قدت التسليم مع العميل."],
+    lead: ["A gym app for the Saudi market. I gathered requirements on site with the client and led delivery.", "تطبيق جيم للسوق السعودي. جمعت المتطلبات في الموقع مع العميل وقدت التسليم."],
+    pts: [["Gathered requirements on site with the Fitpod client and led delivery of the app.", "جمعت المتطلبات في الموقع مع عميل Fitpod وقدت تسليم التطبيق."], ["13K+ downloads on Google Play and the App Store.", "+13 ألف تحميل على Google Play و App Store."]],
+    links: [["App Store", AS + "6480576778"], ["Google Play", GP + "com.elmam.fitpod"]] },
+  { id: "mskcare", n: "MskCare", ext: "jpg", shots: 5, own: true, s: ["Clinic and home visits", "عيادات وزيارات منزلية"], sub: ["Senior Flutter Developer at Elmam", "مطوّر Flutter أول في Elmam"],
+    d: ["Clinic and home-visit booking app.", "تطبيق حجز عيادات وزيارات منزلية."],
+    lead: ["A clinic and home-visit booking app with doctor schedules and in-app payments.", "تطبيق حجز عيادات وزيارات منزلية مع جداول الأطباء والدفع داخل التطبيق."],
+    pts: [["Delivered the app at Elmam: booking, doctor schedules and in-app payments.", "سلّمت التطبيق في Elmam: الحجز وجداول الأطباء والدفع داخل التطبيق."]],
+    links: [] },
+  { id: "laundry", n: "Laundry Locker", ext: "jpg", shots: 6, own: true, s: ["Led a team of 3", "قدت فريقًا من 3"], sub: ["Mobile Lead at Elmam", "قائد الموبايل في Elmam"],
+    d: ["Laundry app with customer and driver apps.", "تطبيق مغسلة بتطبيقين للعميل والسائق."],
+    lead: ["A laundry service with two apps: one for customers and one for drivers. I managed the team that built it.", "خدمة مغسلة بتطبيقين: واحد للعملاء وواحد للسائقين. أدرت الفريق الذي بناها."],
+    pts: [["Managed a team of 3, set the timeline and shipped the customer and driver apps.", "أدرت فريقًا من 3، حددت الجدول الزمني وسلّمت تطبيقي العميل والسائق."]], links: [] },
+  { id: "seyamy", n: "Seyamy", ext: "png", shots: 4, s: ["10K+ downloads", "+10 آلاف تحميل"], sub: ["Personal project", "مشروع شخصي"],
+    d: ["Arabic and English fasting tracker, built alone.", "متتبّع صيام بالعربية والإنجليزية، بنيته بمفردي."],
+    lead: ["An Arabic and English fasting tracker that I designed, built and published alone.", "متتبّع صيام بالعربية والإنجليزية صمّمته وبنيته ونشرته بمفردي."],
+    pts: [["10K+ downloads on Google Play.", "+10 آلاف تحميل على Google Play."], ["Source code is public on GitHub.", "الكود مفتوح على GitHub."]],
+    links: [["Google Play", GP + "com.seyamy.seyamy"], ["GitHub", "https://github.com/HaithamAhmed01/seyamy"]] },
+  { id: "fff", n: "FFF Real Estate", ext: "jpg", shots: 3, land: true, own: true, old: true, s: ["User and agent apps", "تطبيقا المستخدم والوكيل"], sub: ["Flutter Developer at Grids Apps · 2022", "مطوّر Flutter في Grids Apps · 2022"],
+    d: ["Real estate app with user and agent apps.", "تطبيق عقارات بتطبيقين للمستخدم والوكيل."], lead: ["A real estate product with two apps: one for users and one for agents.", "منتج عقاري بتطبيقين: واحد للمستخدمين وواحد للوكلاء."],
+    pts: [["Built the user and agent apps at Grids Apps.", "بنيت تطبيقي المستخدم والوكيل في Grids Apps."]], links: [] },
+  { id: "bareeq", n: "Bareeq", ext: "jpg", shots: 2, land: true, own: true, old: true, s: ["Customer and worker apps", "تطبيقا العميل والعامل"], sub: ["Flutter Developer at Marslia · 2022", "مطوّر Flutter في Marslia · 2022"],
+    d: ["Car wash app with customer and worker apps.", "تطبيق غسيل سيارات بتطبيقين للعميل والعامل."], lead: ["A car wash service with two apps: one for customers and one for workers.", "خدمة غسيل سيارات بتطبيقين: واحد للعملاء وواحد للعمال."],
+    pts: [["Shipped the customer and worker apps at Marslia.", "سلّمت تطبيقي العميل والعامل في Marslia."]], links: [] },
+  { id: "donedeal", n: "Done Deal", ext: "jpg", shots: 1, land: true, own: true, old: true, s: ["Real estate", "عقارات"], sub: ["Flutter Developer at Marslia · 2022", "مطوّر Flutter في Marslia · 2022"],
+    d: ["Real estate app.", "تطبيق عقارات."], lead: ["A real estate app shipped at Marslia.", "تطبيق عقارات تم تسليمه في Marslia."],
+    pts: [["Shipped the app at Marslia.", "سلّمت التطبيق في Marslia."]], links: [] },
+  { id: "satax", n: "Sata Express", ext: "jpg", shots: 4, own: true, old: true, noicon: true, s: ["Shipping", "شحن"], sub: ["Flutter Developer at Marslia · 2022", "مطوّر Flutter في Marslia · 2022"],
+    d: ["Shipping app.", "تطبيق شحن."], lead: ["A shipping app shipped at Marslia.", "تطبيق شحن تم تسليمه في Marslia."],
+    pts: [["Shipped the app at Marslia.", "سلّمت التطبيق في Marslia."]], links: [] },
+  { id: "gradvest", n: "Gradvest", ext: "jpg", shots: 1, land: true, own: true, old: true, s: ["Freelance", "عمل حر"], sub: ["Freelance Flutter Developer", "مطوّر Flutter مستقل"],
+    d: ["Client app built as a freelancer.", "تطبيق لعميل بنيته كمستقل."], lead: ["A client app I built as a freelance Flutter developer.", "تطبيق لعميل بنيته كمطوّر Flutter مستقل."],
+    pts: [["Built the app for a freelance client.", "بنيت التطبيق لعميل كمستقل."]], links: [] },
+];
+const SK = [
+  [["Mobile", "الموبايل"], ["Flutter", "Dart", "Java", "iOS", "Android", "Google Maps", "Deep Linking", "Localization and RTL"]],
+  [["Architecture", "المعمارية"], ["Clean Architecture", "BLoC", "Cubit", "MVVM", "SOLID", "GetIt", "GoRouter"]],
+  [["Backend integration", "الربط مع الـ Backend"], ["REST APIs", "Dio", "WebSocket", "Firebase Cloud Messaging", "SQLite", "NoonPay", "Moyasar", "Apple Pay", "mada"]],
+  [["App security", "أمان التطبيقات"], ["Keychain / Keystore", "Certificate Pinning", "Firebase App Check", "App Attest", "RASP", "Code Obfuscation", "Screenshot Protection", "Biometric Authentication", "OWASP MASVS"]],
+  [["Testing and delivery", "الاختبار والتسليم"], ["Unit Testing", "Widget Testing", "CI/CD", "Codemagic", "Fastlane", "Git", "GitHub"]],
+];
+const chips = (a, open = []) => (a.length + open.length ? `<div class="chips">${open.map((id) => `<i data-open="${id}">${PJ.find((p) => p.id === id).n} ↗</i>`).join("")}${a.map((c) => `<i>${c}</i>`).join("")}</div>` : "");
+const shot = (p, i) => `assets/${p.id}-${i}.${p.ext}`;
+function render() {
+  $("xp").innerHTML = XP.map((x) => `<article class="item rv"><div class="when">${L(...x.when)}</div><div><h3>${L(...x.role)} · <em>${x.co}</em></h3>${x.where[0] ? `<div class="where">${L(...x.where)}</div>` : ""}<ul>${x.pts.map((p) => `<li>${L(...p)}</li>`).join("")}</ul>${chips(x.chips, x.open)}</div></article>`).join("");
+  const icon = (p) => (p.land || p.noicon ? `<div class="mono">${p.n[0]}</div>` : `<img src="assets/${p.id}-icon.${p.ext}" alt="">`);
+  const card = (p) => `<article class="proj rv${p.wide ? " wide" : ""}" data-open="${p.id}" tabindex="0"><div class="cover${p.land ? " land" : ""}">${(p.land ? [1] : p.wide ? [1, 2, 3, 4] : [1, 2]).map((i) => `<img src="${shot(p, i)}" alt="" loading="lazy">`).join("")}</div><div class="head">${icon(p)}<div><h3>${p.n}</h3><div class="stat">${L(...p.s)}</div></div><span>↗</span></div><p>${L(...p.d)}</p></article>`;
+  $("pj").innerHTML = PJ.filter((p) => !p.old).map(card).join("") + `<h3 class="sep rv">${L("Earlier work", "أعمال سابقة")}</h3>` + PJ.filter((p) => p.old).map(card).join("");
+  $("sk").innerHTML = SK.map(([t, a]) => `<div class="rv"><h3>${L(...t)}</h3>${chips(a)}</div>`).join("");
+  watch();
+}
+
+/* reveal on scroll + nav highlight */
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+function watch() { document.querySelectorAll(".rv:not(.in)").forEach((el) => io.observe(el)); }
+const links = [...document.querySelectorAll("#nav a")];
+const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("section[id]").forEach((s) => spy.observe(s));
+render();
+
+/* preloader */
+const pre = $("pre"), words = ["Hello", "مرحبا", "أهلًا"]; let wi = 0;
+const wt = setInterval(() => { wi++; if (wi < words.length) $("preWord").textContent = words[wi]; else { clearInterval(wt); pre.classList.add("up"); setTimeout(() => pre.remove(), 1000); } }, 420);
+
+/* pointer light and magnetic buttons */
+addEventListener("pointermove", (e) => { $("spot").style.setProperty("--mx", e.clientX + "px"); $("spot").style.setProperty("--my", e.clientY + "px"); });
+function bindMag(root) { root.querySelectorAll(".mag").forEach((b) => {
+  b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .3}px ${(e.clientY - r.top - r.height / 2) * .4}px`; });
+  b.addEventListener("pointerleave", () => (b.style.translate = ""));
+}); }
+bindMag(document);
+
+/* count up */
+const fmt = (n) => n.toLocaleString("en-US");
+new IntersectionObserver((es, o) => es.forEach((e) => { if (!e.isIntersecting) return; o.disconnect();
+  e.target.querySelectorAll("b").forEach((b) => { const n = +b.dataset.n, t0 = performance.now(); (function step(t) { const k = Math.min(1, (t - t0) / 1400); b.textContent = fmt(Math.round(n * (1 - Math.pow(1 - k, 3)))) + b.dataset.s; if (k < 1) requestAnimationFrame(step); })(t0); });
+}), { threshold: .4 }).observe($("nums"));
+
+/* Longer text for each project page. Sources: the CV, the public store listings, and the apps' own screens and code. */
+const MORE = {
+  daar: { tech: ["Flutter", "Clean Architecture", "BLoC / Cubit", "WebSocket", "SQLite", "NoonPay", "Firebase", "Codemagic CI/CD"], feat: [
+    ["Search by city, dates and guests, with filters and a map view of the results.", "بحث بالمدينة والتواريخ وعدد الضيوف، مع فلاتر وعرض النتائج على الخريطة."],
+    ["Unit pages with photos and videos, facilities, guest reviews and the cancellation policy.", "صفحة لكل وحدة فيها صور وفيديو والمرافق وتقييمات الضيوف وسياسة الإلغاء."],
+    ["Nightly prices on the calendar and a full breakdown before paying: nights, fees and VAT, with discount codes and wallet balance.", "سعر كل ليلة على التقويم وتفصيل كامل قبل الدفع: الليالي والرسوم والضريبة، مع أكواد الخصم ورصيد المحفظة."],
+    ["Pay in full or pay a deposit, by mada and credit cards.", "دفع كامل أو عربون، بمدى والبطاقات الائتمانية."],
+    ["Upcoming and previous bookings, directions to the stay, receipts, and chat with the host inside the app.", "الحجوزات القادمة والسابقة، الاتجاهات إلى مكان الإقامة، الإيصالات، ومحادثة المضيف من داخل التطبيق."],
+    ["Favourites, booking notifications and ratings, in Arabic and English.", "المفضلة وإشعارات الحجز والتقييم، بالعربية والإنجليزية."]] },
+  mufead: { tech: ["Flutter", "Moyasar", "Apple Pay", "Biometric login", "Arabic / English / Urdu", "RTL", "Dark mode"], feat: [
+    ["A client submits a request with the basic details of the case.", "العميل يرسل طلبًا بالبيانات الأساسية للقضية."],
+    ["The request goes to lawyers who specialise in that field.", "الطلب يصل للمحامين المتخصصين في نفس المجال."],
+    ["The client compares the price offers and chooses a lawyer.", "العميل يقارن عروض الأسعار ويختار المحامي."],
+    ["Client and lawyer then talk directly inside the app.", "بعدها يتواصل العميل والمحامي مباشرة داخل التطبيق."],
+    ["Both sides, client and lawyer, live in one codebase.", "طرفا التطبيق، العميل والمحامي، في كود واحد."]] },
+  fitpod: { tech: ["Flutter", "BLoC", "GetIt", "GoRouter", "Dio", "Moyasar", "Google Maps", "Firebase Messaging", "QR"], feat: [
+    ["Find the closest pod on the map.", "إيجاد أقرب Pod على الخريطة."],
+    ["Book a time slot that suits you.", "حجز الوقت المناسب."],
+    ["Unlock the pod with a code shown in the app.", "فتح الـ Pod بكود يظهر في التطبيق."],
+    ["Subscriptions and online payment.", "اشتراكات ودفع إلكتروني."],
+    ["Reservations list and push notifications, in Arabic and English.", "قائمة الحجوزات والإشعارات، بالعربية والإنجليزية."]] },
+  laundry: { tech: ["Flutter", "BLoC", "GetIt", "GoRouter", "Dio", "Moyasar", "Google Maps", "Firebase"], feat: [
+    ["Customer app: pick services such as washing and ironing, then place an order.", "تطبيق العميل: اختيار الخدمات مثل الغسيل والكي ثم إنشاء الطلب."],
+    ["Drop-off and pick-up through smart lockers.", "التسليم والاستلام عبر خزائن ذكية."],
+    ["Order tracking, online payment and notifications.", "متابعة الطلب والدفع الإلكتروني والإشعارات."],
+    ["Driver app: go online, accept orders and follow each one step by step.", "تطبيق المندوب: تفعيل الاستقبال، قبول الطلبات ومتابعة كل طلب خطوة بخطوة."]] },
+  mskcare: { tech: ["Flutter", "BLoC", "GetIt", "GoRouter", "Dio", "Moyasar", "Google Maps", "Firebase Messaging"], feat: [
+    ["Book a clinic appointment or a home visit.", "حجز موعد في العيادة أو زيارة منزلية."],
+    ["Choose the service and the doctor, then a time from the doctor's schedule.", "اختيار الخدمة والطبيب ثم الوقت من جدول الطبيب."],
+    ["Upcoming and previous appointments in one place.", "المواعيد القادمة والسابقة في مكان واحد."],
+    ["Family members under one account.", "أفراد الأسرة تحت حساب واحد."],
+    ["In-app payment and notifications.", "الدفع داخل التطبيق والإشعارات."]] },
+  seyamy: { tech: ["Flutter", "Clean Architecture", "BLoC", "GetIt", "GoRouter", "Rive", "Lottie", "Local notifications"], feat: [
+    ["A counter for the days you still have to fast.", "عدّاد للأيام المتبقية عليك من الصيام."],
+    ["A section on the virtues of fasting.", "قسم عن فضل الصيام."],
+    ["Reminders through notifications.", "تذكير عبر الإشعارات."],
+    ["Arabic and English, with small animations.", "بالعربية والإنجليزية، مع حركات بسيطة."]] },
+  fff: { tech: ["Flutter", "BLoC", "Dio", "Arabic / English"], feat: [
+    ["User app: browse projects and properties, search, and open full property details.", "تطبيق المستخدم: تصفح المشاريع والعقارات، البحث، وفتح تفاصيل العقار كاملة."],
+    ["Agent profiles and a favourites list.", "صفحات الوكلاء وقائمة المفضلة."],
+    ["Agent app: add properties with photos and manage them.", "تطبيق الوكيل: إضافة العقارات بالصور وإدارتها."],
+    ["Credit packages and a transactions list for agents.", "باقات رصيد وقائمة المعاملات للوكلاء."]] },
+  bareeq: { tech: ["Flutter", "BLoC", "Dio", "Google Maps", "Firebase Messaging"], feat: [
+    ["Customer app: choose a wash package and add the car details.", "تطبيق العميل: اختيار باقة الغسيل وإضافة بيانات السيارة."],
+    ["Set the location on the map and the preferred times.", "تحديد الموقع على الخريطة والمواعيد المفضلة."],
+    ["Follow orders and rate the service.", "متابعة الطلبات وتقييم الخدمة."],
+    ["Worker app: receive orders and take photos before and after the wash.", "تطبيق العامل: استلام الطلبات والتصوير قبل وبعد الغسيل."]] },
+  donedeal: { tech: ["Flutter", "BLoC", "Dio", "Cloud Firestore"], feat: [
+    ["Home feed of listings with photos and prices.", "صفحة رئيسية للإعلانات بالصور والأسعار."],
+    ["Search with filters, and a favourites list.", "بحث بفلاتر وقائمة مفضلة."],
+    ["A news section.", "قسم للأخبار."],
+    ["Chat inside the app.", "محادثة داخل التطبيق."]] },
+  satax: { tech: ["Flutter", "BLoC", "Dio", "Google Maps"], feat: [
+    ["Create a shipment: sender location, recipient details and cost.", "إنشاء شحنة: موقع المرسل وبيانات المستلم والتكلفة."],
+    ["Choose the payment method and review the order before sending.", "اختيار طريقة الدفع ومراجعة الطلب قبل الإرسال."],
+    ["Track the order and rate it after delivery.", "تتبع الطلب وتقييمه بعد التسليم."],
+    ["A separate driver app with orders, documents and account balance.", "تطبيق منفصل للسائق فيه الطلبات والمستندات ورصيد الحساب."]] },
+  gradvest: { tech: ["Flutter", "BLoC", "Firebase Auth", "Cloud Firestore"], feat: [
+    ["Projects list, each with a description and a budget.", "قائمة مشاريع، لكل مشروع وصف وميزانية."],
+    ["Offers on projects.", "عروض على المشاريع."],
+    ["Chat between the two sides.", "محادثة بين الطرفين."]] },
+};
+
+/* project detail */
+const modal = $("modal"); let opened = null;
+function openProject(id) {
+  const p = PJ.find((x) => x.id === id); if (!p) return; opened = id;
+  const pts = p.pts || XP[p.xp].pts, m = MORE[p.id];
+  $("modalBox").innerHTML = `<div class="top">${p.land || p.noicon ? "" : `<img src="assets/${p.id}-icon.${p.ext}" alt="">`}<div><h2>${p.n}</h2><div class="sub">${L(...p.sub)} · ${L(...p.s)}</div></div></div>
+    <div class="shots" dir="ltr">${Array.from({ length: p.shots }, (_, i) => `<img src="${shot(p, i + 1)}" alt="${p.n} ${i + 1}" style="--i:${i}">`).join("")}</div>
+    <p class="credit">${p.own ? L("Mockups I prepared for the app.", "صور جهّزتها للتطبيق.") : L("Screens as published on the app's store page.", "الصور كما هي منشورة على صفحة التطبيق في المتجر.")}</p>
+    <div class="cols"><div><p class="lead">${L(...p.lead)}</p>${p.links.length ? `<div class="acts" style="margin-top:22px">${p.links.map(([t, u], i) => `<a class="btn mag${i ? "" : " main"}" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join("")}</div>` : ""}
+      <h4>${L("Built with", "التقنيات")}</h4>${chips(m.tech)}</div>
+    <div><h4>${L("My role", "دوري")}</h4><ul>${pts.map((x) => `<li>${L(...x)}</li>`).join("")}</ul>
+      <h4>${L("What the app does", "ماذا يفعل التطبيق")}</h4><ul>${m.feat.map((x) => `<li>${L(...x)}</li>`).join("")}</ul></div></div>`;
+  bindMag($("modalBox")); modal.scrollTop = 0; void modal.offsetWidth; modal.classList.add("on"); modal.setAttribute("aria-hidden", "false"); document.documentElement.style.overflow = "hidden";
+}
+function openContact() {
+  opened = "@contact";
+  const up = (i, h) => `<div class="up" style="--i:${i}">${h}</div>`;
+  $("modalBox").innerHTML = `<div class="ct"><h2>${L(["Let's work", "together"], ["خلّينا نشتغل", "سوا"]).map((t, i) => `<span class="ln"><span style="--i:${i}">${t}</span></span>`).join("")}</h2>
+    ${up(0, `<p class="lead">${L("Open to new roles. Reach me directly, or write to me right here.", "متاح لفرص جديدة. راسلني مباشرة أو اكتب لي من هنا.")}</p>`)}
+    <div class="cols"><div>${up(1, `<div class="acts"><a class="btn main mag" href="mailto:${EMAIL}">${EMAIL}</a><a class="btn mag" href="https://wa.me/201018198902" target="_blank" rel="noopener">WhatsApp</a><a class="btn mag" href="https://www.linkedin.com/in/haitham-ahmed-a4626a19b/" target="_blank" rel="noopener">LinkedIn</a><a class="btn mag" href="Haitham_Ahmed_CV.pdf" download>${L("Download résumé ↓", "تنزيل السيرة الذاتية ↓")}</a></div>`)}</div>
+    <form id="form2">${up(2, `<input name="name" required autocomplete="name" placeholder="${L("Your name", "اسمك")}">`)}${up(3, `<input name="email" type="email" required autocomplete="email" dir="ltr" placeholder="${L("Your email", "إيميلك")}">`)}${up(4, `<textarea name="message" required placeholder="${L("Your message", "رسالتك")}"></textarea>`)}${up(5, `<button class="btn main mag" type="submit">${L("Send", "إرسال")}</button>`)}<div class="status"></div></form></div></div>`;
+  $("form2").onsubmit = sendForm;
+  bindMag($("modalBox")); modal.scrollTop = 0; void modal.offsetWidth; modal.classList.add("on"); modal.setAttribute("aria-hidden", "false"); document.documentElement.style.overflow = "hidden";
+}
+const reopen = () => (opened === "@contact" ? openContact() : openProject(opened));
+function closeProject() { opened = null; document.activeElement?.blur(); modal.classList.remove("on"); modal.setAttribute("aria-hidden", "true"); document.documentElement.style.overflow = ""; }
+$("modalX").onclick = closeProject;
+addEventListener("keydown", (e) => { if (e.key === "Escape") closeProject(); if (e.key === "Enter" && e.target.dataset?.open) openProject(e.target.dataset.open); });
+document.addEventListener("click", (e) => { const c = e.target.closest('.btn[href="#contact"]'); if (c) { e.preventDefault(); return openContact(); } const t = e.target.closest("[data-open]"); if (t) openProject(t.dataset.open); else if (e.target.matches(".shots img")) window.open(e.target.src, "_blank", "noopener"); });
+
+/* contact form */
+async function sendForm(e) {
+  e.preventDefault();
+  const f = e.target, st = f.querySelector(".status"), btn = f.querySelector("button"), v = Object.fromEntries(new FormData(f));
+  const viaEmail = () => { location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Portfolio message from " + v.name)}&body=${encodeURIComponent(v.message + "\n\n" + v.name + "\n" + v.email)}`; st.className = "status"; st.textContent = L("Opening your email app to send it…", "جارٍ فتح برنامج البريد لإرسالها…"); };
+  if (!FORM_KEY) return viaEmail();
+  btn.disabled = true; st.className = "status"; st.textContent = L("Sending…", "جارٍ الإرسال…");
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ access_key: FORM_KEY, subject: "Portfolio message from " + v.name, ...v }) });
+    if (!res.ok) throw 0;
+    f.reset(); st.className = "status ok"; st.textContent = L("Sent. I'll reply soon.", "تم الإرسال. سأرد قريبًا.");
+  } catch { viaEmail(); }
+  btn.disabled = false;
+}
+$("form").onsubmit = sendForm;
+
+/* language */
+document.querySelectorAll("[data-ar]").forEach((el) => (el.dataset.en = el.innerHTML));
+document.querySelectorAll("[data-ph-ar]").forEach((el) => (el.dataset.phEn = el.placeholder));
+function swapLang() {
+  ar = !ar; document.documentElement.dir = ar ? "rtl" : "ltr"; document.documentElement.lang = ar ? "ar" : "en";
+  document.querySelectorAll("[data-ar]").forEach((el) => (el.innerHTML = ar ? el.dataset.ar : el.dataset.en));
+  document.querySelectorAll("[data-ph-ar]").forEach((el) => (el.placeholder = ar ? el.dataset.phAr : el.dataset.phEn));
+  $("lang").textContent = ar ? "English" : "العربية"; $("status").textContent = ""; render(); if (opened) reopen();
+  document.querySelectorAll("#nums b").forEach((b) => (b.textContent = fmt(+b.dataset.n) + b.dataset.s));
+}
+/* language switch: a curtain rises with the new language's name, the page flips under it, then it lifts */
+const cur = $("swap"); let busy = false;
+$("lang").onclick = () => {
+  if (busy) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return swapLang();
+  busy = true; $("swapWord").textContent = ar ? "English" : "العربية";
+  cur.className = "swap in";
+  setTimeout(() => { swapLang(); scrollTo({ top: scrollY, behavior: "instant" }); cur.className = "swap in out"; }, 750);
+  setTimeout(() => { cur.className = "swap"; busy = false; }, 1500);
+};
+</script>
+</body>
+</html>

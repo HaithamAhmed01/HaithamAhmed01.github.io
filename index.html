@@ -503,11 +503,33 @@ const STORY = {
     ] },
   fitpod: {
     t: ["From phone to gym door", "من الهاتف إلى باب الجيم"],
-    p: ["Fitpod runs container gyms in Saudi neighbourhoods. I gathered the requirements on site with the client and led delivery of the app.", "Fitpod جيمات داخل حاويات في أحياء السعودية. جمعت المتطلبات في الموقع مع العميل وقدت تسليم التطبيق."],
+    p: ["Fitpod runs small container gyms in Saudi neighbourhoods. I gathered the requirements on site with the client, then built and shipped the app: find the nearest pod, book an hour, pay, and walk in with a QR code.", "Fitpod جيمات صغيرة داخل حاويات في أحياء السعودية. جمعت المتطلبات في الموقع مع العميل، ثم بنيت التطبيق ونشرته: تجد أقرب Pod، وتحجز ساعة، وتدفع، وتدخل برمز QR."],
+    facts: [[["13K+", "+13 ألف"], ["downloads on the App Store and Google Play", "تحميل على App Store و Google Play"]], [["3 ways", "3 طرق"], ["to pay: card, Apple Pay or prepaid sessions", "للدفع: البطاقة أو Apple Pay أو الحصص المدفوعة مسبقًا"]], [["7 weeks", "7 أسابيع"], ["from the first commit to the App Store", "من أول commit حتى App Store"]]],
     ch: [
-      [["The challenge", "التحدي"], ["A member needs to find the nearest gym, book, pay and get in, all from the phone.", "المشترك يحتاج أن يجد أقرب جيم ويحجز ويدفع ويدخل، وكل ذلك من الهاتف."]],
-      [["What I did", "ما فعلته"], ["I built the full journey: map, class and time booking, payment by card, Apple Pay or subscription hours, and a QR code that confirms the booking at the gym.", "بنيت الرحلة كاملة: الخريطة، وحجز الحصة والوقت، والدفع بالبطاقة أو Apple Pay أو من ساعات الاشتراك، ورمز QR يؤكد الحجز عند الوصول."]],
+      [["Requirements on site", "المتطلبات من الموقع"], ["I gathered the requirements with the client on site and turned them into one clear path: find a pod, book, pay, walk in.", "جمعت المتطلبات مع العميل في الموقع وحوّلتها إلى مسار واحد واضح: تجد الـ Pod، تحجز، تدفع، وتدخل."]],
+      [["The nearest pod first", "أقرب Pod أولًا"], ["The app uses the phone's location, or a point picked on the map, and shows the nearby branches with their distance. Guests can look around before signing up.", "التطبيق يستخدم موقع الهاتف أو نقطة تختارها على الخريطة، ويعرض الفروع القريبة مع المسافة. والزائر يقدر يتصفح قبل التسجيل."]],
+      [["Book an hour", "احجز ساعة"], ["Each branch lists its classes. The member picks a day, sees which hours are free and which are taken, then reviews the price with VAT and an optional coupon code.", "كل فرع يعرض حصصه. المشترك يختار اليوم ويرى الساعات المتاحة والمحجوزة، ثم يراجع السعر مع الضريبة وكود الخصم إن وُجد."]],
+      [["Three ways to pay", "ثلاث طرق للدفع"], ["Card and Apple Pay through Moyasar, or sessions from a prepaid package. The packages are bought inside the app too.", "البطاقة و Apple Pay عبر Moyasar، أو من حصص باقة مدفوعة مسبقًا. والباقات نفسها تُشترى من داخل التطبيق."]],
+      [["A QR code at the door", "رمز QR عند الباب"], ["Every upcoming booking has a QR code that confirms it at the gym. It can be shared as an image, and a booking can be cancelled from the same list.", "كل حجز قادم له رمز QR يؤكده عند الوصول للجيم. ويمكن مشاركته كصورة، وإلغاء الحجز من نفس القائمة."]],
+      [["Sign-in and updates", "الدخول والتحديثات"], ["Sign-in with a phone number and a one-time code, push notifications through Firebase, Arabic and English, and a required update when the server asks for a newer version.", "الدخول برقم الهاتف ورمز لمرة واحدة، وإشعارات عبر Firebase، بالعربية والإنجليزية، وتحديث إلزامي عندما يطلب الخادم نسخة أحدث."]],
       [["The result", "النتيجة"], ["On the App Store about seven weeks after the first commit, and past 13K downloads since.", "وصل إلى App Store بعد حوالي سبعة أسابيع من أول commit، وتجاوز 13 ألف تحميل."]],
+    ], noRole: true,
+    motionTitle: ["App tour", "جولة في التطبيق"],
+    motionNote: ["Recorded in the live app, with a real booking on my own account.", "تسجيلات من التطبيق الفعلي، بحجز حقيقي على حسابي."],
+    motion: [
+      { g: ["Start", "البداية"], tone: 2, items: [
+        ["start", ["The logo opens into the home screen.", "الشعار يفتح على الشاشة الرئيسية."]],
+      ] },
+      { g: ["Find", "البحث"], tone: 0, items: [
+        ["find", ["Nearest pods, then a new spot on the map.", "أقرب الفروع، ثم موقع جديد على الخريطة."]],
+      ] },
+      { g: ["Book", "الحجز"], tone: 1, items: [
+        ["book", ["Class, day and hour, paid from sessions.", "الحصة واليوم والساعة، والدفع من الحصص."]],
+        ["qr", ["The QR code that confirms it at the gym.", "رمز QR يؤكد الحجز عند الوصول."]],
+      ] },
+      { g: ["Packages", "الباقات"], tone: 2, items: [
+        ["plans", ["Session packages, by card or Apple Pay.", "باقات الحصص، بالبطاقة أو Apple Pay."]],
+      ] },
     ] },
 };
 /* Colleagues' words, quoted from his public LinkedIn recommendations; the Arabic is a translation. */

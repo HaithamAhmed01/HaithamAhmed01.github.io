@@ -151,7 +151,10 @@
   .tale { display: grid; gap: clamp(28px, 5vw, 72px); margin-top: 44px; align-items: start; } .tale.clip { grid-template-columns: minmax(0, 1fr) clamp(230px, 24vw, 300px); }
   .chs { display: grid; grid-template-columns: 1fr 1fr; gap: 30px clamp(24px, 3vw, 44px); } .chs.three { grid-template-columns: repeat(3, 1fr); } .chs h4 { color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: -.01em; text-transform: none; margin: 0 0 8px; } .chs div { border-top: 1px solid var(--line); padding-top: 16px; } .chs p { font-size: 15px; line-height: 1.6; }
   .phone { position: sticky; top: 24px; } .phone video { display: block; width: 100%; border-radius: 34px; border: 7px solid #16181f; background: #16181f; box-shadow: 0 30px 50px -26px var(--shadow), 0 0 0 1px var(--line); cursor: pointer; } .phone figcaption { font-size: 12px; line-height: 1.45; color: var(--dim); margin-top: 12px; text-align: center; }
-  .say { margin-top: 34px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); } .say blockquote { color: var(--ink); font-size: 16px; line-height: 1.6; } .say figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 14px; font-size: 13px; } .say figcaption b { color: var(--ink); font-weight: 600; } .say a { color: var(--a); font-weight: 600; } .say a:hover { text-decoration: underline; } .modal .say { margin-top: 44px; } .modal .say blockquote { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.5; }
+  .motion { margin-top: 56px; } .motion h4 { color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: -.01em; text-transform: none; margin: 0 0 6px; } .motion > p { font-size: 14px; }
+  .reel { display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: clamp(14px, 1.8vw, 24px); margin-top: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
+  .reel figure { scroll-snap-align: start; } .reel video { display: block; box-sizing: content-box; width: calc(100% - 14px); aspect-ratio: 540 / 1174; border-radius: 34px; border: 7px solid #16181f; background: #16181f; box-shadow: 0 24px 40px -24px var(--shadow), 0 0 0 1px var(--line); cursor: pointer; } .reel figcaption { font-size: 12.5px; line-height: 1.45; color: var(--dim); margin-top: 10px; }
+  .say { margin-top: 34px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); } .say blockquote { color: var(--ink); font-size: 16px; line-height: 1.6; } .say figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 14px; font-size: 13px; } .say figcaption b { color: var(--ink); font-weight: 600; } .say a { color: var(--a); font-weight: 600; } .say a:hover { text-decoration: underline; } .modal .say { margin-top: 44px; } .modal .say + .say { margin-top: 16px; } .modal .say blockquote { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.5; }
 
   /* closing block, full width */
   .end { position: relative; z-index: 2; background: #08090d; border-radius: 40px 40px 0 0; padding: clamp(56px, 10vh, 120px) clamp(20px, 5vw, 72px) 90px; overflow: hidden; }
@@ -168,7 +171,7 @@
     .wrap { grid-template-columns: 1fr; gap: 0; } .side { position: static; height: auto; padding-bottom: 32px; } nav { display: none; } .acts { margin-top: 26px; }
     .rot { font-size: 15px; } .fan { width: 44%; } .v2 { gap: 12px; }
     main { padding-top: 0; } h2 { display: block; } .item { grid-template-columns: 1fr; gap: 6px; padding: 18px; margin: 0 -18px; } .grid, .end .inner, .modal .cols { grid-template-columns: 1fr; } .wide .cover img:nth-child(n+3) { display: none; } .wide .cover img { width: 40%; } .wide .cover img:nth-child(2) { left: 52%; } .wide .cover, .cover { height: 200px; } .shots img { height: 56vh; } .fan { width: 52%; } .nums { grid-template-columns: 1fr 1fr; }
-    .chs, .chs.three, .tale.clip { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr; gap: 16px; } .phone { position: static; width: min(260px, 72vw); margin: 0 auto; }
+    .chs, .chs.three, .tale.clip { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr; gap: 16px; } .phone { position: static; width: min(260px, 72vw); margin: 0 auto; } .reel { grid-template-columns: repeat(5, 58vw); margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
     .list:hover .item:not(:hover) { opacity: 1; } .spot { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .pre { display: none; } }
@@ -349,7 +352,7 @@ function render() {
   const card = (p) => `<article class="proj rv${p.wide ? " wide" : ""}" data-open="${p.id}" tabindex="0"><div class="cover${p.land ? " land" : ""}"${p.c ? ` style="background:linear-gradient(140deg,${p.c[0]},${p.c[1]})"` : ""}>${(p.land ? [1] : p.wide ? [1, 2, 3, 4] : [1, 2]).map((i) => `<img src="${shot(p, i)}" alt="" loading="lazy">`).join("")}</div><div class="head">${icon(p)}<div><h3>${p.n}</h3><div class="stat">${L(...p.s)}</div></div><span>↗</span></div><p>${L(...p.d)}</p></article>`;
   $("pj").innerHTML = PJ.filter((p) => !p.old).map(card).join("") + `<h3 class="sep rv">${L("Earlier work", "أعمال سابقة")}</h3>` + PJ.filter((p) => p.old).map(card).join("");
   $("sk").innerHTML = SK.map(([t, a]) => `<div class="rv"><h3>${L(...t)}</h3>${chips(a)}</div>`).join("");
-  $("homeSay").innerHTML = sayHtml("daar");
+  $("homeSay").innerHTML = sayHtml("daar", true);
   watch();
 }
 
@@ -458,7 +461,14 @@ const STORY = {
       [["Releases without manual steps", "إصدارات بدون خطوات يدوية"], ["Every push to the main branch builds the app and sends it to testers. One version tag sends it to the App Store and Google Play through Codemagic.", "كل push على الفرع الرئيسي يبني التطبيق ويرسله للمختبرين، ووسم إصدار واحد يرسله إلى App Store و Google Play عبر Codemagic."]],
     ], noRole: true, clip: { src: "assets/daar-chat.mp4", poster: "assets/daar-chat.jpg",
       alt: ["The Daar chat: two messages wait while the phone is offline, then send by themselves", "محادثة Daar: رسالتان تنتظران أثناء انقطاع الإنترنت ثم تُرسلان وحدهما"],
-      cap: ["The connection drops, two messages wait, then send by themselves. Real app, sample data.", "ينقطع الإنترنت، تنتظر الرسالتان، ثم تُرسلان وحدهما. التطبيق الحقيقي ببيانات تجريبية."] } },
+      cap: ["The connection drops, two messages wait, then send by themselves. Real app, sample data.", "ينقطع الإنترنت، تنتظر الرسالتان، ثم تُرسلان وحدهما. التطبيق الحقيقي ببيانات تجريبية."] },
+    motion: [
+      ["map", ["List to map: each card flies into its price pin.", "من القائمة للخريطة: كل بطاقة تطير إلى دبوس سعرها."]],
+      ["search", ["The whole search: type, city, dates and guests, each with its own motion, then the results.", "البحث كله: النوع والمدينة والتواريخ والضيوف، لكل خطوة حركتها، ثم النتائج."]],
+      ["favourites", ["Favourites glide between grid and list.", "المفضلة تنتقل بسلاسة بين الشبكة والقائمة."]],
+      ["language", ["Switch the language and the whole screen turns around.", "غيّر اللغة فتنقلب الشاشة كلها."]],
+      ["splash", ["The logo writes the name, then the welcome pages.", "الشعار يكتب الاسم، ثم صفحات الترحيب."]],
+    ] },
   mufead: {
     t: ["One form for every legal service", "نموذج واحد لكل الخدمات القانونية"],
     p: ["Mufead connects clients with licensed lawyers. I owned the mobile app as sole mobile developer, with the client side and the lawyer side in one codebase.", "Mufead يربط العملاء بمحامين مرخّصين. كنت المسؤول عن التطبيق كمطوّر الموبايل الوحيد، وفيه جانب العميل وجانب المحامي في كود واحد."],
@@ -478,19 +488,27 @@ const STORY = {
 };
 /* Colleagues' words, quoted from his public LinkedIn recommendations; the Arabic is a translation. */
 const SAY = {
-  daar: ["Mazin Hafiz", ["Software Engineer, backend on Daar", "مهندس برمجيات، backend في Daar"], ["He is the only mobile developer on the team, so he plans the mobile work, owns its timelines and guides how the screens and flows are built. From the backend side he is easy to work with: he is clear about what he needs from an API and raises problems early.", "هو مطوّر الموبايل الوحيد في الفريق، فيخطط لعمل الموبايل ويتولى مواعيده ويوجّه طريقة بناء الشاشات ومسارات الاستخدام. ومن جهة الـ backend العمل معه سهل: واضح فيما يحتاجه من الـ API وينبّه للمشاكل مبكرًا."]],
-  mufead: ["Baraa Samy", ["Software Engineer, backend on Mufead", "مهندس برمجيات، backend في Mufead"], ["He set the timeline for the mobile work and explained how each feature should behave in the client and lawyer apps, which made it clear what the backend had to deliver. He is dependable and a good teammate.", "حدّد الجدول الزمني لعمل الموبايل وشرح كيف تعمل كل خاصية في تطبيقي العميل والمحامي، فكان واضحًا ما على الـ backend تسليمه. يُعتمد عليه وزميل جيد."]],
-  fitpod: ["Mohamed Idris", ["Senior Full Stack Developer, worked on MskCare and Fitpod", "Senior Full Stack Developer، عمل على MskCare و Fitpod"], ["He treats every project as if it were his own and gives it everything he has. That dedication shows in the quality of his work and in how much the team can rely on him.", "يتعامل مع كل مشروع كأنه مشروعه ويعطيه كل ما عنده. ويظهر ذلك في جودة عمله وفي مدى اعتماد الفريق عليه."]],
-  laundry: ["Mahmoud Ashri", ["Flutter Developer, built the driver app with me", "مطوّر Flutter، بنى معي تطبيق السائق"], ["He led the Laundry Locker project, and we built the driver app together. He planned the work, set the timeline and guided me through my part of it.", "قاد مشروع Laundry Locker وبنينا تطبيق السائق معًا. خطط للعمل وحدّد الجدول الزمني ووجّهني في الجزء الخاص بي."]],
+  daar: [["Mazin Hafiz", ["Software Engineer, backend on Daar", "مهندس برمجيات، backend في Daar"], ["He is the only mobile developer on the team, so he plans the mobile work, owns its timelines and guides how the screens and flows are built. From the backend side he is easy to work with: he is clear about what he needs from an API and raises problems early.", "هو مطوّر الموبايل الوحيد في الفريق، فيخطط لعمل الموبايل ويتولى مواعيده ويوجّه طريقة بناء الشاشات ومسارات الاستخدام. ومن جهة الـ backend العمل معه سهل: واضح فيما يحتاجه من الـ API وينبّه للمشاكل مبكرًا."]],
+    ["Mostafa Fawzi", ["UX/UI & Product Designer on Daar", "مصمم UX/UI والمنتج في Daar"], ["On Daar, Haitham is the only mobile developer. He plans the mobile work, owns its timeline and guides how the screens and flows are built. He is easy to work with.", "في Daar، هيثم هو مطوّر الموبايل الوحيد. يخطط لعمل الموبايل ويتولى جدوله الزمني ويوجّه طريقة بناء الشاشات ومسارات الاستخدام. والعمل معه سهل."]]],
+  mufead: [["Baraa Samy", ["Software Engineer, backend on Mufead", "مهندس برمجيات، backend في Mufead"], ["He set the timeline for the mobile work and explained how each feature should behave in the client and lawyer apps, which made it clear what the backend had to deliver. He is dependable and a good teammate.", "حدّد الجدول الزمني لعمل الموبايل وشرح كيف تعمل كل خاصية في تطبيقي العميل والمحامي، فكان واضحًا ما على الـ backend تسليمه. يُعتمد عليه وزميل جيد."]],
+    ["Mohamed Habib", ["Senior Software Engineer, backend on Mufead", "Senior Software Engineer، backend في Mufead"], ["He built both mobile apps, for clients and for lawyers, in Flutter. He came to each feature knowing what the app needed from the API, so we agreed on things quickly. He is organized, direct and reliable.", "بنى تطبيقي الموبايل للعملاء وللمحامين بـ Flutter. كان يأتي لكل خاصية وهو يعرف ما يحتاجه التطبيق من الـ API، فكنا نتفق بسرعة. منظّم وواضح ويُعتمد عليه."]],
+    ["Mostafa Fawzi", ["UX/UI & Product Designer on Mufead", "مصمم UX/UI والمنتج في Mufead"], ["At Mufead, Haitham owned the mobile app from requirements to release. As the designer I always knew what each screen needed and why, and he kept the timeline realistic.", "في Mufead، تولّى هيثم تطبيق الموبايل من المتطلبات حتى النشر. كمصمم كنت أعرف دائمًا ما تحتاجه كل شاشة ولماذا، وكان يحافظ على جدول زمني واقعي."]]],
+  fitpod: [["Mohamed Idris", ["Senior Full Stack Developer, worked on MskCare and Fitpod", "Senior Full Stack Developer، عمل على MskCare و Fitpod"], ["He treats every project as if it were his own and gives it everything he has. That dedication shows in the quality of his work and in how much the team can rely on him.", "يتعامل مع كل مشروع كأنه مشروعه ويعطيه كل ما عنده. ويظهر ذلك في جودة عمله وفي مدى اعتماد الفريق عليه."]], ["Mostafa Fawzi", ["UX/UI & Product Designer at Elmam", "مصمم UX/UI والمنتج في Elmam"], ["He took the requirements from the client, explained how the screens and flows should work, and owned the timeline. His direction on the design was clear, and what he built in Flutter matched what we agreed on.", "أخذ المتطلبات من العميل، وشرح كيف تعمل الشاشات ومسارات الاستخدام، وتولّى الجدول الزمني. توجيهه في التصميم كان واضحًا، وما بناه بـ Flutter طابق ما اتفقنا عليه."]]],
+  laundry: [["Mahmoud Ashri", ["Flutter Developer, built the driver app with me", "مطوّر Flutter، بنى معي تطبيق السائق"], ["He led the Laundry Locker project, and we built the driver app together. He planned the work, set the timeline and guided me through my part of it.", "قاد مشروع Laundry Locker وبنينا تطبيق السائق معًا. خطط للعمل وحدّد الجدول الزمني ووجّهني في الجزء الخاص بي."]],
+    ["Wali Eldin Elbasheer", ["Software Engineer, worked on the laundry system", "مهندس برمجيات، عمل على نظام المغسلة"], ["He demonstrated strong technical skills, a solid understanding of mobile development, and the ability to translate requirements into reliable and user-friendly solutions.", "أظهر مهارات تقنية قوية وفهمًا متينًا لتطوير الموبايل، وقدرة على تحويل المتطلبات إلى حلول موثوقة وسهلة الاستخدام."]], ["Mostafa Fawzi", ["UX/UI & Product Designer at Elmam", "مصمم UX/UI والمنتج في Elmam"], ["He took the requirements from the client, explained how the screens and flows should work, and owned the timeline. His direction on the design was clear, and what he built in Flutter matched what we agreed on.", "أخذ المتطلبات من العميل، وشرح كيف تعمل الشاشات ومسارات الاستخدام، وتولّى الجدول الزمني. توجيهه في التصميم كان واضحًا، وما بناه بـ Flutter طابق ما اتفقنا عليه."]]],
 };
 SAY.mskcare = SAY.fitpod;
 const SAYS = "https://www.linkedin.com/in/haitham-ahmed-a4626a19b/details/recommendations/";
-function sayHtml(id) { const q = SAY[id]; return q ? `<figure class="say"><blockquote>${L("“" + q[2][0] + "”", "«" + q[2][1] + "»")}</blockquote><figcaption><span><b>${q[0]}</b> · ${L(...q[1])}</span><a href="${SAYS}" target="_blank" rel="noopener">${L("On LinkedIn", "الأصل بالإنجليزية على LinkedIn")} ↗</a></figcaption></figure>` : ""; }
+function sayHtml(id, one) { const qs = SAY[id]; return qs ? (one ? qs.slice(0, 1) : qs).map((q) => `<figure class="say"><blockquote>${L("“" + q[2][0] + "”", "«" + q[2][1] + "»")}</blockquote><figcaption><span><b>${q[0]}</b> · ${L(...q[1])}</span><a href="${SAYS}" target="_blank" rel="noopener">${L("On LinkedIn", "الأصل بالإنجليزية على LinkedIn")} ↗</a></figcaption></figure>`).join("") : ""; }
 const linksHtml = (p) => (p.links.length ? `<div class="acts" style="margin-top:22px">${p.links.map(([t, u], i) => `<a class="btn mag${i ? "" : " main"}" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join("")}</div>` : "");
-const clipHtml = (c) => (c ? `<figure class="phone"><video src="${c.src}" poster="${c.poster}" muted loop playsinline preload="metadata" aria-label="${L(...c.alt)}"${matchMedia("(prefers-reduced-motion: reduce)").matches ? " controls" : " autoplay"} onclick="this.paused ? this.play() : this.pause()"></video><figcaption>${L(...c.cap)}</figcaption></figure>` : "");
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const vidHtml = (src, poster, alt) => `<video src="${src}" poster="${poster}" muted loop playsinline preload="none" aria-label="${alt}"${calm() ? " controls" : ""} onclick="this.paused ? this.play() : this.pause()"></video>`;
+const clipHtml = (c) => (c ? `<figure class="phone">${vidHtml(c.src, c.poster, L(...c.alt))}<figcaption>${L(...c.cap)}</figcaption></figure>` : "");
+const motionHtml = (p, s) => (s.motion ? `<div class="motion"><h4>${L("Motion", "الحركة")}</h4><p>${L("Short clips from the real app, sample data.", "مقاطع قصيرة من التطبيق الحقيقي ببيانات تجريبية.")}</p>
+    <div class="reel">${s.motion.map(([k, c]) => `<figure>${vidHtml(`assets/${p.id}-motion-${k}.mp4`, `assets/${p.id}-motion-${k}.jpg`, L(...c))}<figcaption>${L(...c)}</figcaption></figure>`).join("")}</div></div>` : "");
 function storyHtml(p) { const s = STORY[p.id]; if (!s) return "";
   return `<div class="story"><h3>${L(...s.t)}</h3><p class="lead">${L(...s.p)}</p>${linksHtml(p)}${s.facts ? `<div class="facts">${s.facts.map(([n, t]) => `<div><b>${L(...n)}</b>${L(...t)}</div>`).join("")}</div>` : ""}
-    <div class="tale${s.clip ? " clip" : ""}"><div class="chs${s.ch.length === 3 ? " three" : ""}">${s.ch.map(([h, t]) => `<div><h4>${L(...h)}</h4><p>${L(...t)}</p></div>`).join("")}</div>${clipHtml(s.clip)}</div></div>`; }
+    <div class="tale${s.clip ? " clip" : ""}"><div class="chs${s.ch.length === 3 ? " three" : ""}">${s.ch.map(([h, t]) => `<div><h4>${L(...h)}</h4><p>${L(...t)}</p></div>`).join("")}</div>${clipHtml(s.clip)}</div>${motionHtml(p, s)}</div>`; }
 
 render();
 
@@ -508,7 +526,9 @@ function openProject(id) {
     <div>${st?.noRole ? "" : `<h4>${L("My role", "دوري")}</h4><ul>${pts.map((x) => `<li>${L(...x)}</li>`).join("")}</ul>`}
       <h4>${L("What the app does", "ماذا يفعل التطبيق")}</h4><ul>${m.feat.map((x) => `<li>${L(...x)}</li>`).join("")}</ul></div></div>${sayHtml(p.id)}`;
   pushPanel(); bindMag($("modalBox")); modal.scrollTop = 0; void modal.offsetWidth; modal.classList.add("on"); modal.setAttribute("aria-hidden", "false"); document.documentElement.style.overflow = "hidden";
+  if (!calm()) modal.querySelectorAll("video").forEach((v) => seen.observe(v));
 }
+const seen = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting && opened) v.play().catch(() => {}); else v.pause(); }), { root: modal, threshold: 0.6 });
 function openContact() {
   opened = "@contact";
   const up = (i, h) => `<div class="up" style="--i:${i}">${h}</div>`;
@@ -520,7 +540,7 @@ function openContact() {
   pushPanel(); bindMag($("modalBox")); modal.scrollTop = 0; void modal.offsetWidth; modal.classList.add("on"); modal.setAttribute("aria-hidden", "false"); document.documentElement.style.overflow = "hidden";
 }
 const reopen = () => (opened === "@contact" ? openContact() : openProject(opened));
-function closeProject(fromBack) { if (!opened) return; opened = null; if (fromBack !== true && history.state?.panel) history.back(); document.activeElement?.blur(); modal.classList.remove("on"); modal.querySelector("video")?.pause(); modal.setAttribute("aria-hidden", "true"); document.documentElement.style.overflow = ""; }
+function closeProject(fromBack) { if (!opened) return; opened = null; if (fromBack !== true && history.state?.panel) history.back(); document.activeElement?.blur(); modal.classList.remove("on"); modal.querySelectorAll("video").forEach((v) => { seen.unobserve(v); v.pause(); }); modal.setAttribute("aria-hidden", "true"); document.documentElement.style.overflow = ""; }
 $("modalX").onclick = () => closeProject();
 addEventListener("popstate", () => closeProject(true));
 const pushPanel = () => { if (!history.state?.panel) history.pushState({ panel: 1 }, ""); };

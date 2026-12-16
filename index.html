@@ -151,7 +151,7 @@
   .tale { display: grid; gap: clamp(28px, 5vw, 72px); margin-top: 44px; align-items: start; } .tale.clip { grid-template-columns: minmax(0, 1fr) clamp(230px, 24vw, 300px); }
   .chs { display: grid; grid-template-columns: 1fr 1fr; gap: 30px clamp(24px, 3vw, 44px); } .chs.three { grid-template-columns: repeat(3, 1fr); } .chs h4 { color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: -.01em; text-transform: none; margin: 0 0 8px; } .chs div { border-top: 1px solid var(--line); padding-top: 16px; } .chs p { font-size: 15px; line-height: 1.6; }
   .phone { position: sticky; top: 24px; } .phone video { display: block; width: 100%; border-radius: 34px; border: 7px solid #16181f; background: #16181f; box-shadow: 0 30px 50px -26px var(--shadow), 0 0 0 1px var(--line); cursor: pointer; } .phone figcaption { font-size: 12px; line-height: 1.45; color: var(--dim); margin-top: 12px; text-align: center; }
-  .motion { margin-top: 56px; } .motion h4 { color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: -.01em; text-transform: none; margin: 0 0 6px; } .motion > p { font-size: 14px; } .reel[style*="--n"] { grid-template-columns: repeat(var(--n), minmax(170px, 1fr)); } .reel .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .02em; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; } .tag.t0 { background: color-mix(in srgb, #12a05a 16%, transparent); color: #0f8a4e; } .tag.t1 { background: color-mix(in srgb, #3a6fe0 16%, transparent); color: #2f62cc; } .tag.t2 { background: color-mix(in srgb, var(--ink) 9%, transparent); color: color-mix(in srgb, var(--ink) 70%, transparent); } [data-theme="dark"] .tag.t0 { color: #5fd39a; } [data-theme="dark"] .tag.t1 { color: #8fb0ff; }
+  .motion { margin-top: 56px; } .motion h4 { color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: -.01em; text-transform: none; margin: 0 0 6px; } .motion > p { font-size: 14px; } .reel[style*="--n"] { grid-template-columns: repeat(var(--n), minmax(140px, 1fr)); } .reel .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .02em; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; } .tag.t0 { background: color-mix(in srgb, #12a05a 16%, transparent); color: #0f8a4e; } .tag.t1 { background: color-mix(in srgb, #3a6fe0 16%, transparent); color: #2f62cc; } .tag.t2 { background: color-mix(in srgb, var(--ink) 9%, transparent); color: color-mix(in srgb, var(--ink) 70%, transparent); } [data-theme="dark"] .tag.t0 { color: #5fd39a; } [data-theme="dark"] .tag.t1 { color: #8fb0ff; }
   .reel { display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: clamp(14px, 1.8vw, 24px); margin-top: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
   .reel figure { scroll-snap-align: start; } .reel video { display: block; box-sizing: content-box; width: calc(100% - 14px); aspect-ratio: 540 / 1174; border-radius: 34px; border: 7px solid #16181f; background: #16181f; box-shadow: 0 24px 40px -24px var(--shadow), 0 0 0 1px var(--line); cursor: pointer; } .reel figcaption { font-size: 12.5px; line-height: 1.45; color: var(--dim); margin-top: 10px; }
   .say { margin-top: 34px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); } .say blockquote { color: var(--ink); font-size: 16px; line-height: 1.6; } .say figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 14px; font-size: 13px; } .say figcaption b { color: var(--ink); font-weight: 600; } .say a { color: var(--a); font-weight: 600; } .say a:hover { text-decoration: underline; } .modal .say { margin-top: 44px; } .modal .say + .say { margin-top: 16px; } .modal .say blockquote { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.5; }
@@ -483,20 +483,22 @@ const STORY = {
       [["Back in with a glance", "دخول بنظرة"], ["Clients and lawyers can sign back in with Face ID or a fingerprint. The choice is kept after signing out, and the app checks the session before letting anyone in.", "العميل والمحامي يمكنهما الدخول مجددًا بـ Face ID أو البصمة. ويبقى الاختيار محفوظًا بعد تسجيل الخروج، ويتحقق التطبيق من الجلسة قبل السماح بالدخول."]],
       [["Three languages, light and dark", "ثلاث لغات، فاتح وداكن"], ["Arabic, English and Urdu, with the layout turning right-to-left, and a dark theme. The app tells the server the chosen language, so notifications arrive in it too.", "العربية والإنجليزية والأردية، مع قلب الواجهة من اليمين لليسار، ووضع داكن. والتطبيق يُبلغ الخادم باللغة المختارة، فتصل الإشعارات بها أيضًا."]],
     ], noRole: true,
-    motionNote: ["Short clips from the live app.", "مقاطع قصيرة من التطبيق الفعلي."],
+    motionTitle: ["App tour", "جولة في التطبيق"],
+    motionNote: ["Recorded in the live app.", "تسجيلات من التطبيق الفعلي."],
     motion: [
-      { g: ["Client", "العميل"], items: [
-        ["order", ["A new request: pick the service, describe the case, choose the city and filters, then compare the plans.", "طلب جديد: اختر الخدمة، اكتب تفاصيل القضية، حدّد المدينة والفلاتر، ثم قارن الباقات."]],
-        ["client", ["The client's side: home, my orders, the offers received with the best value marked, an offer's details, the matched lawyer's call and WhatsApp buttons, notifications and account.", "جانب العميل: الرئيسية، طلباتي، العروض المستلمة مع تمييز الأفضل قيمة، تفاصيل العرض، أزرار الاتصال والواتساب بعد الربط مع المحامي، الإشعارات والحساب."]]
+      { g: ["Start", "البداية"], tone: 2, items: [
+        ["onboarding", ["Splash, welcome pages, then sign-in.", "شاشة البداية والترحيب، ثم تسجيل الدخول."]],
       ] },
-      { g: ["Lawyer", "المحامي"], items: [
-        ["offer", ["The lawyer side: confirm the category, then send an offer as a fixed fee or a fee plus a share of the judgment, split into payments.", "من ناحية المحامي: يؤكد التصنيف، ثم يقدّم عرضه بمبلغ ثابت أو مبلغ مع نسبة من الحكم، مقسّمًا على دفعات."]],
-        ["lawyer", ["The lawyer's side: incoming requests, contact kept private until an offer is accepted, questions to the client, the order's activity log, the points wallet, licence verification and hiring another lawyer.", "جانب المحامي: الطلبات الواردة، بيانات التواصل مخفية حتى قبول العرض، أسئلة للعميل، سجل نشاط الطلب، محفظة النقاط، التحقق من الرخصة والاستعانة بمحامٍ آخر."]]
+      { g: ["Client", "العميل"], tone: 0, items: [
+        ["order", ["A new request, step by step.", "طلب جديد خطوة بخطوة."]],
+        ["client", ["Orders, offers and the matched lawyer.", "الطلبات والعروض والمحامي المختار."]],
       ] },
-      { g: ["Across the app", "في التطبيق كله"], items: [
-        ["language", ["Arabic, English and Urdu, switched live, with the layout turning around.", "العربية والإنجليزية والأردية، تتغيّر فورًا والشاشة تنقلب معها."]],
-        ["theme", ["Dark mode, applied at once across the app.", "الوضع الداكن، يُطبَّق على التطبيق كله فورًا."]],
-        ["onboarding", ["The animated splash, then the welcome pages and sign-in.", "شاشة البداية المتحركة، ثم صفحات الترحيب وتسجيل الدخول."]]
+      { g: ["Lawyer", "المحامي"], tone: 1, items: [
+        ["offer", ["Sending an offer, paid in instalments.", "تقديم عرض مقسّم على دفعات."]],
+        ["lawyer", ["Requests, questions, wallet and licence.", "الطلبات والأسئلة والمحفظة والرخصة."]],
+      ] },
+      { g: ["Settings", "الإعدادات"], tone: 2, items: [
+        ["settings", ["Three languages, then dark mode.", "ثلاث لغات، ثم الوضع الداكن."]],
       ] },
     ] },
   fitpod: {
@@ -526,8 +528,8 @@ const linksHtml = (p) => (p.links.length ? `<div class="acts" style="margin-top:
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const vidHtml = (src, poster, alt) => `<video src="${src}" poster="${poster}" muted loop playsinline preload="none" aria-label="${alt}"${calm() ? " controls" : ""} onclick="this.paused ? this.play() : this.pause()"></video>`;
 const clipHtml = (c) => (c ? `<figure class="phone">${vidHtml(c.src, c.poster, L(...c.alt))}<figcaption>${L(...c.cap)}</figcaption></figure>` : "");
-const motionHtml = (p, s) => (s.motion ? `<div class="motion"><h4>${L("Motion", "الحركة")}</h4><p>${L(...(s.motionNote || ["Short clips from the real app, sample data.", "مقاطع قصيرة من التطبيق الحقيقي ببيانات تجريبية."]))}</p>
-    <div class="reel"${s.motion[0].g ? ` style="--n:${s.motion.reduce((a, gr) => a + gr.items.length, 0)}"` : ""}>${(s.motion[0].g ? s.motion : [{ items: s.motion }]).map((gr, gi) => gr.items.map(([k, c]) => `<figure>${gr.g ? `<span class="tag t${gi}">${L(...gr.g)}</span>` : ""}${vidHtml(`assets/${p.id}-motion-${k}.mp4`, `assets/${p.id}-motion-${k}.jpg`, L(...c))}<figcaption>${L(...c)}</figcaption></figure>`).join("")).join("")}</div></div>` : "");
+const motionHtml = (p, s) => (s.motion ? `<div class="motion"><h4>${L(...(s.motionTitle || ["Motion", "الحركة"]))}</h4><p>${L(...(s.motionNote || ["Short clips from the real app, sample data.", "مقاطع قصيرة من التطبيق الحقيقي ببيانات تجريبية."]))}</p>
+    <div class="reel"${s.motion[0].g ? ` style="--n:${s.motion.reduce((a, gr) => a + gr.items.length, 0)}"` : ""}>${(s.motion[0].g ? s.motion : [{ items: s.motion }]).map((gr, gi) => gr.items.map(([k, c]) => `<figure>${gr.g ? `<span class="tag t${gr.tone ?? gi}">${L(...gr.g)}</span>` : ""}${vidHtml(`assets/${p.id}-motion-${k}.mp4`, `assets/${p.id}-motion-${k}.jpg`, L(...c))}<figcaption>${L(...c)}</figcaption></figure>`).join("")).join("")}</div></div>` : "");
 function storyHtml(p) { const s = STORY[p.id]; if (!s) return "";
   return `<div class="story"><h3>${L(...s.t)}</h3><p class="lead">${L(...s.p)}</p>${linksHtml(p)}${s.facts ? `<div class="facts">${s.facts.map(([n, t]) => `<div><b>${L(...n)}</b>${L(...t)}</div>`).join("")}</div>` : ""}
     <div class="tale${s.clip ? " clip" : ""}"><div class="chs${s.ch.length === 3 ? " three" : ""}">${s.ch.map(([h, t]) => `<div><h4>${L(...h)}</h4><p>${L(...t)}</p></div>`).join("")}</div>${clipHtml(s.clip)}</div>${motionHtml(p, s)}</div>`; }

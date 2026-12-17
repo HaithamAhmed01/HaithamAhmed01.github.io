@@ -317,8 +317,8 @@ const PJ = [
     lead: ["A laundry service with two apps: one for customers and one for drivers. I managed the team that built it.", "خدمة مغسلة بتطبيقين: واحد للعملاء وواحد للسائقين. أدرت الفريق الذي بناها."],
     pts: [["Managed a team of 3, set the timeline and shipped the customer and driver apps.", "أدرت فريقًا من 3، حددت الجدول الزمني وسلّمت تطبيقي العميل والسائق."]], links: [] },
   { id: "seyamy", c: ["#3fa27d", "#2b4560"], n: "Seyamy", ext: "png", shots: 4, s: ["10K+ downloads", "+10 آلاف تحميل"], sub: ["Personal project", "مشروع شخصي"],
-    d: ["Arabic and English fasting tracker, built alone.", "متتبّع صيام بالعربية والإنجليزية، بنيته بمفردي."],
-    lead: ["An Arabic and English fasting tracker that I designed, built and published alone.", "متتبّع صيام بالعربية والإنجليزية صمّمته وبنيته ونشرته بمفردي."],
+    d: ["Arabic and English fasting tracker I built and published.", "متتبّع صيام بالعربية والإنجليزية بنيته ونشرته."],
+    lead: ["An Arabic and English fasting tracker. Mostafa Fawzi designed it; I built it and published it on Google Play.", "متتبّع صيام بالعربية والإنجليزية. صمّمه مصطفى فوزي، وأنا بنيته ونشرته على Google Play."],
     pts: [["10K+ downloads on Google Play.", "+10 آلاف تحميل على Google Play."], ["Source code is public on GitHub.", "الكود مفتوح على GitHub."]],
     links: [["Google Play", GP + "com.seyamy.seyamy"], ["GitHub", "https://github.com/HaithamAhmed01/seyamy"]] },
   { id: "fff", ico: true, n: "FFF Real Estate", ext: "jpg", shots: 3, land: true, own: true, old: true, s: ["User and agent apps", "تطبيقا المستخدم والوكيل"], sub: ["Flutter Developer at Grids Apps · 2022", "مطوّر Flutter في Grids Apps · 2022"],
@@ -617,6 +617,137 @@ const STORY = {
       ] },
       { g: ["Family", "العائلة"], tone: 2, items: [
         ["family", ["Adding a child to the account.", "إضافة طفل إلى الحساب."]],
+      ] },
+    ] },
+  satax: {
+    t: ["A shipment, from pickup to doorstep", "الشحنة من الاستلام لباب البيت"],
+    p: ["Sata Express is a shipping service with two apps: one for customers who send shipments, and one for the drivers who deliver them. I built both Flutter apps on my own at Marslia, connected to the company's server.", "Sata Express خدمة شحن بتطبيقين: تطبيق للعملاء الذين يرسلون الشحنات، وتطبيق للسائقين الذين يوصلونها. بنيت تطبيقي Flutter بمفردي في Marslia، متصلين بسيرفر الشركة."],
+    facts: [[["Solo", "بمفردي"], ["I built both apps", "بنيت التطبيقين"]], [["2 apps", "تطبيقان"], ["customer and driver", "العميل والسائق"]], [["2 points", "نقطتان"], ["on the map: pickup and delivery", "على الخريطة: الاستلام والتسليم"]]],
+    ch: [
+      [["Sending a shipment", "إرسال شحنة"], ["The customer adds the sender's name, the shipment type and its weight, and marks the pickup address on the map. The app turns the pin into a street address.", "العميل يكتب اسم المرسل ونوع الشحنة ووزنها، ويحدد عنوان الاستلام على الخريطة، والتطبيق يحوّل الدبوس إلى عنوان الشارع."]],
+      [["The recipient", "المستلم"], ["Then the recipient: name, delivery address on the map, phone number with a country picker, postal code and notes. The whole order is reviewed on one screen before it is confirmed.", "ثم المستلم: الاسم وعنوان التوصيل على الخريطة ورقم الهاتف مع اختيار الدولة والرمز البريدي والملاحظات. ويراجع العميل الطلب كله في شاشة واحدة قبل التأكيد."]],
+      [["Orders and tracking", "الطلبات والتتبع"], ["My Orders shows each shipment with its status and price. The customer rates a delivered order with stars and a comment, and tracks any order by its number.", "صفحة طلباتي تعرض كل شحنة بحالتها وسعرها. العميل يقيّم الطلب المُسلَّم بالنجوم وتعليق، ويتتبع أي طلب برقمه."]],
+      [["The driver app", "تطبيق السائق"], ["Drivers sign up with a phone number and a one-time code, then send their national ID, driving licence and a photo of the car. The home screen lists new orders; each one opens with the sender and recipient details and buttons to accept or decline.", "السائق يسجّل برقم الهاتف ورمز لمرة واحدة، ثم يرسل البطاقة الشخصية ورخصة القيادة وصورة السيارة. الرئيسية تعرض الطلبات الجديدة، وكل طلب يفتح ببيانات المرسل والمستلم وزرّي القبول والرفض."]],
+      [["Built alone", "بنيتهما بمفردي"], ["I built both apps on my own and connected them to the company's server, in Arabic and English. They were not released on the stores.", "بنيت التطبيقين بمفردي ووصلتهما بسيرفر الشركة، بالعربية والإنجليزية. لم يُنشرا على المتاجر."]],
+    ], noRole: true,
+    motionTitle: ["App tour", "جولة في التطبيق"],
+    motionNote: ["Recorded in the real apps, with demo data in place of the server.", "تسجيلات من التطبيقين الحقيقيين، ببيانات تجريبية بدل السيرفر."],
+    motion: [
+      { g: ["Start", "البداية"], tone: 2, items: [
+        ["start", ["Onboarding, sign-in, then home.", "شاشات التعريف وتسجيل الدخول، ثم الرئيسية."]],
+      ] },
+      { g: ["Send", "الإرسال"], tone: 0, items: [
+        ["sender", ["The sender and the pickup point on the map.", "المرسل ونقطة الاستلام على الخريطة."]],
+        ["recipient", ["The recipient, then the order review.", "المستلم، ثم مراجعة الطلب."]],
+      ] },
+      { g: ["Orders", "الطلبات"], tone: 1, items: [
+        ["orders", ["Rating a delivery and tracking an order.", "تقييم شحنة وتتبع طلب."]],
+      ] },
+      { g: ["Driver", "السائق"], tone: 2, items: [
+        ["driver", ["Sign-in, new orders and an order's details.", "تسجيل الدخول والطلبات الجديدة وتفاصيل الطلب."]],
+      ] },
+    ] },
+  gradvest: {
+    t: ["Where graduation projects meet investors", "حيث تلتقي مشاريع التخرج بالمستثمرين"],
+    p: ["Gradvest is a marketplace for graduation projects. Graduates and specialists list their projects with a budget, and students and investors browse them, talk to the owner and buy. I built the Flutter app as a freelancer.", "Gradvest سوق لمشاريع التخرج. الخريجون والمتخصصون يعرضون مشاريعهم بميزانية، والطلاب والمستثمرون يتصفحونها ويتحدثون مع صاحب المشروع ويشترون. بنيت تطبيق Flutter كمطوّر مستقل."],
+    facts: [[["4", "4"], ["user types: graduated, specialist, student and investor", "أنواع مستخدمين: خريج، متخصص، طالب ومستثمر"]], [["2 sides", "طرفان"], ["owners and buyers, each with their own screens", "أصحاب المشاريع والمشترون، لكل منهم شاشاته"]], [["Live", "مباشرة"], ["chat between buyer and owner", "محادثة بين المشتري وصاحب المشروع"]]],
+    ch: [
+      [["Two kinds of users", "نوعان من المستخدمين"], ["The user picks a type at sign-up. Graduates and specialists get a button to add projects. Students and investors get Buy Now and a chat button on every project.", "يختار المستخدم نوعه عند التسجيل. الخريجون والمتخصصون لهم زر لإضافة المشاريع، والطلاب والمستثمرون لهم \"اشترِ الآن\" وزر محادثة في كل مشروع."]],
+      [["Listing a project", "إضافة مشروع"], ["Title, description, budget and a photo from the phone.", "العنوان والوصف والميزانية وصورة من الهاتف."]],
+      [["Browsing and buying", "التصفح والشراء"], ["A feed of projects with photo and budget, a details page, then an order summary with taxes before paying.", "قائمة مشاريع بالصورة والميزانية، وصفحة تفاصيل، ثم ملخص الطلب مع الضريبة قبل الدفع."]],
+      [["Offers and chat", "العروض والمحادثة"], ["The owner sees the offers list and replies in a chat that updates live (Cloud Firestore).", "صاحب المشروع يرى قائمة العروض ويرد في محادثة تتحدث مباشرة (Cloud Firestore)."]],
+    ], noRole: true,
+    motionTitle: ["App tour", "جولة في التطبيق"],
+    motionNote: ["Recorded in the real app with demo projects; the chat runs on demo data.", "تسجيلات من التطبيق الحقيقي بمشاريع تجريبية، والمحادثة ببيانات تجريبية."],
+    motion: [
+      { g: ["Start", "البداية"], tone: 2, items: [
+        ["start", ["Sign-up and the four user types.", "التسجيل وأنواع المستخدمين الأربعة."]],
+      ] },
+      { g: ["Owner", "صاحب المشروع"], tone: 0, items: [
+        ["add", ["Adding a project.", "إضافة مشروع."]],
+        ["chat", ["Replying to an offer.", "الرد على عرض."]],
+      ] },
+      { g: ["Buyer", "المشتري"], tone: 1, items: [
+        ["buy", ["A project, Buy Now, then the order summary.", "مشروع، ثم \"اشترِ الآن\"، ثم ملخص الطلب."]],
+      ] },
+    ] },
+  seyamy: {
+    t: ["Count the days, and get a reminder for each one", "عُدّ الأيام، وتذكير لكل يوم منها"],
+    p: ["Seyamy helps you keep track of the days you still have to fast. You set how many, the app reminds you the night before and again before suhoor, and the counter goes down each time you mark a day as fasted. Mostafa Fawzi designed it, and I built it and published it on Google Play.", "صيامي يساعدك تتابع الأيام المتبقية عليك من الصيام. تحدد عددها، والتطبيق يذكّرك في الليلة السابقة ومرة أخرى قبل السحور، والعدّاد ينقص كلما سجّلت أنك صمت يومًا. صمّمه مصطفى فوزي، وأنا بنيته ونشرته على Google Play."],
+    facts: [[["10K+", "+10 آلاف"], ["downloads on Google Play", "تحميل على Google Play"]], [["4.5", "4.5"], ["rating on Google Play", "تقييم على Google Play"]], [["3 kinds", "3 أنواع"], ["of reminders: your days, Mondays and Thursdays, the white days", "من التذكير: أيامك، والاثنين والخميس، والأيام البيض"]]],
+    ch: [
+      [["Design and build", "التصميم والبناء"], ["A personal project. Mostafa Fawzi designed the screens; I built the app in Flutter, published it on Google Play, and keep its source code public on GitHub.", "مشروع شخصي. صمّم مصطفى فوزي الشاشات، وأنا بنيت التطبيق بـ Flutter ونشرته على Google Play، والكود مفتوح على GitHub."]],
+      [["Your days, counted", "أيامك معدودة"], ["Pick the number of days from a wheel. Each time you tap \"Fast for a day\" the counter goes down, with a short congratulation and confetti. When it reaches zero, the reminders stop.", "تختار عدد الأيام من عجلة أرقام. كل مرة تضغط \"صمت يومًا\" ينقص العدّاد، مع تهنئة قصيرة واحتفال. وعندما يصل للصفر تتوقف التذكيرات."]],
+      [["Reminded on time", "تذكير في وقته"], ["A reminder the evening before each fasting day and another before suhoor. You can also turn on weekly reminders for Mondays and Thursdays, and for the white days, the 13th, 14th and 15th of each Hijri month.", "تذكير في مساء اليوم السابق لكل يوم صيام، وآخر قبل السحور. ويمكن أيضًا تفعيل تذكير أسبوعي بصيام الاثنين والخميس، وتذكير بالأيام البيض: 13 و14 و15 من كل شهر هجري."]],
+      [["The virtues of fasting", "فضل الصيام"], ["Seven sections with hadith on the ten days of Dhul-Hijjah, Mondays and Thursdays, Shawwal, the white days, Ashura and Arafah, plus what breaks a fast.", "سبعة أقسام بالأحاديث عن العشر من ذي الحجة، والاثنين والخميس، والست من شوال، والأيام البيض، وعاشوراء، وعرفة، ومبطلات الصيام."]],
+      [["Two languages, light and dark", "لغتان، فاتح وداكن"], ["Arabic and English with the layout turning right-to-left, a dark or automatic theme, and small Rive and Lottie animations.", "العربية والإنجليزية مع قلب الواجهة من اليمين لليسار، ووضع داكن أو تلقائي، وحركات بسيطة بـ Rive و Lottie."]],
+      [["Published", "النشر"], ["Seyamy is live on Google Play with more than 10,000 downloads and a 4.5 rating.", "صيامي متاح على Google Play بأكثر من 10 آلاف تحميل وتقييم 4.5."]],
+    ], noRole: true,
+    motionTitle: ["App tour", "جولة في التطبيق"],
+    motionNote: ["Recorded in the real app.", "تسجيلات من التطبيق الحقيقي."],
+    motion: [
+      { g: ["Start", "البداية"], tone: 2, items: [
+        ["start", ["The logo, the welcome pages, then home.", "الشعار، ثم صفحات الترحيب، ثم الرئيسية."]],
+      ] },
+      { g: ["Fasting", "الصيام"], tone: 0, items: [
+        ["count", ["Set the days, then mark one as fasted.", "تحديد الأيام، ثم تسجيل يوم صيام."]],
+        ["virtues", ["The virtues of fasting, one section open.", "فضل الصيام، مع فتح أحد الأقسام."]],
+      ] },
+      { g: ["Settings", "الإعدادات"], tone: 2, items: [
+        ["settings", ["Reminders on, English, then dark mode.", "تفعيل التذكير، ثم الإنجليزية، ثم الوضع الداكن."]],
+      ] },
+    ] },
+  bareeq: {
+    t: ["A car wash that comes with photos", "غسيل سيارات بالصور قبل وبعد"],
+    p: ["Bareeq is a car wash service that comes to the car. I built its two Flutter apps: one where customers buy wash packages and follow their orders, and one where workers take the orders and photograph each car before and after the wash.", "Bareeq خدمة غسيل سيارات تأتي إلى مكان السيارة. بنيت تطبيقيها بـ Flutter: تطبيق يشتري فيه العميل باقات الغسيل ويتابع طلباته، وتطبيق يستلم فيه العامل الطلبات ويصوّر كل سيارة قبل الغسيل وبعده."],
+    facts: [[["2 apps", "تطبيقان"], ["one for customers, one for workers", "واحد للعملاء وواحد للعمال"]], [["Monthly", "شهرية"], ["wash packages, paid by card", "باقات غسيل، والدفع بالبطاقة"]], [["Before & after", "قبل وبعد"], ["photos for each wash", "صور لكل غسلة"]]],
+    ch: [
+      [["Two apps, one service", "تطبيقان لخدمة واحدة"], ["The customer app sells the washes and shows each order. The worker app lists the orders waiting, with the car, the plate, the area and the customer's preferred time.", "تطبيق العميل يبيع الغسلات ويعرض كل طلب. وتطبيق العامل يعرض الطلبات المنتظرة، مع السيارة واللوحة والمنطقة والوقت المفضل للعميل."]],
+      [["Packages and payment", "الباقات والدفع"], ["Monthly packages with the number of washes and a price that includes tax, paid by card through a payment page inside the app. A single wash outside the packages can be ordered too.", "باقات شهرية بعدد الغسلات وسعر شامل الضريبة، والدفع بالبطاقة عبر صفحة دفع داخل التطبيق. ويمكن أيضًا طلب غسلة واحدة خارج الباقات."]],
+      [["Where and when", "المكان والموعد"], ["The customer adds the car, confirms its location on the map, where the app checks it is inside the service area, and picks the preferred days and times. An appointment can be postponed.", "العميل يضيف سيارته ويؤكد موقعها على الخريطة، ويتأكد التطبيق أنه داخل منطقة الخدمة، ثم يختار الأيام والأوقات المفضلة. ويمكن تأجيل الموعد."]],
+      [["Photos as proof", "الصور كدليل"], ["The worker photographs the car before cleaning and again after. Sending the after photos finishes the order, and the customer sees both in the order, then rates the worker.", "العامل يصوّر السيارة قبل التنظيف ثم بعده. إرسال صور ما بعد التنظيف ينهي الطلب، ويرى العميل الصورتين في الطلب ثم يقيّم العامل."]],
+      [["Workers are checked", "العمال موثّقون"], ["A new worker uploads both sides of their national ID, and the account waits for the admin to approve it before any order comes in.", "العامل الجديد يرفع وجهي بطاقته الشخصية، وينتظر حسابه موافقة الإدارة قبل أن تصله أي طلبات."]],
+    ], noRole: true,
+    motionTitle: ["App tour", "جولة في التطبيق"],
+    motionNote: ["Recorded in the real apps, with demo data while their server is offline.", "تسجيلات من التطبيقين الحقيقيين، ببيانات تجريبية لأن السيرفر متوقف."],
+    motion: [
+      { g: ["Start", "البداية"], tone: 2, items: [
+        ["start", ["Sign in, then the washes left this month.", "تسجيل الدخول، ثم الغسلات المتبقية هذا الشهر."]],
+      ] },
+      { g: ["Customer", "العميل"], tone: 0, items: [
+        ["plans", ["A package, its details, then the payment summary.", "باقة وتفاصيلها، ثم ملخص الدفع."]],
+        ["orders", ["An order with photos before and after, then a rating.", "طلب بصور قبل وبعد، ثم التقييم."]],
+      ] },
+      { g: ["Worker", "العامل"], tone: 1, items: [
+        ["worker", ["The order's details, then photos before the wash.", "تفاصيل الطلب، ثم الصور قبل الغسيل."]],
+        ["after", ["Photos after the wash, ready to finish the order.", "الصور بعد الغسيل، جاهزة لإنهاء الطلب."]],
+      ] },
+    ] },
+  donedeal: {
+    t: ["From listing to commission", "من الإعلان إلى العمولة"],
+    p: ["Done Deal pays property marketers a commission: they find a listing, send it to a client, and upload the signed contract. I led the project at first, then redesigned the app, connected it to the backend and took it live.", "Done Deal يتيح لمسوّقي العقارات كسب عمولة: يجدون العقار، ويرسلونه لعميل، ثم يرفعون العقد الموقّع. قُدت المشروع في البداية، ثم أعدت تصميم التطبيق وربطته بالـ backend ونشرته."],
+    facts: [[["2 accounts", "نوعان من الحسابات"], ["marketer and regular user", "مسوّق ومستخدم عادي"]], [["6 filters", "6 فلاتر"], ["area, price, space, rooms, baths and floor", "المنطقة والسعر والمساحة والغرف والحمامات والدور"]], [["2 languages", "لغتان"], ["Arabic and English", "العربية والإنجليزية"]]],
+    ch: [
+      [["Led, then rebuilt", "القيادة ثم إعادة البناء"], ["I led the project in its first phase. Later I redesigned the app, connected every screen to the backend API and released it live.", "قُدت المشروع في مرحلته الأولى، ثم أعدت تصميم التطبيق وربطت كل شاشاته بالـ API ونشرته."]],
+      [["Sign-up and review", "التسجيل والمراجعة"], ["Sign-up with a phone number and a 4-digit code, then the marketer uploads the national ID, front and back. The account waits for review before it can work.", "التسجيل برقم الهاتف ورمز من 4 أرقام، ثم يرفع المسوّق البطاقة من الأمام والخلف، ويُراجَع الحساب قبل تفعيله."]],
+      [["Find a property", "البحث عن عقار"], ["A feed of listings with photos, price, rooms, baths and space. Search by name or filter by six fields, and keep a favourites list.", "إعلانات بالصور والسعر والغرف والحمامات والمساحة، وبحث بالاسم أو بستة فلاتر، وقائمة مفضلة."]],
+      [["A request for a client", "طلب لعميل"], ["The property page shows the photos, features and description. A request sends the client's name, phone and a message.", "صفحة العقار تعرض الصور والمميزات والوصف، والطلب يرسل اسم العميل ورقمه ورسالة."]],
+      [["Contract and commission", "العقد والعمولة"], ["The marketer picks the developer, adds the client and uploads a photo of the contract. The transactions list shows each commission percentage and amount, and the balance sits on the profile.", "يختار المسوّق الشركة ويضيف بيانات العميل ويرفع صورة العقد. قائمة المعاملات تعرض نسبة العمولة والمبلغ، والرصيد في الملف الشخصي."]],
+      [["News and chat", "الأخبار والمحادثة"], ["A news section, chat with the Done Deal team through Firestore, and changing the name and password, in Arabic and English.", "قسم للأخبار، ومحادثة مع فريق Done Deal عبر Firestore، وتغيير الاسم وكلمة المرور، بالعربية والإنجليزية."]],
+      [["Shipped", "النشر"], ["The app went live. Its server is offline now.", "نُشر التطبيق، والسيرفر متوقف الآن."]],
+    ], noRole: true,
+    motionTitle: ["App tour", "جولة في التطبيق"],
+    motionNote: ["Recorded in the real app, with demo data while its server is offline.", "تسجيلات من التطبيق الحقيقي، ببيانات تجريبية لأن السيرفر متوقف."],
+    motion: [
+      { g: ["Start", "البداية"], tone: 2, items: [
+        ["start", ["Welcome screen, sign-in, then the listings.", "شاشة الترحيب وتسجيل الدخول، ثم الإعلانات."]],
+      ] },
+      { g: ["Find", "البحث"], tone: 0, items: [
+        ["search", ["Filter by area and rooms.", "فلترة بالمنطقة وعدد الغرف."]],
+        ["request", ["A property's photos, then a request for a client.", "صور العقار، ثم طلب لعميل."]],
+      ] },
+      { g: ["Earn", "العمولة"], tone: 1, items: [
+        ["contract", ["Send a contract, then see the commission.", "إرسال العقد، ثم العمولة."]],
       ] },
     ] },
 };

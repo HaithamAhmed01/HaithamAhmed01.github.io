@@ -1,0 +1,91 @@
+/* Contact section and footer */
+.contact {
+  position: relative;
+  z-index: 2;
+  --bg: #0b0e12;
+  background: #0b0e12;
+  padding: clamp(70px, 13vh, 150px) clamp(20px, 4vw, 60px) 40px;
+  color: var(--body);
+}
+.contact .inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(28px, 6vw, 100px);
+  align-items: start;
+}
+[dir="rtl"] input[type="email"] { text-align: right; }
+[data-theme="dark"] .contact { border-top: 1px solid rgba(255,255,255,0.14); }
+.contact h2 {
+  font-size: clamp(44px, 7.4vw, 116px);
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 24px;
+}
+.contact .actions { margin-top: 28px; }
+.footer {
+  max-width: 1400px;
+  margin: 80px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Form */
+form { display: grid; gap: 12px; }
+form input,
+form textarea {
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 16px;
+  width: 100%;
+  outline: none;
+}
+::placeholder { color: var(--dim); opacity: 1; }
+form input:focus,
+form textarea:focus {
+  border-color: var(--ink);
+}
+form textarea { min-height: 130px; resize: vertical; }
+form .btn { justify-self: start; }
+.status { font-size: 13px; min-height: 1.4em; }
+.status.ok { color: var(--ok); }
+
+/* Contact page inside the panel */
+.contact-page h2 { font-size: clamp(44px, 8vw, 120px); margin-bottom: 26px; }
+.contact-page h2 .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.contact-page h2 .line span {
+  display: block;
+  translate: 0 115%;
+  transition: translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i) * 110ms + 380ms);
+}
+.panel.on .contact-page h2 .line span { translate: 0 0; }
+.contact-page .rise {
+  opacity: 0;
+  translate: 0 26px;
+  transition: opacity 0.6s, translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i) * 80ms + 650ms);
+}
+.panel.on .contact-page .rise { opacity: 1; translate: 0 0; }
+.contact-page .lead { max-width: 30em; }
+.contact-page .columns { margin-top: 36px; align-items: start; }
+
+@media (max-width: 900px) {
+  .contact .inner { grid-template-columns: minmax(0, 1fr); }
+}

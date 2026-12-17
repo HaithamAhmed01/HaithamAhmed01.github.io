@@ -6,17 +6,10 @@
 <title>Haitham Ahmed · Senior Flutter Developer · Mobile Lead</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0b0e12" id="tc">
-<script>/* theme: the visitor's own choice if they made one, otherwise the device. ?theme=light|dark forces one (for testing) */
-(function () { var q = new URLSearchParams(location.search).get("theme"), m = matchMedia("(prefers-color-scheme: light)"), ok = function (t) { return t === "light" || t === "dark"; };
-  function set() { var s = null; try { s = localStorage.getItem("theme"); } catch (e) {} var t = ok(q) ? q : ok(s) ? s : m.matches ? "light" : "dark"; document.documentElement.dataset.theme = t; document.getElementById("tc").content = t === "light" ? "#f1f4f7" : "#0b0e12"; var b = document.getElementById("theme"); if (b) { b.setAttribute("aria-label", t === "light" ? "Dark mode" : "Light mode"); } }
-  /* the new theme opens as a circle growing out of the switch; browsers without view transitions get a plain colour fade */
-  window.flipTheme = function () { var d = document.documentElement, go = function () { q = null; try { localStorage.setItem("theme", d.dataset.theme === "light" ? "dark" : "light"); } catch (e) {} set(); };
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return go();
-    if (!document.startViewTransition) { d.classList.add("fade"); go(); return setTimeout(function () { d.classList.remove("fade"); }, 550); }
-    var r = document.getElementById("theme").getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    document.startViewTransition(go).ready.then(function () { d.animate({ clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + R + "px at " + x + "px " + y + "px)"] }, { duration: 750, easing: "cubic-bezier(.76, 0, .24, 1)", pseudoElement: "::view-transition-new(root)" }); }).catch(function () {}); };
-  set(); m.addEventListener("change", set); addEventListener("DOMContentLoaded", set); })();</script>
+<meta name="theme-color" content="#0b0e12" id="theme-color">
+<script src="js/theme.js"></script>
+
+<!-- Search and link previews -->
 <meta name="description" content="Haitham Ahmed, Senior Flutter Developer and Mobile Lead. 5 years building and leading iOS and Android apps for the Saudi market.">
 <meta property="og:title" content="Haitham Ahmed · Senior Flutter Developer">
 <meta property="og:description" content="5 years building and leading iOS and Android apps for the Saudi market.">
@@ -27,167 +20,115 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://haithamahmed01.github.io/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Styles: the order matters, later files build on earlier ones -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300..700&display=swap" rel="stylesheet">
-<style>
-  /* The phone is the page: each app's colour floods out from behind it as you scroll. */
-  :root { --bg: #0b0e12; --ink: #f2f5f8; --body: #a3adb9; --dim: #7f8a97; --line: rgba(255,255,255,.14); --a: #7cc0ff; --card: rgba(255,255,255,.05); --a-rgb: 124,192,255; --hi: #fff; --on-a: #0b0e12; --ok: #6ee7b7; --panel: #0b0e12; --x-bg: #1a1f26; --shadow: #000; --field: rgba(255,255,255,.06); }
-  [data-theme="light"] { --bg: #f1f4f7; --ink: #0c1117; --body: #46505c; --dim: #66717e; --line: rgba(12,17,23,.14); --a: #0553b1; --card: rgba(12,17,23,.04); --a-rgb: 5,83,177; --hi: #0c1117; --on-a: #fff; --ok: #0a7d56; --panel: #f1f4f7; --x-bg: #e2e7ec; --shadow: rgba(20,35,55,.4); --field: rgba(12,17,23,.04); }
-  .layer.color, .end { --ink: #fff; --body: rgba(255,255,255,.86); --dim: rgba(255,255,255,.74); --line: rgba(255,255,255,.3); --hi: #fff; --a: #fff; --a-rgb: 255,255,255; --field: rgba(255,255,255,.12); --card: rgba(255,255,255,.1); --ok: #c9ffe4; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--body); font-family: Alexandria, "SF Arabic", "Geeza Pro", Tahoma, sans-serif; font-weight: 350; font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
-  a { color: inherit; text-decoration: none; } button { font: inherit; color: inherit; }
-  ::selection { background: var(--a); color: var(--on-a); }
-  :focus-visible { outline: 2px solid var(--a); outline-offset: 3px; }
-  .swap { position: fixed; inset: 0; z-index: 60; background: #0b0e12; display: grid; place-items: center; color: #fff; font-size: clamp(40px, 8vw, 110px); font-weight: 600; translate: 0 100%; visibility: hidden; }
-  .swap.in { visibility: visible; translate: 0 0; transition: translate .7s cubic-bezier(.76, 0, .24, 1); } .swap.in.out { translate: 0 -100%; }
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/panel.css">
+<link rel="stylesheet" href="css/stage.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/project-page.css">
+<link rel="stylesheet" href="css/contact.css">
 
-  .btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 40px; padding: 11px 20px; font-size: 14px; line-height: 1.5; font-weight: 500; cursor: pointer; white-space: nowrap; transition: background .25s, border-color .25s, color .25s; }
-  .btn:hover { border-color: var(--ink); } .btn.main { background: var(--ink); border-color: var(--ink); color: var(--bg); } .btn.main:hover { background: transparent; color: var(--ink); }
-  .btn.main .dl svg { stroke: var(--ink) !important; } .btn.main:hover .dl svg { stroke: var(--bg) !important; }
-  .acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-
-  /* top bar */
-  .bar { position: fixed; inset: 0 0 auto; z-index: 30; height: 68px; padding: 0 clamp(20px, 4vw, 60px); display: flex; align-items: center; gap: 22px; color: var(--ink); transition: color .3s, background .3s; }
-  .bar.white { --ink: #fff; --line: rgba(255,255,255,.35); --card: rgba(255,255,255,.12); --bg: #14181d; } .bar.solid { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px); }
-  .bar .me { display: inline-flex; align-items: center; gap: 11px; font-weight: 600; font-size: 15px; white-space: nowrap; margin-inline-end: auto; } .bar .me svg { display: block; flex: none; width: 26px; height: 22px; } .bar .me span { opacity: 0; transition: opacity .3s; } .bar.white .me span, .bar.solid .me span { opacity: 1; }
-  .bar nav { display: flex; gap: 24px; font-size: 14px; } .bar nav a { opacity: .78; transition: opacity .2s; } .bar nav a:hover, .bar nav a.on { opacity: 1; } .bar nav a.on { font-weight: 600; }
-  .bar .txt { border: 0; background: none; cursor: pointer; font-size: 14px; padding: 8px 0; } .bar .btn { padding: 7px 16px; }
-
-  /* stage */
-  .track { position: relative; height: calc(100svh + var(--n) * 105svh); }
-  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; --ph: min(100svh - 184px, 740px); --pw: calc(var(--ph) * .46 + 20px); }
-  .layer { position: absolute; inset: 0; background: var(--bg); color: var(--body); display: grid; grid-template-columns: minmax(0, 1fr) var(--pw) minmax(0, 1fr); column-gap: clamp(20px, 3vw, 52px); align-items: start; padding: 0 clamp(20px, 4vw, 60px); will-change: clip-path; }
-  .layer > div { padding-top: calc(50svh - .95em); font-size: var(--fs, 100px); } .layer .l { text-align: end; } .layer .r { grid-column: 3; }
-  .big { display: block; width: max-content; max-width: none; color: var(--ink); font-weight: 600; font-size: 1em; line-height: 1.02; letter-spacing: -.055em; } [lang="ar"] .layer.color .big { letter-spacing: 0; line-height: 1.25; } .layer .l .big { margin-inline-start: auto; }
-  .layer .sub2 { font-size: 16px; line-height: 1.6; margin-top: 18px; } .layer .sub2 b { display: block; color: var(--ink); font-weight: 600; } .layer .l .sub2 { max-width: 21em; margin-inline-start: auto; } .layer .r .sub2 { max-width: 19em; } .layer .acts { font-size: 14px; margin-top: 20px; }
-  .hero .l { text-align: right; } .hero .r { text-align: left; } .hero .l .sub2[dir="rtl"] { margin: 18px 0 0 auto; }
-  .second { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .layer .sub2 .mrole { display: none; }
-  .open { display: inline-flex; align-items: center; gap: 9px; color: var(--ok); font-weight: 500; } .open i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-
-  .device { position: absolute; z-index: 5; left: 50%; top: calc(50svh - 12px); translate: -50% -50%; width: var(--pw); height: calc(var(--ph) + 20px); padding: 10px; border: 0; border-radius: calc(var(--ph) * .078); background: #07090c; box-shadow: 0 0 0 1.5px #3a424c, 0 50px 80px -30px rgba(0,0,0,.6); cursor: pointer; animation: up 1s cubic-bezier(.2, .8, .2, 1) backwards; }
-  @keyframes up { from { translate: -50% 60%; } }
-  .device::before, .device::after { content: ""; position: absolute; width: 3px; background: #3a424c; border-radius: 2px; } .device::before { left: -4px; top: 22%; height: 9%; } .device::after { right: -4px; top: 26%; height: 13%; }
-  .screen { display: block; position: relative; height: 100%; border-radius: calc(var(--ph) * .064); overflow: hidden; background: #000; }
-  .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; translate: 0 100%; border-radius: 40px; transition: translate .6s cubic-bezier(.3, .8, .2, 1), border-radius .6s; } .screen video.past { translate: 0 0; } .screen video.on { translate: 0 0; border-radius: 0; }
-
-  .dock { position: absolute; z-index: 6; left: 50%; bottom: 14px; translate: -50% 0; display: flex; gap: 10px; padding: 8px; border-radius: 22px; background: rgba(12,17,23,.28); } [data-theme="dark"] .dock { background: rgba(255,255,255,.14); }
-  .dock button { border: 0; background: none; padding: 0; width: 42px; height: 42px; border-radius: 11px; cursor: pointer; transition: translate .25s, box-shadow .25s; } .dock img { display: block; width: 100%; height: 100%; border-radius: 11px; object-fit: cover; } .dock button:hover { translate: 0 -4px; } .dock button.on { box-shadow: 0 0 0 2.5px #fff; }
-
-  /* phones: Safari takes the colour under its toolbar from this strip */
-  .lid { display: none; position: fixed; inset: 0 0 auto; height: 16px; z-index: 41; background: var(--bg); pointer-events: none; } .lid.low { inset: auto 0 0; height: 20px; }
-  @media (max-width: 900px) { .lid.on { display: block; } }
-  .skirt { display: none; position: fixed; inset: auto 0 0; z-index: 3; }
-
-  /* the rest of the page */
-  main { position: relative; z-index: 2; background: var(--bg); max-width: 1520px; margin: 0 auto; padding: clamp(70px, 12vh, 130px) clamp(20px, 4vw, 60px) 0; }
-  main section { padding-bottom: clamp(80px, 14vh, 150px); scroll-margin-top: 90px; }
-  main section > h2 { color: var(--ink); font-size: clamp(34px, 5vw, 72px); line-height: 1.1; letter-spacing: -.045em; font-weight: 600; margin-bottom: clamp(28px, 5vh, 52px); } [lang="ar"] h2, [lang="ar"] h3, [lang="ar"] h4, [lang="ar"] .ab p { letter-spacing: 0 !important; }
-  .ab { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 6vw, 100px); } .ab p:first-child { color: var(--ink); font-size: clamp(20px, 2.1vw, 30px); line-height: 1.5; letter-spacing: -.02em; } .ab b { font-weight: 600; color: var(--ink); } .ab p + p { font-size: 16px; align-self: end; }
-  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: clamp(40px, 7vh, 72px); } .nums b { display: block; color: var(--ink); font-size: clamp(34px, 4.6vw, 68px); letter-spacing: -.05em; line-height: 1.1; font-weight: 600; } .nums span { font-size: 14px; line-height: 1.5; display: block; margin-top: 6px; }
-
-  /* colleagues' words on the main page */
-  .lead1 blockquote { color: var(--ink); font-size: clamp(25px, 3.5vw, 54px); line-height: 1.28; letter-spacing: -.035em; font-weight: 500; max-width: 24em; text-wrap: pretty; } [lang="ar"] .lead1 blockquote { letter-spacing: 0; line-height: 1.55; }
-  #voices figcaption { font-size: 14px; line-height: 1.5; margin-top: 18px; } #voices figcaption b { display: block; color: var(--ink); font-size: 16px; font-weight: 600; } #voices > .btn { margin-top: clamp(28px, 5vh, 48px); }
-  .voices { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 6vw, 100px); margin-top: clamp(44px, 8vh, 84px); } .voices figure { border-top: 1px solid var(--line); padding: 28px 0 36px; display: flex; flex-direction: column; justify-content: space-between; } .voices blockquote { color: var(--ink); font-size: 17px; line-height: 1.65; }
-  .layer .by { font-size: 15px; line-height: 1.55; color: var(--ink); max-width: 21em; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); } .layer .by b { display: block; font-size: 13.5px; font-weight: 600; margin-top: 6px; }
-
-  .early { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 1.4vw, 20px); }
-  .early article { cursor: pointer; } .early .tile { display: block; border-radius: 24px; overflow: hidden; height: clamp(260px, 25vw, 380px); padding: 26px 18% 0; background: var(--c); } .early video { display: block; width: 100%; aspect-ratio: 540 / 1174; border-radius: 22px; border: 5px solid #07090c; background: #07090c; transition: translate .5s cubic-bezier(.2, .8, .2, 1); } .early article:hover video { translate: 0 -14px; }
-  .early h3 { color: var(--ink); font-size: 17px; font-weight: 600; margin-top: 14px; line-height: 1.3; } .early p { font-size: 13.5px; line-height: 1.5; margin-top: 3px; }
-
-  .item { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(20px, 5vw, 80px); padding: 34px 0; border-top: 1px solid var(--line); } .item h3 { color: var(--ink); font-size: clamp(26px, 3vw, 44px); line-height: 1.15; letter-spacing: -.04em; font-weight: 600; } .item .when { font-size: 14px; margin-top: 10px; } .item .role { color: var(--ink); font-size: 17px; font-weight: 600; } .item .where { font-size: 14px; color: var(--dim); } .item ul { margin-top: 14px; display: grid; gap: 10px; max-width: 62ch; } .item li { list-style: none; font-size: 15.5px; line-height: 1.65; }
-  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; } .chips i { font-style: normal; font-size: 12.5px; color: var(--ink); border: 1px solid var(--line); border-radius: 20px; padding: 3px 12px; } .chips i[data-open] { cursor: pointer; background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 500; }
-  .more { margin-top: 10px; }
-  .sk { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(20px, 5vw, 80px); padding: 22px 0; border-top: 1px solid var(--line); } .sk h3 { font-size: 15px; font-weight: 500; color: var(--dim); } .sk p { color: var(--ink); font-size: clamp(17px, 1.7vw, 23px); line-height: 1.6; font-weight: 450; }
-  /* project detail: slides up over the page */
-  .modal { position: fixed; inset: 0; z-index: 40; background: var(--panel); translate: 0 102%; border-radius: 40px 40px 0 0; transition: translate .75s cubic-bezier(.76, 0, .24, 1), border-radius .75s; overflow-y: auto; overscroll-behavior: contain; visibility: hidden; }
-  .modal.on { translate: 0 0; border-radius: 0; visibility: visible; } .modal:not(.on) { transition: translate .6s cubic-bezier(.76, 0, .24, 1), border-radius .6s, visibility 0s .6s; }
-  .modal .box { max-width: 1240px; margin: 0 auto; padding: clamp(64px, 10vh, 100px) clamp(20px, 5vw, 72px) 60px; }
-  .modal .x { position: sticky; top: 18px; display: block; margin: 0 auto -46px; margin-inline-end: 18px; padding: 0; z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--x-bg); color: var(--hi); font-size: 17px; cursor: pointer; }
-  .modal .top { display: flex; align-items: center; gap: 18px; } .modal .top img { width: clamp(56px, 7vw, 84px); border-radius: 22%; outline: 1px solid var(--line); outline-offset: -1px; }
-  .modal h2 { display: block; font-size: clamp(36px, 6vw, 80px); letter-spacing: -.04em; text-transform: none; line-height: 1; font-weight: 500; color: var(--hi); margin: 0; }
-  .modal .sub { color: var(--a); font-weight: 600; font-size: 14px; margin-top: 6px; }
-  .modal .cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px); margin-top: 34px; }
-  .modal .lead { font-size: clamp(17px, 1.7vw, 21px); color: var(--ink); line-height: 1.5; }
-  .modal h4 { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 30px 0 12px; } .modal .cols > div > h4:first-child { margin-top: 0; }
-  .modal ul { display: grid; gap: 10px; } .modal li { list-style: none; padding-top: 10px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.55; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-  .fade, .fade * { transition: background-color .5s, color .5s, border-color .5s !important; }
-  .dl { width: 24px; height: 24px; flex: none; border-radius: 50%; background: currentColor; display: grid; place-items: center; margin-inline-end: -8px; } .dl svg { width: 13px; height: 13px; stroke: var(--bg); } .btn.main .dl svg { stroke: var(--a); }
-  .tg { width: 54px; height: 30px; flex: none; padding: 0; border-radius: 30px; border: 1px solid var(--line); background: var(--card); cursor: pointer; display: inline-flex; align-items: center; transition: border-color .25s; } .tg:hover { border-color: var(--a); }
-  .tg i { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; margin-inline-start: 3px; transition: margin .4s cubic-bezier(.2, .8, .2, 1); } [data-theme="light"] .tg i { margin-inline-start: 27px; }
-  .tg svg { width: 13px; height: 13px; } .tg .sun, [data-theme="light"] .tg .moon { display: none; } [data-theme="light"] .tg .sun { display: block; }
-  .shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; padding: 34px 0 18px; margin-top: 10px; scrollbar-width: thin; scrollbar-color: #2a2f3d transparent; }
-  .shots img { flex: none; height: min(62vh, 560px); border-radius: 18px; outline: 1px solid var(--line); outline-offset: -1px; scroll-snap-align: start; cursor: zoom-in; opacity: 0; translate: 0 30px; transition: opacity .6s, translate .6s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i) * 70ms + 450ms); }
-  .modal.on .shots img { opacity: 1; translate: 0 0; }
-  .shots.framed img { box-sizing: border-box; border: 7px solid #16181f; border-radius: 34px; background: #16181f; outline: none; box-shadow: 0 24px 40px -24px var(--shadow), 0 0 0 1px var(--line); }
-  .ct h2 { font-size: clamp(44px, 8vw, 120px); margin-bottom: 26px; } .ct h2 .ln { display: block; overflow: hidden; padding-bottom: .08em; }
-  .ct h2 .ln span { display: block; translate: 0 115%; transition: translate .9s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i) * 110ms + 380ms); } .modal.on .ct h2 .ln span { translate: 0 0; }
-  .ct .up { opacity: 0; translate: 0 26px; transition: opacity .6s, translate .7s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i) * 80ms + 650ms); } .modal.on .ct .up { opacity: 1; translate: 0 0; }
-  .ct .lead { max-width: 30em; } .ct .cols { margin-top: 36px; align-items: start; }
-  .credit { font-size: 12px; color: var(--dim); }
-  .how { margin-top: 44px; } .how h4 { font-size: 15px !important; } .how p { font-size: 14px; }
-
-  /* project story and colleagues' words */
-  .story { margin: 44px 0 12px; } .story > h3 { color: var(--hi); font-size: clamp(28px, 4vw, 52px); line-height: 1.1; letter-spacing: -.035em; font-weight: 500; text-wrap: balance; } .story > .lead { max-width: 38em; margin-top: 18px; }
-  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 38px; } .facts div { border-top: 1px solid var(--line); padding-top: 14px; font-size: 13.5px; line-height: 1.45; } .facts b { display: block; color: var(--ink); font-size: clamp(26px, 3.6vw, 46px); letter-spacing: -.035em; line-height: 1.1; font-weight: 600; margin-bottom: 6px; }
-  .tale { display: grid; gap: clamp(28px, 5vw, 72px); margin-top: 44px; align-items: start; } .tale.clip { grid-template-columns: minmax(0, 1fr) clamp(230px, 24vw, 300px); }
-  .chs { display: grid; grid-template-columns: 1fr 1fr; gap: 30px clamp(24px, 3vw, 44px); } .chs.three { grid-template-columns: repeat(3, 1fr); } .chs h4 { color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: -.01em; text-transform: none; margin: 0 0 8px; } .chs div { border-top: 1px solid var(--line); padding-top: 16px; } .chs p { font-size: 15px; line-height: 1.6; }
-  .phone { position: sticky; top: 24px; } .phone video { display: block; width: 100%; border-radius: 34px; border: 7px solid #16181f; background: #16181f; box-shadow: 0 30px 50px -26px var(--shadow), 0 0 0 1px var(--line); cursor: pointer; } .phone figcaption { font-size: 12px; line-height: 1.45; color: var(--dim); margin-top: 12px; text-align: center; }
-  .motion { margin-top: 56px; } .motion h4 { color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: -.01em; text-transform: none; margin: 0 0 6px; } .motion > p { font-size: 14px; } .reel[style*="--n"] { grid-template-columns: repeat(var(--n), minmax(140px, 1fr)); } .reel .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .02em; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; } .tag.t0 { background: color-mix(in srgb, #12a05a 16%, transparent); color: #0f8a4e; } .tag.t1 { background: color-mix(in srgb, #3a6fe0 16%, transparent); color: #2f62cc; } .tag.t2 { background: color-mix(in srgb, var(--ink) 9%, transparent); color: color-mix(in srgb, var(--ink) 70%, transparent); } [data-theme="dark"] .tag.t0 { color: #5fd39a; } [data-theme="dark"] .tag.t1 { color: #8fb0ff; }
-  .reel { display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: clamp(14px, 1.8vw, 24px); margin-top: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
-  .reel figure { scroll-snap-align: start; } .reel video { display: block; box-sizing: content-box; width: calc(100% - 14px); aspect-ratio: 540 / 1174; border-radius: 34px; border: 7px solid #16181f; background: #16181f; box-shadow: 0 24px 40px -24px var(--shadow), 0 0 0 1px var(--line); cursor: pointer; } .reel figcaption { font-size: 12.5px; line-height: 1.45; color: var(--dim); margin-top: 10px; }
-  .say { margin-top: 34px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); } .say blockquote { color: var(--ink); font-size: 16px; line-height: 1.6; } .say figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 14px; font-size: 13px; } .say figcaption b { color: var(--ink); font-weight: 600; } .say a { color: var(--a); font-weight: 600; } .say a:hover { text-decoration: underline; } .modal .say { margin-top: 44px; } .modal .say + .say { margin-top: 16px; } .modal .say blockquote { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.5; }
-
-  .end { position: relative; z-index: 2; --bg: #0b0e12; background: #0b0e12; padding: clamp(70px, 13vh, 150px) clamp(20px, 4vw, 60px) 40px; color: var(--body); }
-  .end .inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 6vw, 100px); align-items: start; }
-  [dir="rtl"] input[type="email"] { text-align: right; } [data-theme="dark"] .end { border-top: 1px solid rgba(255,255,255,.14); }
-  .end h2 { font-size: clamp(44px, 7.4vw, 116px); letter-spacing: -.055em; line-height: 1.02; font-weight: 600; color: #fff; margin-bottom: 24px; } .end .acts { margin-top: 28px; }
-  form { display: grid; gap: 12px; } form input, form textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px; width: 100%; outline: none; } ::placeholder { color: var(--dim); opacity: 1; } form input:focus, form textarea:focus { border-color: var(--ink); } form textarea { min-height: 130px; resize: vertical; } form .btn { justify-self: start; } .status { font-size: 13px; min-height: 1.4em; } .status.ok { color: var(--ok); }
-  .foot { max-width: 1400px; margin: 80px auto 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-
-  @media (min-width: 901px) and (max-width: 1020px) { .bar, .bar nav { gap: 13px; } }
-  @media (max-width: 900px) {
-    .bar nav { display: none; } .bar { height: 60px; gap: 14px; }
-    .bar { transition: color .3s; } .bar.solid { backdrop-filter: none; }
-    .track { height: calc(100lvh + var(--n) * 105svh); } .stage { height: 100lvh; --low: 258px; --pw: min(72vw, clamp(200px, calc((100svh - 426px) * .95), 350px)); --ph: calc((var(--pw) - 20px) / .46); }
-    .device { top: calc(176px + (var(--ph) + 20px) / 2); --cut: calc(100svh - 176px - var(--low)); -webkit-mask-image: linear-gradient(#000 calc(var(--cut) - 90px), transparent var(--cut)); mask-image: linear-gradient(#000 calc(var(--cut) - 90px), transparent var(--cut)); clip-path: inset(-6px -6px max(0px, calc(100% - var(--cut))) -6px); }
-    .layer { display: block; text-align: center; } .layer > div, .hero .l, .hero .r { text-align: center; } .layer > div { position: absolute; inset-inline: 20px; padding: 0; }
-    .layer .l { top: 62px; text-align: center; } .layer .l .big, .layer .r .big { margin-inline: auto; } .layer .l .big { height: 60px; line-height: 60px !important; } .layer .l .sub2, .hero .l .sub2[dir] { max-width: 24em; margin: 4px auto 0; font-size: 15px; line-height: 1.4; } .layer.color .l .sub2 b { display: none; }
-    .layer .r { bottom: calc(100lvh - 100svh + 92px); display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 9px; } .layer.color .r .big { font-size: 34px; line-height: 1.2; margin: 0; } .layer .r .sub2 { margin: 0; max-width: none; font-size: 15px; line-height: 1.4; } .layer .r .acts { flex: 0 0 100%; order: 3; justify-content: center; margin: 14px 0 0; }
-    .layer .by { flex: 0 0 100%; order: 2; max-width: none; margin: 4px 0 0; padding: 0; border: 0; font-size: 14px; line-height: 1.4; text-wrap: balance; } .layer .by b { display: inline; font-size: 14px; margin: 0; margin-inline-start: 6px; white-space: nowrap; }
-    [lang="ar"] .layer .by { margin-top: 12px; } .hero .second { position: static; width: auto; height: auto; clip-path: none; } .hero .r > .big, .layer .big br { display: none; } .hero .l .sub2 span { display: none; } .hero .r .sub2 { flex: 0 0 100%; } .layer .sub2 .mrole { display: block; font-size: 15px; font-weight: 400; color: var(--body); max-width: 23em; margin: 0 auto 8px; text-wrap: balance; }
-    .voices { grid-template-columns: minmax(0, 1fr); } .voices blockquote { font-size: 16px; } .voices figure { padding: 22px 0 26px; }
-    .dock { bottom: calc(100lvh - 100svh + 24px); gap: 8px; padding: 6px; border-radius: 18px; } .dock button { width: 36px; height: 36px; border-radius: 10px; } .dock img { border-radius: 10px; }
-    .ab, .item, .sk, .end .inner, .modal .cols { grid-template-columns: minmax(0, 1fr); } .item, .sk { gap: 12px; } .nums { grid-template-columns: 1fr 1fr; }
-    .early { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; scrollbar-width: none; } .early article { flex: 0 0 58vw; scroll-snap-align: start; } .early .tile { height: 78vw; }
-    .shots img { height: 56vh; } .chs, .chs.three, .tale.clip { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr; gap: 16px; } .phone { position: static; width: min(260px, 72vw); margin: 0 auto; } .reel, .reel[style*="--n"] { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 58vw; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
+<!-- Scripts: main.js starts everything; the preload list only makes the first visit faster -->
+<script type="importmap">
+{
+  "imports": {
+    "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/+esm",
+    "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollTrigger/+esm"
   }
-  @media (max-width: 430px) { .bar .me span { display: none; } }
-  @media (max-width: 900px) and (max-height: 610px) { .hero .mrole { display: none !important; } .stage { --low: 204px; } .layer .by { display: none; } }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
-</style>
-<script type="importmap">{ "imports": { "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/+esm", "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollTrigger/+esm" } }</script>
+}
+</script>
+<script type="module" src="js/main.js"></script>
+<link rel="modulepreload" href="js/core/dom.js">
+<link rel="modulepreload" href="js/core/i18n.js">
+<link rel="modulepreload" href="js/core/media.js">
+<link rel="modulepreload" href="js/core/panel.js">
+<link rel="modulepreload" href="js/data/contact.js">
+<link rel="modulepreload" href="js/data/experience.js">
+<link rel="modulepreload" href="js/data/projects/bareeq.js">
+<link rel="modulepreload" href="js/data/projects/daar.js">
+<link rel="modulepreload" href="js/data/projects/donedeal.js">
+<link rel="modulepreload" href="js/data/projects/fff.js">
+<link rel="modulepreload" href="js/data/projects/fitpod.js">
+<link rel="modulepreload" href="js/data/projects/gradvest.js">
+<link rel="modulepreload" href="js/data/projects/index.js">
+<link rel="modulepreload" href="js/data/projects/laundry.js">
+<link rel="modulepreload" href="js/data/projects/mskcare.js">
+<link rel="modulepreload" href="js/data/projects/mufead.js">
+<link rel="modulepreload" href="js/data/projects/satax.js">
+<link rel="modulepreload" href="js/data/projects/seyamy.js">
+<link rel="modulepreload" href="js/data/recommendations.js">
+<link rel="modulepreload" href="js/data/skills.js">
+<link rel="modulepreload" href="js/features/contact.js">
+<link rel="modulepreload" href="js/features/earlier-work.js">
+<link rel="modulepreload" href="js/features/experience.js">
+<link rel="modulepreload" href="js/features/language.js">
+<link rel="modulepreload" href="js/features/navigation.js">
+<link rel="modulepreload" href="js/features/project-page.js">
+<link rel="modulepreload" href="js/features/recommendations.js">
+<link rel="modulepreload" href="js/features/scroll-animations.js">
+<link rel="modulepreload" href="js/features/skills.js">
+<link rel="modulepreload" href="js/features/stage.js">
+<link rel="modulepreload" href="js/features/tags.js">
 </head>
 <body>
-<div class="swap" id="swap"><span id="swapWord"></span></div>
-<header class="bar" id="bar">
-  <a class="me" href="#top" aria-label="Haitham Ahmed"><svg viewBox="4 12 112 96" fill="currentColor" aria-hidden="true"><path d="M4 12H29V108H4Z M29 67H100V78H29Z M64 12H83L116 108H88L66.5 45.6L49 108H37Z"/></svg><span>Haitham Ahmed</span></a>
-  <nav id="nav"><a href="#projects" data-ar="المشاريع">Projects</a><a href="#people" data-ar="التوصيات">Recommendations</a><a href="#about" data-ar="نبذة">About</a><a href="#experience" data-ar="الخبرة">Experience</a><a href="#skills" data-ar="المهارات">Skills</a><a href="#contact" data-ar="تواصل">Contact</a></nav>
-  <button class="txt" id="lang">العربية</button>
-  <button class="tg" id="theme" onclick="flipTheme()"><i><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></i></button>
+<!-- Language switch: covers the page while it turns around -->
+<div class="curtain" id="curtain"><span id="curtain-word"></span></div>
+<header class="top-bar" id="top-bar">
+  <a class="brand" href="#top" aria-label="Haitham Ahmed">
+    <svg viewBox="4 12 112 96" fill="currentColor" aria-hidden="true"><path d="M4 12H29V108H4Z M29 67H100V78H29Z M64 12H83L116 108H88L66.5 45.6L49 108H37Z"/></svg>
+    <span>Haitham Ahmed</span>
+  </a>
+  <nav id="nav">
+    <a href="#projects" data-ar="المشاريع">Projects</a>
+    <a href="#people" data-ar="التوصيات">Recommendations</a>
+    <a href="#about" data-ar="نبذة">About</a>
+    <a href="#experience" data-ar="الخبرة">Experience</a>
+    <a href="#skills" data-ar="المهارات">Skills</a>
+    <a href="#contact" data-ar="تواصل">Contact</a>
+  </nav>
+  <button class="language-button" id="language-button">العربية</button>
+  <button class="theme-switch" id="theme-button">
+    <i>
+      <svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    </i>
+  </button>
   <a class="btn main" href="Haitham_Ahmed_CV.pdf" download>CV</a>
 </header>
 
-<div class="skirt" id="skirt" aria-hidden="true"></div>
+<!-- Colours behind Safari's bars on phones -->
+<div class="safari-skirt" id="safari-skirt" aria-hidden="true"></div>
+<!-- The phone and the main apps: js/features/stage.js fills #layers, #screen and #dock -->
 <div class="track" id="top">
   <div class="stage" id="stage">
     <div class="layer hero" dir="ltr">
-      <div class="l"><h1 class="big">Haitham<span class="second"> Ahmed</span></h1><div class="sub2" data-dir><b>Senior Flutter Developer · Mobile Lead</b><span data-ar="5 سنوات في بناء وقيادة تطبيقات iOS و Android للسوق السعودي.">5 years building and leading iOS and Android apps for the Saudi market.</span></div></div>
-      <div class="r"><span class="big" aria-hidden="true">Ahmed</span><div class="sub2" data-dir><b class="mrole" data-ar="5 سنوات في بناء وقيادة تطبيقات iOS و Android للسوق السعودي.">5 years building and leading iOS and Android apps for the Saudi market.</b><span class="open"><i></i><span data-ar="متاح لفرص جديدة">Open to new roles</span></span></div><div class="acts"><a class="btn main" href="Haitham_Ahmed_CV.pdf" download data-ar="تنزيل السيرة الذاتية <span class='dl'><svg viewBox='0 0 24 24' fill='none' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5v14M6 13l6 6 6-6'/></svg></span>">Download CV <span class='dl'><svg viewBox='0 0 24 24' fill='none' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5v14M6 13l6 6 6-6'/></svg></span></a><a class="btn" href="#contact" data-ar="تواصل معي">Contact me</a></div></div>
+      <div class="side-start">
+        <h1 class="headline">Haitham<span class="last-name"> Ahmed</span></h1>
+        <div class="details" data-dir>
+          <b>Senior Flutter Developer · Mobile Lead</b>
+          <span data-ar="5 سنوات في بناء وقيادة تطبيقات iOS و Android للسوق السعودي.">5 years building and leading iOS and Android apps for the Saudi market.</span>
+        </div>
+      </div>
+      <div class="side-end">
+        <span class="headline" aria-hidden="true">Ahmed</span>
+        <div class="details" data-dir>
+          <b class="mobile-intro" data-ar="5 سنوات في بناء وقيادة تطبيقات iOS و Android للسوق السعودي.">5 years building and leading iOS and Android apps for the Saudi market.</b>
+          <span class="available"><i></i><span data-ar="متاح لفرص جديدة">Open to new roles</span></span>
+        </div>
+        <div class="actions">
+          <a class="btn main" href="Haitham_Ahmed_CV.pdf" download>
+            <span data-ar="تنزيل السيرة الذاتية">Download CV</span>
+            <span class="download-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+          </a>
+          <a class="btn" href="#contact" data-ar="تواصل معي">Contact me</a>
+        </div>
+      </div>
     </div>
     <div id="layers"></div>
     <button class="device" id="device"><span class="screen" id="screen"></span></button>
@@ -195,736 +136,79 @@
   </div>
 </div>
 
+<!-- The lists are filled from js/data -->
 <main>
   <section id="people">
     <h2 data-ar="ماذا يقول من عملت معهم">What my colleagues say</h2>
-    <div id="voices"></div>
+    <div id="recommendations-list"></div>
   </section>
   <section id="about">
     <h2 data-ar="نبذة">About</h2>
-    <div class="ab"><p data-ar="Senior Flutter Developer بخبرة <b>5 سنوات</b> في بناء تطبيقات iOS و Android للسوق السعودي. خبرة في <b>Clean Architecture</b> و <b>BLoC</b> و REST APIs وبوابات الدفع والشات اللحظي وأمان التطبيقات.">Senior Flutter Developer with <b>5 years</b> of experience building iOS and Android apps for the Saudi market. Experienced in <b>Clean Architecture</b>, <b>BLoC</b>, REST APIs, payment gateways, real-time chat and app security.</p>
-<p data-ar="أقود مشاريع الموبايل من المتطلبات حتى النشر على <b>App Store</b> و <b>Google Play</b>: أختار المعمارية، وأحدد الجدول الزمني، وأراجع الكود، وأدرّب المطوّرين الذين يعملون معي. قدت فريقًا من 3 في <b>Laundry Locker</b>، ودرّبت 4 مطوّري Flutter، واليوم أتولى تطبيقات <b>Daar</b> بالكامل بإصدارات آلية عبر Codemagic.">I lead mobile projects from requirements to <b>App Store</b> and <b>Google Play</b> release: I choose the architecture, set the timeline, review the code and mentor the developers working with me. I led a team of 3 on <b>Laundry Locker</b>, mentored 4 Flutter developers, and today own the <b>Daar</b> apps end to end, with releases automated through Codemagic.</p></div>
-    <div class="nums" id="nums">
-        <div><b data-n="5" data-s="">5</b><span data-ar="سنوات خبرة">years of experience</span></div>
-        <div><b data-n="3000" data-s="+">3,000+</b><span data-ar="اختبار unit و widget في Daar">unit and widget tests in Daar</span></div>
-        <div><b data-n="13" data-s="K+">13K+</b><span data-ar="تحميل لتطبيق Fitpod">Fitpod downloads</span></div>
-        <div><b data-n="4" data-s="">4</b><span data-ar="مطوّرين درّبتهم">developers I mentored</span></div>
-      </div>
+    <div class="about-text">
+      <p data-ar="Senior Flutter Developer بخبرة <b>5 سنوات</b> في بناء تطبيقات iOS و Android للسوق السعودي. خبرة في <b>Clean Architecture</b> و <b>BLoC</b> و REST APIs وبوابات الدفع والشات اللحظي وأمان التطبيقات.">Senior Flutter Developer with <b>5 years</b> of experience building iOS and Android apps for the Saudi market. Experienced in <b>Clean Architecture</b>, <b>BLoC</b>, REST APIs, payment gateways, real-time chat and app security.</p>
+      <p data-ar="أقود مشاريع الموبايل من المتطلبات حتى النشر على <b>App Store</b> و <b>Google Play</b>: أختار المعمارية، وأحدد الجدول الزمني، وأراجع الكود، وأدرّب المطوّرين الذين يعملون معي. قدت فريقًا من 3 في <b>Laundry Locker</b>، ودرّبت 4 مطوّري Flutter، واليوم أتولى تطبيقات <b>Daar</b> بالكامل بإصدارات آلية عبر Codemagic.">I lead mobile projects from requirements to <b>App Store</b> and <b>Google Play</b> release: I choose the architecture, set the timeline, review the code and mentor the developers working with me. I led a team of 3 on <b>Laundry Locker</b>, mentored 4 Flutter developers, and today own the <b>Daar</b> apps end to end, with releases automated through Codemagic.</p>
+    </div>
+    <div class="numbers" id="numbers">
+      <div><b>5</b><span data-ar="سنوات خبرة">years of experience</span></div>
+      <div><b>3,000+</b><span data-ar="اختبار unit و widget في Daar">unit and widget tests in Daar</span></div>
+      <div><b>13K+</b><span data-ar="تحميل لتطبيق Fitpod">Fitpod downloads</span></div>
+      <div><b>4</b><span data-ar="مطوّرين درّبتهم">developers I mentored</span></div>
+
+    </div>
   </section>
-  <section id="earlier"><h2 data-ar="أعمال سابقة">Earlier work</h2><div class="early" id="early"></div></section>
-  <section id="experience"><h2 data-ar="الخبرة">Experience</h2><div id="xp"></div><a class="btn more" href="Haitham_Ahmed_CV.pdf" target="_blank" rel="noopener"><span data-ar="عرض السيرة الذاتية كاملة">View full CV</span> <span>↗︎</span></a></section>
-  <section id="skills"><h2 data-ar="المهارات">Skills</h2><div id="sk"></div><div class="chs how" id="how"></div></section>
+  <section id="earlier">
+    <h2 data-ar="أعمال سابقة">Earlier work</h2>
+    <div class="app-row" id="earlier-list"></div>
+  </section>
+  <section id="experience">
+    <h2 data-ar="الخبرة">Experience</h2>
+    <div id="experience-list"></div>
+    <a class="btn more" href="Haitham_Ahmed_CV.pdf" target="_blank" rel="noopener"><span data-ar="عرض السيرة الذاتية كاملة">View full CV</span> <span>↗︎</span></a>
+  </section>
+  <section id="skills">
+    <h2 data-ar="المهارات">Skills</h2>
+    <div id="skills-list"></div>
+    <div class="text-grid approach" id="approach-list"></div>
+  </section>
 </main>
 
-<section class="end" id="contact">
+<section class="contact" id="contact">
   <div class="inner">
-    <div >
+    <div>
       <h2 data-ar="خلّينا نشتغل سوا">Let's work together</h2>
       <p data-ar="متاح لفرص جديدة. راسلني مباشرة أو اكتب لي من هنا.">Open to new roles. Reach me directly, or write to me right here.</p>
-      <div class="acts">
+      <div class="actions">
         <a class="btn main" href="mailto:haithamahmed0000@gmail.com">haithamahmed0000@gmail.com</a>
         <a class="btn" href="tel:+201018198902"><bdi dir="ltr">+20 101 819 8902</bdi></a>
         <a class="btn" href="https://wa.me/201018198902" target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn" href="https://www.linkedin.com/in/haitham-ahmed-a4626a19b/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://github.com/HaithamAhmed01" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="Haitham_Ahmed_CV.pdf" download data-ar="تنزيل السيرة الذاتية <span class='dl'><svg viewBox='0 0 24 24' fill='none' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5v14M6 13l6 6 6-6'/></svg></span>">Download CV <span class='dl'><svg viewBox='0 0 24 24' fill='none' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5v14M6 13l6 6 6-6'/></svg></span></a>
+        <a class="btn" href="Haitham_Ahmed_CV.pdf" download>
+          <span data-ar="تنزيل السيرة الذاتية">Download CV</span>
+          <span class="download-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+        </a>
       </div>
     </div>
-    <form id="form" >
+    <form id="contact-form">
       <input name="name" required autocomplete="name" placeholder="Your name" data-ph-ar="اسمك">
       <input name="email" type="email" required autocomplete="email" dir="ltr" placeholder="Your email" data-ph-ar="إيميلك">
       <textarea name="message" required placeholder="Your message" data-ph-ar="رسالتك"></textarea>
-      <button class="btn main" type="submit" data-ar="إرسال">Send</button><div class="status" id="status"></div>
+      <button class="btn main" type="submit" data-ar="إرسال">Send</button>
+      <div class="status" id="contact-status"></div>
     </form>
   </div>
-  <div class="foot"><span>© 2026 Haitham Ahmed</span><span>Senior Flutter Developer · Mobile Lead</span></div>
+  <div class="footer">
+    <span>© 2026 Haitham Ahmed</span>
+    <span>Senior Flutter Developer · Mobile Lead</span>
+  </div>
 </section>
 
-<div class="lid"></div><div class="lid low"></div>
-<div class="modal" id="modal" aria-hidden="true"><button class="x" id="modalX" aria-label="Close">✕</button><div class="box" id="modalBox"></div></div>
-
-<script>
-const $ = (id) => document.getElementById(id);
-document.documentElement.classList.add("js");
-let ar = false;
-const L = (en, a) => (ar ? a : en);
-const DL = "<span class='dl'><svg viewBox='0 0 24 24' fill='none' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5v14M6 13l6 6 6-6'/></svg></span>";
-const EMAIL = "haithamahmed0000@gmail.com";
-const FORM_KEY = "05c6ec56-eeca-47d8-a661-3d306b07a942"; /* Web3Forms access key. While empty, the form opens the visitor's email app instead. */
-
-const XP = [
-  { when: ["Sep 2026 – Present", "سبتمبر 2026 – الآن"], co: "Daar", role: ["Senior Flutter Developer", "Senior Flutter Developer"], where: ["Remote · Riyadh, Saudi Arabia", "عن بُعد · الرياض، السعودية"],
-    pts: [["Sole mobile developer of Daar, a booking app on Google Play and the App Store.", "المطوّر الوحيد للموبايل في Daar، تطبيق حجوزات على Google Play و App Store."], ["Real-time chat over WebSocket that works offline: messages queue in SQLite and send on reconnect.", "شات لحظي عبر WebSocket يعمل بدون إنترنت: الرسائل تُحفظ في SQLite وتُرسل عند عودة الاتصال."], ["App security aligned with OWASP MASVS: certificate pinning and secure data storage.", "أمان التطبيق وفق إرشادات OWASP MASVS: تثبيت الشهادات وتخزين آمن للبيانات."], ["NoonPay checkout (cards, mada) with a timed booking hold, plus Firebase push notifications.", "دفع NoonPay (بطاقات، مدى) مع حجز مؤقت بوقت محدد، وإشعارات Firebase."], ["Architecture rules enforced by 3,000+ unit and widget tests, releases automated with Codemagic CI/CD.", "قواعد المعمارية محمية بأكثر من 3,000 اختبار unit و widget، والإصدارات آلية عبر Codemagic CI/CD."]],
-    chips: ["Flutter", "WebSocket", "SQLite", "NoonPay", "OWASP MASVS", "Codemagic"], open: ["daar"] },
-  { when: ["Jan 2025 – Dec 2026", "يناير 2025 – ديسمبر 2026"], co: "Mufead", role: ["Senior Flutter Developer", "Senior Flutter Developer"], where: ["Remote · Riyadh, Saudi Arabia", "عن بُعد · الرياض، السعودية"], note: ["Part of Elmam · Full-time until Aug 2026, then part-time", "تابع لـ Elmam · دوام كامل حتى أغسطس 2026، ثم دوام جزئي"],
-    pts: [["Owned a legal services app (8K+ downloads) as sole mobile developer, on Google Play and the App Store.", "مسؤول عن تطبيق خدمات قانونية (+8 آلاف تحميل) كمطوّر الموبايل الوحيد، على Google Play و App Store."], ["Client and lawyer apps in one codebase, with biometric authentication and Moyasar payments (Apple Pay).", "تطبيق العميل والمحامي في كود واحد، مع الدخول بالبصمة ودفع Moyasar (Apple Pay)."], ["Directed the designer and backend developers on how each feature should be built, and kept the delivery timeline.", "وجّهت المصمم ومطوّري الـ backend في طريقة بناء كل خاصية، وحافظت على مواعيد التسليم."], ["Localized into Arabic, English and Urdu with RTL and dark mode.", "التطبيق بالعربية والإنجليزية والأردية مع RTL والوضع الداكن."]],
-    chips: ["Flutter", "Moyasar", "Apple Pay", "Biometrics", "RTL"], open: ["mufead"] },
-  { when: ["Oct 2023 – May 2026", "أكتوبر 2023 – مايو 2026"], co: "Elmam", role: ["Senior Flutter Developer / Mobile Lead", "Senior Flutter Developer / Mobile Lead"], where: ["Riyadh, Saudi Arabia", "الرياض، السعودية"],
-    pts: [["Gathered requirements on site with the Fitpod client and led delivery of the app (13K+ downloads).", "جمعت المتطلبات في الموقع مع عميل Fitpod وقدت تسليم التطبيق (+13 ألف تحميل)."], ["Managed a team of 3 on Laundry Locker, set the timeline and shipped customer and driver apps.", "أدرت فريقًا من 3 في Laundry Locker، حددت الجدول الزمني وسلّمت تطبيقي العميل والسائق."], ["Delivered MskCare, a clinic and home-visit booking app with doctor schedules and in-app payments.", "سلّمت MskCare، تطبيق حجز عيادات وزيارات منزلية مع جداول الأطباء والدفع داخل التطبيق."]],
-    chips: [], open: ["fitpod", "laundry", "mskcare"] },
-  { when: ["Jan 2022 – Oct 2024", "يناير 2022 – أكتوبر 2024"], co: "Freelance", role: ["Flutter Developer", "مطوّر Flutter"], where: ["", ""],
-    pts: [["Built client apps: Fuel Station (customer and driver), Health Rific (medical), Gradvest and Sonaa Alheer.", "بنيت تطبيقات لعملاء: Fuel Station (العميل والسائق)، Health Rific (طبي)، Gradvest و Sonaa Alheer."]], chips: [], open: ["gradvest"] },
-  { when: ["May 2022 – Dec 2022", "مايو 2022 – ديسمبر 2022"], co: "Marslia", role: ["Flutter Developer", "مطوّر Flutter"], where: ["", ""],
-    pts: [["Shipped Bareeq (car wash, customer and worker apps), Sata Express (shipping) and Done Deal (real estate).", "سلّمت Bareeq (غسيل سيارات، تطبيقا العميل والعامل)، Sata Express (شحن) و Done Deal (عقارات)."]], chips: [], open: ["bareeq", "satax", "donedeal"] },
-  { when: ["Jan 2022 – May 2022", "يناير 2022 – مايو 2022"], co: "Grids Apps", role: ["Flutter Developer", "مطوّر Flutter"], where: ["", ""],
-    pts: [["Built FFF Real Estate (user and agent apps), Freeline (e-commerce) and IBAL (education).", "بنيت FFF Real Estate (تطبيقا المستخدم والوكيل)، Freeline (تجارة إلكترونية) و IBAL (تعليم)."]], chips: [], open: ["fff"] },
-];
-const AS = "https://apps.apple.com/sa/app/id", GP = "https://play.google.com/store/apps/details?id=";
-const PJ = [
-  { id: "daar", c: ["#7a45a8", "#2c1546"], n: "Daar", ext: "jpg", shots: 6, wide: true, s: ["3,000+ tests", "+3,000 اختبار"], sub: ["Senior Flutter Developer · Sep 2026 – Present", "Senior Flutter Developer · سبتمبر 2026 – الآن"],
-    d: ["Booking app for stays across Saudi Arabia. Sole mobile developer.", "تطبيق حجز إقامات في السعودية. المطوّر الوحيد للموبايل."],
-    lead: ["A Saudi platform for booking stays: chalets, apartments, resorts and hotels. I am the sole mobile developer.", "منصة سعودية لحجز الإقامات: شاليهات وشقق ومنتجعات وفنادق. أنا المطوّر الوحيد للموبايل."], xp: 0,
-    links: [["App Store", AS + "6791325905"], ["Google Play", GP + "com.daarapp.customer"]] },
-  { id: "mufead", c: ["#12a074", "#07412f"], n: "Mufead", ext: "jpg", shots: 5, s: ["8K+ downloads", "+8 آلاف تحميل"], sub: ["Senior Flutter Developer · Jan 2025 – Dec 2026", "Senior Flutter Developer · يناير 2025 – ديسمبر 2026"],
-    d: ["Legal services app in Arabic, English and Urdu.", "تطبيق خدمات قانونية بالعربية والإنجليزية والأردية."],
-    lead: ["A legal services app that connects clients with lawyers. I owned it as sole mobile developer.", "تطبيق خدمات قانونية يربط العملاء بالمحامين. كنت مسؤولًا عنه كمطوّر الموبايل الوحيد."], xp: 1,
-    links: [["App Store", AS + "6747154007"], ["Google Play", GP + "com.elmam.mufead"]] },
-  { id: "fitpod", c: ["#ff8a1f", "#b94a00"], n: "Fitpod", ext: "jpg", shots: 6, s: ["13K+ downloads", "+13 ألف تحميل"], sub: ["Mobile Lead at Elmam", "قائد الموبايل في Elmam"],
-    d: ["Gym app. Led delivery with the client.", "تطبيق جيم. قدت التسليم مع العميل."],
-    lead: ["A gym app for the Saudi market. I gathered requirements on site with the client and led delivery.", "تطبيق جيم للسوق السعودي. جمعت المتطلبات في الموقع مع العميل وقدت التسليم."],
-    pts: [["Gathered requirements on site with the Fitpod client and led delivery of the app.", "جمعت المتطلبات في الموقع مع عميل Fitpod وقدت تسليم التطبيق."], ["13K+ downloads on Google Play and the App Store.", "+13 ألف تحميل على Google Play و App Store."]],
-    links: [["App Store", AS + "6480576778"], ["Google Play", GP + "com.elmam.fitpod"]] },
-  { id: "mskcare", c: ["#ff8566", "#a82f4b"], n: "MskCare", ext: "jpg", iv: 2, shots: 5, own: true, s: ["Clinic and home visits", "عيادات وزيارات منزلية"], sub: ["Senior Flutter Developer at Elmam", "Senior Flutter Developer في Elmam"],
-    d: ["Clinic and home-visit booking app.", "تطبيق حجز عيادات وزيارات منزلية."],
-    lead: ["A clinic and home-visit booking app with doctor schedules and in-app payments.", "تطبيق حجز عيادات وزيارات منزلية مع جداول الأطباء والدفع داخل التطبيق."],
-    pts: [["Delivered the app at Elmam: booking, doctor schedules and in-app payments.", "سلّمت التطبيق في Elmam: الحجز وجداول الأطباء والدفع داخل التطبيق."]],
-    links: [] },
-  { id: "laundry", c: ["#1fd3e6", "#067f93"], n: "Laundry Locker", ext: "jpg", shots: 6, own: true, s: ["Led a team of 3", "قدت فريقًا من 3"], sub: ["Mobile Lead at Elmam", "قائد الموبايل في Elmam"],
-    d: ["Laundry app with customer and driver apps.", "تطبيق مغسلة بتطبيقين للعميل والسائق."],
-    lead: ["A laundry service with two apps: one for customers and one for drivers. I managed the team that built it.", "خدمة مغسلة بتطبيقين: واحد للعملاء وواحد للسائقين. أدرت الفريق الذي بناها."],
-    pts: [["Managed a team of 3, set the timeline and shipped the customer and driver apps.", "أدرت فريقًا من 3، حددت الجدول الزمني وسلّمت تطبيقي العميل والسائق."]], links: [] },
-  { id: "seyamy", c: ["#3fa27d", "#2b4560"], n: "Seyamy", ext: "png", shots: 4, s: ["10K+ downloads", "+10 آلاف تحميل"], sub: ["Personal project", "مشروع شخصي"],
-    d: ["Arabic and English fasting tracker I built and published.", "متتبّع صيام بالعربية والإنجليزية بنيته ونشرته."],
-    lead: ["An Arabic and English fasting tracker. Mostafa Fawzi designed it; I built it and published it on Google Play.", "متتبّع صيام بالعربية والإنجليزية. صمّمه مصطفى فوزي، وأنا بنيته ونشرته على Google Play."],
-    pts: [["10K+ downloads on Google Play.", "+10 آلاف تحميل على Google Play."], ["Source code is public on GitHub.", "الكود مفتوح على GitHub."]],
-    links: [["Google Play", GP + "com.seyamy.seyamy"], ["GitHub", "https://github.com/HaithamAhmed01/seyamy"]] },
-  { id: "fff", ico: true, n: "FFF Real Estate", ext: "jpg", shots: 3, land: true, own: true, old: true, s: ["User and agent apps", "تطبيقا المستخدم والوكيل"], sub: ["Flutter Developer at Grids Apps · 2022", "مطوّر Flutter في Grids Apps · 2022"],
-    d: ["Real estate app with user and agent apps.", "تطبيق عقارات بتطبيقين للمستخدم والوكيل."], lead: ["A real estate product with two apps: one for users and one for agents.", "منتج عقاري بتطبيقين: واحد للمستخدمين وواحد للوكلاء."],
-    pts: [["Built the user and agent apps at Grids Apps.", "بنيت تطبيقي المستخدم والوكيل في Grids Apps."]], links: [] },
-  { id: "bareeq", ico: true, n: "Bareeq", ext: "jpg", shots: 2, land: true, own: true, old: true, s: ["Customer and worker apps", "تطبيقا العميل والعامل"], sub: ["Flutter Developer at Marslia · 2022", "مطوّر Flutter في Marslia · 2022"],
-    d: ["Car wash app with customer and worker apps.", "تطبيق غسيل سيارات بتطبيقين للعميل والعامل."], lead: ["A car wash service with two apps: one for customers and one for workers.", "خدمة غسيل سيارات بتطبيقين: واحد للعملاء وواحد للعمال."],
-    pts: [["Shipped the customer and worker apps at Marslia.", "سلّمت تطبيقي العميل والعامل في Marslia."]], links: [] },
-  { id: "donedeal", ico: true, n: "Done Deal", ext: "jpg", shots: 1, land: true, own: true, old: true, s: ["Real estate", "عقارات"], sub: ["Flutter Developer at Marslia · 2022", "مطوّر Flutter في Marslia · 2022"],
-    d: ["Real estate app.", "تطبيق عقارات."], lead: ["A real estate app shipped at Marslia.", "تطبيق عقارات تم تسليمه في Marslia."],
-    pts: [["Shipped the app at Marslia.", "سلّمت التطبيق في Marslia."]], links: [] },
-  { id: "satax", framed: true, c: ["#ff8a5c", "#b83222"], n: "Sata Express", ext: "jpg", shots: 4, own: true, old: true, noicon: true, s: ["Shipping", "شحن"], sub: ["Flutter Developer at Marslia · 2022", "مطوّر Flutter في Marslia · 2022"],
-    d: ["Shipping app.", "تطبيق شحن."], lead: ["A shipping app shipped at Marslia.", "تطبيق شحن تم تسليمه في Marslia."],
-    pts: [["Shipped the app at Marslia.", "سلّمت التطبيق في Marslia."]], links: [] },
-  { id: "gradvest", n: "Gradvest", ext: "jpg", shots: 1, land: true, own: true, old: true, s: ["Freelance", "عمل حر"], sub: ["Freelance Flutter Developer", "مطوّر Flutter مستقل"],
-    d: ["Client app built as a freelancer.", "تطبيق لعميل بنيته كمستقل."], lead: ["A client app I built as a freelance Flutter developer.", "تطبيق لعميل بنيته كمطوّر Flutter مستقل."],
-    pts: [["Built the app for a freelance client.", "بنيت التطبيق لعميل كمستقل."]], links: [] },
-];
-const SK = [
-  [["Mobile", "الموبايل"], ["Flutter", "Dart", "Java", "iOS", "Android", "Google Maps", "Deep Linking", "Localization and RTL"]],
-  [["Architecture", "المعمارية"], ["Clean Architecture", "BLoC", "Cubit", "MVVM", "SOLID", "GetIt", "GoRouter"]],
-  [["Backend integration", "الربط مع الـ Backend"], ["REST APIs", "Dio", "WebSocket", "Firebase Cloud Messaging", "SQLite", "NoonPay", "Moyasar", "Apple Pay", "mada"]],
-  [["App security", "أمان التطبيقات"], ["Keychain / Keystore", "Certificate Pinning", "Firebase App Check", "App Attest", "RASP", "Code Obfuscation", "Screenshot Protection", "Biometric Authentication", "OWASP MASVS"]],
-  [["Testing and delivery", "الاختبار والتسليم"], ["Unit Testing", "Widget Testing", "CI/CD", "Codemagic", "Fastlane", "Git", "GitHub"]],
-];
-/* Read from the code of each project: Elmam apps share one feature-first MVVM layout; Daar uses data/domain/presentation with use cases. */
-const HOW = [
-  [["How I choose an architecture", "كيف أختار المعمارية"], ["Small and fast-moving apps get feature-first MVVM: each feature has its repo, Cubit and views, with GetIt and GoRouter. It is quick to build and easy for one or two developers, as in Fitpod, MskCare, Laundry Locker and Mufead. Large apps that will live for years get Clean Architecture: data, domain and presentation layers with use cases, and tests that fail when a layer rule is broken, as in both Daar apps.", "التطبيقات الصغيرة والسريعة أبنيها بـ MVVM مقسّمة حسب الخاصية: لكل خاصية repo و Cubit وشاشات، مع GetIt و GoRouter. سريعة في البناء وسهلة لمطوّر أو اثنين، كما في Fitpod و MskCare و Laundry Locker و Mufead. والتطبيقات الكبيرة التي ستعيش سنوات أبنيها بـ Clean Architecture: طبقات data و domain و presentation مع use cases، واختبارات تفشل عند كسر قاعدة في الطبقات، كما في تطبيقي Daar."]],
-  [["Mentoring", "التدريب"], ["I mentored 4 Flutter developers with a weekly meeting and code reviews. Together we built a training app on the same architecture I use in my own work.", "درّبت 4 مطوّري Flutter باجتماع أسبوعي ومراجعة للكود، وبنينا معًا تطبيقًا تدريبيًا بنفس المعمارية التي أستخدمها في عملي."]],
-];
-const chips = (a, open = []) => (a.length + open.length ? `<div class="chips">${open.map((id) => `<i data-open="${id}">${PJ.find((p) => p.id === id).n} ↗︎</i>`).join("")}${a.map((c) => `<i>${c}</i>`).join("")}</div>` : "");
-const shot = (p, i) => `assets/${p.id}-${i}.${p.ext}`;
-/* stage: one state per app. v = which clip plays, n = the one number (or word) worth remembering */
-const ST = [
-  { id: "daar", bg: "#5b2d86", v: "search", n: ["3,000+", "+3,000"], l: ["automated tests", "اختبار آلي"] },
-  { id: "mufead", bg: "#0a6b4c", v: "order", n: ["8K+", "+8 آلاف"], l: ["downloads on both stores", "تحميل على المتجرين"] },
-  { id: "fitpod", bg: "#b84a00", v: "find", n: ["13K+", "+13 ألف"], l: ["downloads on both stores", "تحميل على المتجرين"] },
-  { id: "laundry", bg: "#066f81", v: "order", n: ["3", "3"], l: ["people on the team I led", "أشخاص في الفريق الذي قدته"] },
-  { id: "mskcare", bg: "#9c1f3f", v: "home", n: ["Solo", "بمفردي"], l: ["I built the whole app", "بنيت التطبيق كاملًا"] }
-];
-const OLD = { seyamy: ["count", "#24506b"], fff: ["start", "#2f4b7c"], bareeq: ["worker", "#1f6f8b"], donedeal: ["start", "#3d5a45"], satax: ["recipient", "#b83222"], gradvest: ["start", "#4a4f8f"] };
-const byId = (id) => PJ.find((p) => p.id === id);
-const iconSrc = (p) => `assets/${p.id}-icon.${p.ext}${p.iv ? "?v=" + p.iv : ""}`;
-const stage = $("stage"), track = $("top"), bar = $("bar");
-const still = matchMedia("(prefers-reduced-motion: reduce)");
-track.style.setProperty("--n", ST.length);
-$("screen").innerHTML = ST.map((s) => `<video src="assets/${s.id}-motion-${s.v}.mp4" poster="assets/${s.id}-motion-${s.v}.jpg" muted loop playsinline preload="none" tabindex="-1"></video>`).join("");
-const vids = [...$("screen").children];
-
-function render() {
-  $("layers").innerHTML = ST.map((s) => { const p = byId(s.id); return `<div class="layer color" style="--bg:${s.bg}"><div class="l"><h2 class="big">${p.n.replace(" ", " <br>")}</h2><div class="sub2"><b>${L(...p.sub).split(" · ")[0]}</b>${L(...p.d)}</div></div><div class="r"><span class="big">${L(...s.n)}</span><div class="sub2">${L(...s.l)}</div><div class="acts"><button class="btn main" data-open="${s.id}">${L("View project", "شاهد المشروع")}</button></div>${shortHtml(s.id)}</div></div>`; }).join("");
-  $("dock").innerHTML = ST.map((s, i) => `<button data-go="${i + 1}" aria-label="${byId(s.id).n}" title="${byId(s.id).n}"><img src="${iconSrc(byId(s.id))}" alt=""></button>`).join("");
-  $("early").innerHTML = Object.keys(OLD).map(byId).map((p) => { const [v, c] = OLD[p.id]; return `<article data-open="${p.id}" tabindex="0" role="button"><span class="tile" style="--c:${c}"><video src="assets/${p.id}-motion-${v}.mp4" poster="assets/${p.id}-motion-${v}.jpg" muted loop playsinline preload="none"></video></span><h3>${p.n}</h3><p>${L(...p.d)}</p></article>`; }).join("");
-  $("early").querySelectorAll("article").forEach((a) => { const v = a.querySelector("video"); a.onpointerenter = () => still.matches || v.play().catch(() => {}); a.onpointerleave = () => v.pause(); });
-  $("xp").innerHTML = XP.map((x) => `<article class="item"><div><h3>${x.co === "Freelance" ? L("Freelance", "عمل حر") : x.co}</h3><div class="when">${L(...x.when)}</div></div><div><div class="role">${L(...x.role)}</div>${x.where[0] ? `<div class="where">${L(...x.where)}</div>` : ""}${x.note ? `<div class="where">${L(...x.note)}</div>` : ""}<ul>${x.pts.map((p) => `<li>${L(...p)}</li>`).join("")}</ul>${chips(x.chips, x.open)}</div></article>`).join("");
-  $("sk").innerHTML = SK.map(([t, a]) => `<div class="sk"><h3>${L(...t)}</h3><p>${a.map((c) => `<bdi>${c}</bdi>`).join(L(", ", "، "))}</p></div>`).join("");
-  $("how").innerHTML = HOW.map(([h, t]) => `<div><h4>${L(...h)}</h4><p>${L(...t)}</p></div>`).join("");
-  $("voices").innerHTML = voicesHtml();
-  document.querySelectorAll("[data-dir]").forEach((e) => (e.dir = ar ? "rtl" : "ltr"));
-  fit(); draw(true);
-}
-
-/* both words of a state share one size: the largest that fits beside the phone */
-function fit() {
-  const small = innerWidth <= 900;
-  stage.querySelectorAll(".layer").forEach((la) => {
-    const max = small ? 58 : Math.min(innerWidth * .098, innerHeight * .2), sides = [...la.children];
-    la.style.setProperty("--fs", max + "px");
-    const k = Math.min(1, ...(small ? sides.slice(0, 1) : sides).map((s) => s.clientWidth / s.querySelector(".big").offsetWidth));
-    la.style.setProperty("--fs", Math.floor(max * k) + "px");
-  });
-}
-
-/* scroll position -> which app, and how far its colour has spread from the phone */
-const FROM = .35, TO = .85; let act = -1, shownVid = -1, covered = false;
-const span = () => (track.offsetHeight - stage.offsetHeight) / ST.length;
-function draw(force) {
-  const y = scrollY - track.offsetTop, p = Math.max(0, Math.min(ST.length, y / span())), base = Math.min(ST.length - 1, Math.floor(p)), k = p - base;
-  let f = Math.max(0, Math.min(1, (k - FROM) / (TO - FROM))); if (still.matches) f = f > .5 ? 1 : 0;
-  const d = $("device"), w = stage.clientWidth, h = stage.clientHeight, cy = d.offsetTop, R = Math.hypot(w / 2, Math.max(cy, h - cy)) + 4, e = f * f * (3 - 2 * f);
-  const layers = stage.querySelectorAll(".layer");
-  layers.forEach((la, i) => { const on = i === base || (i === base + 1 && f > 0); la.style.visibility = on && !(i === base && f === 1) ? "visible" : "hidden"; la.style.clipPath = i === base + 1 && f < 1 ? `circle(${e * R}px at 50% ${cy}px)` : "none"; });
-  const now = base + (f > 0 ? 1 : 0), inStage = y < track.offsetHeight - 60;
-  bar.classList.toggle("white", inStage && (f > 0 ? (e * R > cy + 10 || base > 0) : base > 0)); bar.classList.toggle("solid", !inStage);
-  if (now !== act || force) { act = now; document.querySelectorAll("#dock button").forEach((b, i) => { b.classList.toggle("on", i + 1 === act); b.setAttribute("aria-current", i + 1 === act); }); const s = ST[Math.max(0, act - 1)]; d.setAttribute("aria-label", L("View project: ", "شاهد المشروع: ") + byId(s.id).n); d.dataset.open = s.id; }
-  /* Safari shows the page's own colour behind the status bar and its toolbar, so it follows the app on screen */
-  const low = f === 1 || e * R > innerHeight - 10 - cy ? now : base, over = f === 1 || e * R > cy + 10 ? now : base, tint = !covered && inStage && over > 0 ? ST[over - 1].bg : "", pinned = !covered && y <= track.offsetHeight - h + 2, root = pinned ? tint : $("contact").getBoundingClientRect().top < 1 ? "#0b0e12" : "";
-  if (root !== draw.tint || force) { draw.tint = root; document.documentElement.style.backgroundColor = document.body.style.backgroundColor = root; $("tc").content = root || getComputedStyle(document.body).backgroundColor; }
-  const small = innerWidth <= 900, page = getComputedStyle(document.documentElement).getPropertyValue("--bg"), col = (i) => i > 0 ? ST[i - 1].bg : page;
-  bar.style.backgroundColor = small ? tint || page : ""; bar.style.backgroundImage = small && pinned && f > 0 && f < 1 ? `radial-gradient(circle at 50% ${cy}px, ${col(now)} ${e * R}px, ${col(base)} ${e * R + 1}px)` : "";
-  const gap = innerHeight - $("dock").getBoundingClientRect().bottom - 3;
-  $("skirt").style.cssText = small && pinned && gap > 12 ? `display:block;height:${gap}px;background:${f > 0 && f < 1 ? `radial-gradient(circle at 50% ${cy - innerHeight + gap}px, ${col(now)} ${e * R}px, ${col(base)} ${e * R + 1}px) ` : ""}${col(low)}` : "";
-  draw.f = f; draw.base = base; draw.y = y;
-  play(Math.max(0, act - 1), y < track.offsetHeight - 200);
-}
-function play(i, visible) {
-  const run = visible && !document.hidden && !still.matches && !document.documentElement.style.overflow;
-  if (i !== shownVid) { vids.forEach((v, j) => { v.className = j === i ? "on" : j < i ? "past" : ""; if (j !== i) v.pause(); }); vids[i].currentTime = 0; if (vids[i + 1]) vids[i + 1].preload = "metadata"; shownVid = i; }
-  if (run && vids[i].paused) vids[i].play().catch(() => {}); else if (!run && !vids[i].paused) vids[i].pause();
-}
-new MutationObserver(() => draw(true)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-/* an open project page owns the screen: hand the bars back to the page colour once it has slid up. Safari ignores layers that fill the screen, so two thin strips (.lid) carry the colour */
-let cover = 0; new MutationObserver(() => { const on = $("modal").classList.contains("on"); clearTimeout(cover); cover = setTimeout(() => { covered = on; document.querySelectorAll(".lid").forEach((e) => e.classList.toggle("on", on)); draw(true); }, on ? 700 : 0); }).observe($("modal"), { attributes: true, attributeFilter: ["class"] });
-let tick = 0; const ask = () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; draw(); }); };
-addEventListener("scroll", ask, { passive: true }); document.addEventListener("visibilitychange", ask);
-addEventListener("resize", () => { fit(); draw(); }); document.fonts?.ready.then(() => { fit(); draw(); });
-let rest = 0, touching = false;
-addEventListener("touchstart", () => { touching = true; clearTimeout(rest); }, { passive: true });
-addEventListener("touchend", () => { touching = false; settle(); }, { passive: true });
-function settle() { clearTimeout(rest); rest = setTimeout(() => { if (touching || still.matches || covered || opened) return; const f = draw.f;
-  if (f > 0 && f < 1 && draw.y >= 0 && draw.y < track.offsetHeight - stage.offsetHeight) go(draw.base + (f < .5 ? 0 : 1)); }, 160); }
-addEventListener("scroll", settle, { passive: true });
-const go = (i) => scrollTo({ top: track.offsetTop + span() * i, behavior: still.matches ? "auto" : "smooth" });
-document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) return go(+b.dataset.go); if (e.target.closest('a[href="#projects"]')) { e.preventDefault(); go(1); } });
-const links = [...document.querySelectorAll("#nav a")];
-const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + (e.target.id === "top" ? "projects" : e.target.id))); }), { rootMargin: "-40% 0px -55% 0px" });
-document.querySelectorAll("section[id], #top").forEach((s) => spy.observe(s));
-
-/* Longer text for each project page. Sources: the CV, the public store listings, and the apps' own screens and code. */
-const MORE = {
-  daar: { tech: ["Flutter", "Clean Architecture", "BLoC / Cubit", "WebSocket", "SQLite", "NoonPay", "Firebase", "Codemagic CI/CD"], feat: [
-    ["Search by city, dates and guests, with filters and a map view of the results.", "بحث بالمدينة والتواريخ وعدد الضيوف، مع فلاتر وعرض النتائج على الخريطة."],
-    ["Unit pages with photos and videos, facilities, guest reviews and the cancellation policy.", "صفحة لكل وحدة فيها صور وفيديو والمرافق وتقييمات الضيوف وسياسة الإلغاء."],
-    ["Nightly prices on the calendar and a full breakdown before paying: nights, fees and VAT, with discount codes and wallet balance.", "سعر كل ليلة على التقويم وتفصيل كامل قبل الدفع: الليالي والرسوم والضريبة، مع أكواد الخصم ورصيد المحفظة."],
-    ["Pay in full or pay a deposit, by mada and credit cards.", "دفع كامل أو عربون، بمدى والبطاقات الائتمانية."],
-    ["Upcoming and previous bookings, directions to the stay, receipts, and chat with the host inside the app.", "الحجوزات القادمة والسابقة، الاتجاهات إلى مكان الإقامة، الإيصالات، ومحادثة المضيف من داخل التطبيق."],
-    ["Favourites, booking notifications and ratings, in Arabic and English.", "المفضلة وإشعارات الحجز والتقييم، بالعربية والإنجليزية."]] },
-  mufead: { tech: ["Flutter", "Moyasar", "Apple Pay", "Biometric login", "Arabic / English / Urdu", "RTL", "Dark mode"], feat: [
-    ["A client submits a request with the basic details of the case.", "العميل يرسل طلبًا بالبيانات الأساسية للقضية."],
-    ["The request goes to lawyers who specialise in that field.", "الطلب يصل للمحامين المتخصصين في نفس المجال."],
-    ["The client compares the price offers and chooses a lawyer.", "العميل يقارن عروض الأسعار ويختار المحامي."],
-    ["Client and lawyer then talk directly inside the app.", "بعدها يتواصل العميل والمحامي مباشرة داخل التطبيق."],
-    ["Both sides, client and lawyer, live in one codebase.", "طرفا التطبيق، العميل والمحامي، في كود واحد."]] },
-  fitpod: { tech: ["Flutter", "BLoC", "GetIt", "GoRouter", "Dio", "Moyasar", "Google Maps", "Firebase Messaging", "QR"], feat: [
-    ["Find the closest pod on the map.", "إيجاد أقرب Pod على الخريطة."],
-    ["Book a time slot that suits you.", "حجز الوقت المناسب."],
-    ["Show a QR code at the gym to confirm the booking.", "إظهار رمز QR عند الوصول لتأكيد الحجز."],
-    ["Subscriptions and online payment.", "اشتراكات ودفع إلكتروني."],
-    ["Reservations list and push notifications, in Arabic and English.", "قائمة الحجوزات والإشعارات، بالعربية والإنجليزية."]] },
-  laundry: { tech: ["Flutter", "BLoC", "GetIt", "GoRouter", "Dio", "Moyasar", "Google Maps", "Firebase"], feat: [
-    ["Customer app: pick services such as washing and ironing, then place an order.", "تطبيق العميل: اختيار الخدمات مثل الغسيل والكي ثم إنشاء الطلب."],
-    ["Drop-off and pick-up through smart lockers.", "التسليم والاستلام عبر خزائن ذكية."],
-    ["Order tracking, online payment and notifications.", "متابعة الطلب والدفع الإلكتروني والإشعارات."],
-    ["Driver app: go online, accept orders and follow each one step by step.", "تطبيق المندوب: تفعيل الاستقبال، قبول الطلبات ومتابعة كل طلب خطوة بخطوة."]] },
-  mskcare: { tech: ["Flutter", "BLoC", "GetIt", "GoRouter", "Dio", "Moyasar", "Google Maps", "Firebase Messaging"], feat: [
-    ["Book a clinic appointment or a home visit.", "حجز موعد في العيادة أو زيارة منزلية."],
-    ["Choose the service and the doctor, then a time from the doctor's schedule.", "اختيار الخدمة والطبيب ثم الوقت من جدول الطبيب."],
-    ["Upcoming and previous appointments in one place.", "المواعيد القادمة والسابقة في مكان واحد."],
-    ["Family members under one account.", "أفراد الأسرة تحت حساب واحد."],
-    ["In-app payment and notifications.", "الدفع داخل التطبيق والإشعارات."]] },
-  seyamy: { tech: ["Flutter", "Clean Architecture", "BLoC", "GetIt", "GoRouter", "Rive", "Lottie", "Local notifications"], feat: [
-    ["A counter for the days you still have to fast.", "عدّاد للأيام المتبقية عليك من الصيام."],
-    ["A section on the virtues of fasting.", "قسم عن فضل الصيام."],
-    ["Reminders through notifications.", "تذكير عبر الإشعارات."],
-    ["Arabic and English, with small animations.", "بالعربية والإنجليزية، مع حركات بسيطة."]] },
-  fff: { tech: ["Flutter", "BLoC", "Dio", "Arabic / English"], feat: [
-    ["User app: browse projects and properties, search, and open full property details.", "تطبيق المستخدم: تصفح المشاريع والعقارات، البحث، وفتح تفاصيل العقار كاملة."],
-    ["Agent profiles and a favourites list.", "صفحات الوكلاء وقائمة المفضلة."],
-    ["Agent app: add properties with photos and manage them.", "تطبيق الوكيل: إضافة العقارات بالصور وإدارتها."],
-    ["Credit packages and a transactions list for agents.", "باقات رصيد وقائمة المعاملات للوكلاء."]] },
-  bareeq: { tech: ["Flutter", "BLoC", "Dio", "Google Maps", "Firebase Messaging"], feat: [
-    ["Customer app: choose a wash package and add the car details.", "تطبيق العميل: اختيار باقة الغسيل وإضافة بيانات السيارة."],
-    ["Set the location on the map and the preferred times.", "تحديد الموقع على الخريطة والمواعيد المفضلة."],
-    ["Follow orders and rate the service.", "متابعة الطلبات وتقييم الخدمة."],
-    ["Worker app: receive orders and take photos before and after the wash.", "تطبيق العامل: استلام الطلبات والتصوير قبل وبعد الغسيل."]] },
-  donedeal: { tech: ["Flutter", "BLoC", "Dio", "Cloud Firestore"], feat: [
-    ["Home feed of listings with photos and prices.", "صفحة رئيسية للإعلانات بالصور والأسعار."],
-    ["Search with filters, and a favourites list.", "بحث بفلاتر وقائمة مفضلة."],
-    ["A news section.", "قسم للأخبار."],
-    ["Chat inside the app.", "محادثة داخل التطبيق."]] },
-  satax: { tech: ["Flutter", "BLoC", "Dio", "Google Maps"], feat: [
-    ["Create a shipment: sender location, recipient details and cost.", "إنشاء شحنة: موقع المرسل وبيانات المستلم والتكلفة."],
-    ["Choose the payment method and review the order before sending.", "اختيار طريقة الدفع ومراجعة الطلب قبل الإرسال."],
-    ["Track the order and rate it after delivery.", "تتبع الطلب وتقييمه بعد التسليم."],
-    ["A separate driver app with orders, documents and account balance.", "تطبيق منفصل للسائق فيه الطلبات والمستندات ورصيد الحساب."]] },
-  gradvest: { tech: ["Flutter", "BLoC", "Firebase Auth", "Cloud Firestore"], feat: [
-    ["Projects list, each with a description and a budget.", "قائمة مشاريع، لكل مشروع وصف وميزانية."],
-    ["Offers on projects.", "عروض على المشاريع."],
-    ["Chat between the two sides.", "محادثة بين الطرفين."]] },
-};
-
-/* Project stories. Sources: the apps' own code and git history, and the store pages. */
-const STORY = {
-  daar: {
-    t: ["I took over an early version and rebuilt all of it", "استلمت نسخة أولية وأعدت بناءها بالكامل"],
-    p: ["Daar is a Saudi platform for booking chalets, apartments, resorts and hotels. I joined in September 2026 as the sole mobile developer. The design, the booking flow, the chat, the security and the way the app is released are all new.", "Daar منصة سعودية لحجز الشاليهات والشقق والمنتجعات والفنادق. انضممت في سبتمبر 2026 كالمطوّر الوحيد للموبايل. التصميم ورحلة الحجز والمحادثة والأمان وطريقة إصدار التطبيق كلها جديدة."],
-    facts: [[["100%", "100%"], ["of the app's code was written after I took over", "من كود التطبيق كُتب بعد استلامي له"]], [["3,000+", "+3,000"], ["automated tests, where there was one template test", "اختبار آلي، بعد أن كان هناك اختبار افتراضي واحد"]], [["7 weeks", "7 أسابيع"], ["from my first commit to the App Store release", "من أول commit لي حتى النشر على App Store"]]],
-    ch: [
-      [["Every screen, redesigned", "كل شاشة بتصميم جديد"], ["Onboarding, sign-in, home, search, stay pages, bookings, wallet and account, all rebuilt to the new design in Arabic and English, with smooth motion between pages and layouts tested on small phones and large text.", "الترحيب والدخول والرئيسية والبحث وصفحات الإقامة والحجوزات والمحفظة والحساب، كلها بُنيت من جديد بالعربية والإنجليزية، مع حركة سلسة بين الصفحات واختبار على الشاشات الصغيرة والخط الكبير."]],
-      [["Search that narrows down fast", "بحث يوصلك بسرعة"], ["Filters with a live result count, sorting, and a map with price pins. Before booking, the map shows only an approximate area, so the host's exact address stays private.", "فلاتر مع عدد النتائج لحظيًا، وترتيب، وخريطة عليها الأسعار. قبل الحجز تعرض الخريطة منطقة تقريبية فقط، ليبقى عنوان المضيف خاصًا."]],
-      [["Booking that holds your stay", "حجز يحفظ لك المكان"], ["The unit is held with a countdown while the guest pays through NoonPay. Coupons, wallet balance, deposits and paying the rest later all work on the same booking, with a receipt saved as PDF.", "الوحدة محجوزة لك بعدّاد أثناء الدفع عبر NoonPay. الكوبونات ورصيد المحفظة والعربون ودفع الباقي لاحقًا كلها على نفس الحجز، مع إيصال يُحفظ PDF."]],
-      [["Chat that survives a lost connection", "محادثة تتحمل انقطاع الإنترنت"], ["Built again from zero. A message is saved on the phone and shown at once, then sent by itself, in order, when the connection returns. Photos, videos and files included.", "بُنيت من الصفر. الرسالة تُحفظ على الهاتف وتظهر فورًا، ثم تُرسل وحدها بالترتيب عند عودة الاتصال، ومعها الصور والفيديو والملفات."]],
-      [["Security in layers", "أمان على طبقات"], ["Aligned with OWASP MASVS: certificate pinning, the session token in Keychain and Keystore, Firebase App Check, tamper detection, obfuscated builds and a payment page hidden from screenshots.", "وفق إرشادات OWASP MASVS: تثبيت الشهادات، ورمز الجلسة في Keychain و Keystore، و Firebase App Check، وكشف التعديل على التطبيق، وتشويش الكود، وإخفاء صفحة الدفع من لقطات الشاشة."]],
-      [["Code that guards itself", "كود يحمي نفسه"], ["Reorganised into Clean Architecture with BLoC. Tests fail when a layer or a design rule is broken, so the structure holds as the app grows.", "أعدت تنظيمه بـ Clean Architecture و BLoC. الاختبارات تفشل عند كسر قاعدة في الطبقات أو التصميم، فيبقى البناء سليمًا مع نمو التطبيق."]],
-      [["Honest when something fails", "واضح عند حدوث مشكلة"], ["The app can tell a lost connection from a server that is down, and says which one it is. Every failed page offers a clear way to try again.", "التطبيق يفرّق بين انقطاع الإنترنت وتوقف الخادم، ويوضح السبب. وكل صفحة لم تُحمَّل فيها طريقة واضحة لإعادة المحاولة."]],
-      [["Releases without manual steps", "إصدارات بدون خطوات يدوية"], ["Every push to the main branch builds the app and sends it to testers. One version tag sends it to the App Store and Google Play through Codemagic.", "كل push على الفرع الرئيسي يبني التطبيق ويرسله للمختبرين، ووسم إصدار واحد يرسله إلى App Store و Google Play عبر Codemagic."]],
-    ], noRole: true, clip: { src: "assets/daar-chat.mp4", poster: "assets/daar-chat.jpg",
-      alt: ["The Daar chat: two messages wait while the phone is offline, then send by themselves", "محادثة Daar: رسالتان تنتظران أثناء انقطاع الإنترنت ثم تُرسلان وحدهما"],
-      cap: ["The connection drops, two messages wait, then send by themselves. Real app, sample data.", "ينقطع الإنترنت، تنتظر الرسالتان، ثم تُرسلان وحدهما. التطبيق الحقيقي ببيانات تجريبية."] },
-    motion: [
-      ["map", ["List to map: each card flies into its price pin.", "من القائمة للخريطة: كل بطاقة تطير إلى دبوس سعرها."]],
-      ["search", ["The whole search: type, city, dates and guests, each with its own motion, then the results.", "البحث كله: النوع والمدينة والتواريخ والضيوف، لكل خطوة حركتها، ثم النتائج."]],
-      ["favourites", ["Favourites glide between grid and list.", "المفضلة تنتقل بسلاسة بين الشبكة والقائمة."]],
-      ["language", ["Switch the language and the whole screen turns around.", "غيّر اللغة فتنقلب الشاشة كلها."]],
-      ["splash", ["The logo writes the name, then the welcome pages.", "الشعار يكتب الاسم، ثم صفحات الترحيب."]],
-    ] },
-  mufead: {
-    t: ["Built from zero, twice, then made for both sides", "بنيته من الصفر مرتين، ثم صار للطرفين"],
-    p: ["Mufead connects people who need legal help with licensed lawyers. I built the mobile app from scratch, twice, as the product took shape. The second build put the client app and the lawyer app in one codebase, with each service asking its own questions, sent by the server.", "Mufead يربط من يحتاج مساعدة قانونية بمحامين مرخّصين. بنيت تطبيق الموبايل من الصفر مرتين بينما كانت فكرة المنتج تتشكّل. وفي البناء الثاني صار تطبيق العميل وتطبيق المحامي في كود واحد، وأصبحت كل خدمة تسأل أسئلتها الخاصة كما يرسلها الخادم."],
-    facts: [[["2 builds", "بناءان"], ["of the app, each from scratch", "للتطبيق، كل مرة من الصفر"]], [["3 languages", "3 لغات"], ["Arabic, English and Urdu, right-to-left included", "العربية والإنجليزية والأردية، مع الاتجاه من اليمين لليسار"]], [["8K+", "+8 آلاف"], ["downloads on the App Store and Google Play", "تحميل على App Store و Google Play"]]],
-    ch: [
-      [["Built twice from zero", "من الصفر مرتين"], ["The product changed direction more than once, so the app was rebuilt from scratch twice. The first build was the client app. The second kept what worked and added the lawyer side.", "اتجاه المنتج تغيّر أكثر من مرة، فأعدت بناء التطبيق من الصفر مرتين. البناء الأول كان تطبيق العميل، والثاني احتفظ بما نجح وأضاف جانب المحامي."]],
-      [["Two apps in one", "تطبيقان في تطبيق واحد"], ["Clients and lawyers open the same app, and each gets their own home, orders, notifications and account. Payments, forms, languages and themes are written once and shared.", "العميل والمحامي يفتحان نفس التطبيق، ولكل منهما رئيسية وطلبات وإشعارات وحساب خاص به. أما الدفع والنماذج واللغات والثيمات فتُكتب مرة واحدة ويشتركان فيها."]],
-      [["Each user kept apart", "كل مستخدم في مساحته"], ["Clients and lawyers sign in through separate paths. The account type travels with the session, so a lawyer never lands on a client screen, and an expired session goes back to sign in.", "العميل والمحامي يدخلان من مسارين منفصلين. نوع الحساب محفوظ مع الجلسة، فلا يصل المحامي إلى شاشة عميل، والجلسة المنتهية تعود لتسجيل الدخول."]],
-      [["Questions from the server", "أسئلة يرسلها الخادم"], ["After paying, each legal service asks for its own details. The app draws the form from what the server sends: text, numbers, dates, choices, lists and option cards over two pages, then attachments. A new question needs no app update.", "بعد الدفع، كل خدمة قانونية تطلب تفاصيلها الخاصة. التطبيق يرسم النموذج مما يرسله الخادم: نصوص وأرقام وتواريخ واختيارات وقوائم وبطاقات خيارات على صفحتين، ثم المرفقات. والسؤال الجديد لا يحتاج تحديثًا للتطبيق."]],
-      [["Offers side by side", "العروض جنبًا إلى جنب"], ["A request goes to lawyers in that field. Their offers arrive with the fee, what is paid now and later, the time to finish and the lawyer's rating, with the best offer marked. The client accepts one and confirms the agreement in the app.", "الطلب يصل للمحامين في نفس المجال. وتصل عروضهم بالأتعاب، وما يُدفع الآن وما يُدفع لاحقًا، ومدة التنفيذ وتقييم المحامي، مع تمييز أفضل عرض. ثم يقبل العميل عرضًا ويؤكد الاتفاق داخل التطبيق."]],
-      [["Paying with Moyasar", "الدفع عبر Moyasar"], ["Cards and Apple Pay through Moyasar, with coupon codes and the VAT shown before paying.", "البطاقات و Apple Pay عبر Moyasar، مع أكواد الخصم وعرض الضريبة قبل الدفع."]],
-      [["Back in with a glance", "دخول بنظرة"], ["Clients and lawyers can sign back in with Face ID or a fingerprint. The choice is kept after signing out, and the app checks the session before letting anyone in.", "العميل والمحامي يمكنهما الدخول مجددًا بـ Face ID أو البصمة. ويبقى الاختيار محفوظًا بعد تسجيل الخروج، ويتحقق التطبيق من الجلسة قبل السماح بالدخول."]],
-      [["Three languages, light and dark", "ثلاث لغات، فاتح وداكن"], ["Arabic, English and Urdu, with the layout turning right-to-left, and a dark theme. The app tells the server the chosen language, so notifications arrive in it too.", "العربية والإنجليزية والأردية، مع قلب الواجهة من اليمين لليسار، ووضع داكن. والتطبيق يُبلغ الخادم باللغة المختارة، فتصل الإشعارات بها أيضًا."]],
-    ], noRole: true,
-    motionTitle: ["App tour", "جولة في التطبيق"],
-    motionNote: ["Recorded in the live app.", "تسجيلات من التطبيق الفعلي."],
-    motion: [
-      { g: ["Start", "البداية"], tone: 2, items: [
-        ["onboarding", ["Splash, welcome pages, then sign-in.", "شاشة البداية والترحيب، ثم تسجيل الدخول."]],
-      ] },
-      { g: ["Client", "العميل"], tone: 0, items: [
-        ["order", ["A new request, step by step.", "طلب جديد خطوة بخطوة."]],
-        ["client", ["Orders, offers and the matched lawyer.", "الطلبات والعروض والمحامي المختار."]],
-      ] },
-      { g: ["Lawyer", "المحامي"], tone: 1, items: [
-        ["offer", ["Sending an offer, paid in instalments.", "تقديم عرض مقسّم على دفعات."]],
-        ["lawyer", ["Requests, questions, wallet and licence.", "الطلبات والأسئلة والمحفظة والرخصة."]],
-      ] },
-      { g: ["Settings", "الإعدادات"], tone: 2, items: [
-        ["settings", ["Three languages, then dark mode.", "ثلاث لغات، ثم الوضع الداكن."]],
-      ] },
-    ] },
-  fitpod: {
-    t: ["From phone to gym door", "من الهاتف إلى باب الجيم"],
-    p: ["Fitpod runs small container gyms in Saudi neighbourhoods. I gathered the requirements on site with the client, then built and shipped the app: find the nearest pod, book an hour, pay, and walk in with a QR code.", "Fitpod جيمات صغيرة داخل حاويات في أحياء السعودية. جمعت المتطلبات في الموقع مع العميل، ثم بنيت التطبيق ونشرته: تجد أقرب Pod، وتحجز ساعة، وتدفع، وتدخل برمز QR."],
-    facts: [[["13K+", "+13 ألف"], ["downloads on the App Store and Google Play", "تحميل على App Store و Google Play"]], [["3 ways", "3 طرق"], ["to pay: card, Apple Pay or prepaid sessions", "للدفع: البطاقة أو Apple Pay أو الحصص المدفوعة مسبقًا"]], [["7 weeks", "7 أسابيع"], ["from the first commit to the App Store", "من أول commit حتى App Store"]]],
-    ch: [
-      [["Requirements on site", "المتطلبات من الموقع"], ["I gathered the requirements with the client on site and turned them into one clear path: find a pod, book, pay, walk in.", "جمعت المتطلبات مع العميل في الموقع وحوّلتها إلى مسار واحد واضح: تجد الـ Pod، تحجز، تدفع، وتدخل."]],
-      [["The nearest pod first", "أقرب Pod أولًا"], ["The app uses the phone's location, or a point picked on the map, and shows the nearby branches with their distance. Guests can look around before signing up.", "التطبيق يستخدم موقع الهاتف أو نقطة تختارها على الخريطة، ويعرض الفروع القريبة مع المسافة. والزائر يقدر يتصفح قبل التسجيل."]],
-      [["Book an hour", "احجز ساعة"], ["Each branch lists its classes. The member picks a day, sees which hours are free and which are taken, then reviews the price with VAT and an optional coupon code.", "كل فرع يعرض حصصه. المشترك يختار اليوم ويرى الساعات المتاحة والمحجوزة، ثم يراجع السعر مع الضريبة وكود الخصم إن وُجد."]],
-      [["Three ways to pay", "ثلاث طرق للدفع"], ["Card and Apple Pay through Moyasar, or sessions from a prepaid package. The packages are bought inside the app too.", "البطاقة و Apple Pay عبر Moyasar، أو من حصص باقة مدفوعة مسبقًا. والباقات نفسها تُشترى من داخل التطبيق."]],
-      [["A QR code at the door", "رمز QR عند الباب"], ["Every upcoming booking has a QR code that confirms it at the gym. It can be shared as an image, and a booking can be cancelled from the same list.", "كل حجز قادم له رمز QR يؤكده عند الوصول للجيم. ويمكن مشاركته كصورة، وإلغاء الحجز من نفس القائمة."]],
-      [["Sign-in and updates", "الدخول والتحديثات"], ["Sign-in with a phone number and a one-time code, push notifications through Firebase, Arabic and English, and a required update when the server asks for a newer version.", "الدخول برقم الهاتف ورمز لمرة واحدة، وإشعارات عبر Firebase، بالعربية والإنجليزية، وتحديث إلزامي عندما يطلب الخادم نسخة أحدث."]],
-      [["The result", "النتيجة"], ["On the App Store about seven weeks after the first commit, and past 13K downloads since.", "وصل إلى App Store بعد حوالي سبعة أسابيع من أول commit، وتجاوز 13 ألف تحميل."]],
-    ], noRole: true,
-    motionTitle: ["App tour", "جولة في التطبيق"],
-    motionNote: ["Recorded in the live app, with a real booking on my own account.", "تسجيلات من التطبيق الفعلي، بحجز حقيقي على حسابي."],
-    motion: [
-      { g: ["Start", "البداية"], tone: 2, items: [
-        ["start", ["The logo opens into the home screen.", "الشعار يفتح على الشاشة الرئيسية."]],
-      ] },
-      { g: ["Find", "البحث"], tone: 0, items: [
-        ["find", ["Nearest pods, then a new spot on the map.", "أقرب الفروع، ثم موقع جديد على الخريطة."]],
-      ] },
-      { g: ["Book", "الحجز"], tone: 1, items: [
-        ["book", ["Class, day and hour, paid from sessions.", "الحصة واليوم والساعة، والدفع من الحصص."]],
-        ["qr", ["The QR code that confirms it at the gym.", "رمز QR يؤكد الحجز عند الوصول."]],
-      ] },
-      { g: ["Packages", "الباقات"], tone: 2, items: [
-        ["plans", ["Session packages, by card or Apple Pay.", "باقات الحصص، بالبطاقة أو Apple Pay."]],
-      ] },
-    ] },
-  laundry: {
-    t: ["From a locker at the door to the laundry and back", "من لوكر عند الباب إلى المغسلة ورجوعًا"],
-    p: ["Laundry Locker puts a locker at the customer's door. The customer leaves clothes in it, and a driver takes them to the laundry and brings them back. As Mobile Lead I ran a team of three, set the timeline and guided the developer working with me, and we shipped two apps: one for customers and one for drivers.", "Laundry Locker يضع لوكر عند باب العميل. العميل يترك ملابسه فيه، والمندوب يأخذها إلى المغسلة ويعيدها. كقائد للموبايل أدرت فريقًا من ثلاثة، وحدّدت الجدول الزمني ووجّهت المطوّر الذي عمل معي، وسلّمنا تطبيقين: واحد للعملاء وواحد للمندوبين."],
-    facts: [[["2 apps", "تطبيقان"], ["one for customers, one for drivers", "واحد للعملاء وواحد للمندوبين"]], [["3", "3"], ["people on the team I led", "أشخاص في الفريق الذي قدته"]], [["3 ways", "3 طرق"], ["to order: by piece, by quantity or furniture", "للطلب: بالقطعة أو بالكمية أو الأثاث"]]],
-    ch: [
-      [["Leading the build", "قيادة البناء"], ["I set the timeline and split the work between the customer app and the driver app. I built them with Mahmoud Ashri, who worked under me, and guided how he built his part.", "حدّدت الجدول الزمني وقسّمت العمل بين تطبيق العميل وتطبيق المندوب. بنيتهما مع محمود عشري الذي عمل تحت إدارتي، ووجّهته في طريقة بناء الجزء الخاص به."]],
-      [["A locker at your door", "لوكر عند بابك"], ["The customer picks a subscription plan, marks the spot on the map and pays by card or Apple Pay through Moyasar. The app then follows the locker: confirmed, on the way, installed, and shows its number and code.", "العميل يختار باقة اشتراك، ويحدد مكانه على الخريطة، ويدفع بالبطاقة أو Apple Pay عبر Moyasar. ثم يتابع التطبيق اللوكر: تأكيد، في الطريق، تم التركيب، ويعرض رقمه ورمزه السري."]],
-      [["Order what you need", "اطلب ما تحتاجه"], ["By piece, by quantity or furniture, then washing, ironing or both. The cart holds the pieces, with an urgent option, notes and a coupon code, and the VAT is shown before paying. A one-time order works without a locker too.", "بالقطعة أو بالكمية أو الأثاث، ثم غسيل أو كوي أو الاثنين. السلة تجمع القطع، مع خيار الطلب المستعجل والملاحظات وكود الخصم، وتظهر الضريبة قبل الدفع. ويمكن الطلب لمرة واحدة بدون لوكر أيضًا."]],
-      [["Every order tracked", "كل طلب متابَع"], ["Each order moves through confirmed, received, in progress, on the way and delivered, and a problem can be reported from the same screen.", "كل طلب يمر بمراحل: تأكيد، استلام، قيد العمل، في الطريق، وصل. ويمكن الإبلاغ عن مشكلة من نفس الشاشة."]],
-      [["Two languages, light and dark", "لغتان، فاتح وداكن"], ["Arabic and English with the layout turning right-to-left, and a light, dark or automatic theme.", "العربية والإنجليزية مع قلب الواجهة من اليمين لليسار، ووضع فاتح أو داكن أو تلقائي."]],
-      [["The driver app", "تطبيق المندوب"], ["Drivers go online, accept orders and move each one forward step by step.", "المندوب يفعّل الاستقبال، ويقبل الطلبات، ويتابع كل طلب خطوة بخطوة."]],
-      [["Shipped", "النشر"], ["The app was published on the stores. The project owner later stopped the service, so its server is offline.", "نُشر التطبيق على المتاجر، ثم أوقف صاحب المشروع الخدمة، فالسيرفر متوقف الآن."]],
-    ], noRole: true,
-    motionTitle: ["App tour", "جولة في التطبيق"],
-    motionNote: ["Recorded in the real app, with demo data while its server is offline.", "تسجيلات من التطبيق الحقيقي، ببيانات تجريبية لأن السيرفر متوقف."],
-    motion: [
-      { g: ["Start", "البداية"], tone: 2, items: [
-        ["start", ["The logo animates, then the welcome pages and sign-in.", "الشعار يتحرك، ثم صفحات الترحيب وتسجيل الدخول."]],
-      ] },
-      { g: ["Locker", "اللوكر"], tone: 0, items: [
-        ["locker", ["Pick a plan, the spot on the map, then pay.", "باقة، ثم المكان على الخريطة، ثم الدفع."]],
-        ["status", ["The locker on its way, then its number and code.", "اللوكر في الطريق، ثم رقمه ورمزه."]],
-      ] },
-      { g: ["Laundry", "الغسيل"], tone: 1, items: [
-        ["order", ["Pieces into the cart, then checkout.", "القطع في السلة، ثم الدفع."]],
-        ["orders", ["Orders and the steps of each one.", "الطلبات ومراحل كل طلب."]],
-      ] },
-      { g: ["Settings", "الإعدادات"], tone: 2, items: [
-        ["settings", ["Arabic to English, then dark mode.", "من العربية للإنجليزية، ثم الوضع الداكن."]],
-      ] },
-    ] },
-  fff: {
-    t: ["Two apps, one property market", "تطبيقان لسوق عقاري واحد"],
-    p: ["FFF Real Estate connects people looking for a home with the agents who list them. At Grids Apps I built both apps on my own in Flutter, with no designer and one backend developer on the API: one app where users browse projects and properties, and one where agents post their listings and follow them.", "FFF Real Estate يربط من يبحث عن عقار بالوكلاء الذين يعرضونه. في Grids Apps بنيت التطبيقين بمفردي بـ Flutter، دون مصمم ومع مطوّر باك إند واحد للـ API: تطبيق يتصفح فيه المستخدم المشاريع والعقارات، وتطبيق ينشر فيه الوكيل عقاراته ويتابعها."],
-    facts: [[["2 apps", "تطبيقان"], ["one for users, one for agents", "واحد للمستخدمين وواحد للوكلاء"]], [["8", "8"], ["property types, from apartments to offices", "أنواع عقارات، من الشقق إلى المكاتب"]], [["Solo", "بمفردي"], ["both apps, with no designer", "التطبيقان، دون مصمم"]]],
-    ch: [
-      [["Browse and save", "تصفّح واحفظ"], ["The home screen shows featured projects and the latest properties. Each listing opens with a photo gallery, rooms, area and location, and a heart saves it to favourites.", "الشاشة الرئيسية تعرض المشاريع المميزة وأحدث العقارات. كل عقار يفتح بمعرض صور وعدد الغرف والمساحة والموقع، وزر القلب يحفظه في المفضلة."]],
-      [["Search that narrows down", "بحث يضيّق النتائج"], ["Filters for sale or rent, property type, price and area ranges, and bedrooms, bathrooms and floors, for properties or projects.", "فلاتر للبيع أو الإيجار، ونوع العقار، ونطاق السعر والمساحة، وعدد غرف النوم والحمامات والطوابق، للعقارات أو المشاريع."]],
-      [["Projects and agents", "المشاريع والوكلاء"], ["Projects show their blocks, floors and flats. Every agent has a profile with their listings, and the enquiry form opens already filled with the property's name.", "المشاريع تعرض عدد المباني والطوابق والشقق. لكل وكيل صفحة بعقاراته، ونموذج الاستفسار يفتح وفيه اسم العقار جاهزًا."]],
-      [["The agent app", "تطبيق الوكيل"], ["Agents see how many listings are approved, pending or rejected, and add a new one with its type, category, photos, location, rooms, price and currency. Each listing waits for approval before it goes live.", "الوكيل يرى عدد عقاراته المقبولة والمنتظرة والمرفوضة، ويضيف عقارًا جديدًا بنوعه وتصنيفه وصوره وموقعه وغرفه وسعره وعملته. وكل عقار ينتظر الموافقة قبل أن يظهر."]],
-      [["Credits to post", "رصيد للنشر"], ["Agents buy packages of post credits and see their transactions in the app.", "الوكيل يشتري باقات رصيد للنشر، ويتابع معاملاته داخل التطبيق."]],
-      [["Arabic and English", "العربية والإنجليزية"], ["Both apps switch between Arabic and English, with the layout turning right-to-left and the listings in the chosen language.", "التطبيقان يتنقلان بين العربية والإنجليزية، مع قلب الواجهة من اليمين لليسار وعرض العقارات باللغة المختارة."]],
-      [["Shipped", "النشر"], ["Both apps were published on the stores. The project stopped after that, so the server is offline.", "نُشر التطبيقان على المتاجر، ثم توقف المشروع، فالسيرفر متوقف الآن."]],
-    ], noRole: true,
-    motionTitle: ["App tour", "جولة في التطبيق"],
-    motionNote: ["Recorded in the real apps, with demo data while the server is offline.", "تسجيلات من التطبيقين الحقيقيين، ببيانات تجريبية لأن السيرفر متوقف."],
-    motion: [
-      { g: ["User app", "تطبيق المستخدم"], tone: 0, items: [
-        ["start", ["The logo, the welcome pages, then the home screen.", "الشعار، ثم صفحات الترحيب، ثم الرئيسية."]],
-        ["property", ["Save a property, open its gallery, then ask about it.", "حفظ عقار، ثم معرض صوره، ثم الاستفسار عنه."]],
-        ["search", ["Filter for rent and two bedrooms.", "فلتر للإيجار وغرفتي نوم."]],
-        ["arabic", ["The app in Arabic, then a project's details.", "التطبيق بالعربية، ثم تفاصيل مشروع."]],
-      ] },
-      { g: ["Agent app", "تطبيق الوكيل"], tone: 1, items: [
-        ["agent", ["The dashboard, my listings, then credit packages.", "لوحة التحكم، ثم عقاراتي، ثم باقات الرصيد."]],
-        ["add", ["Adding a new property, step by step.", "إضافة عقار جديد، خطوة بخطوة."]],
-      ] },
-    ] },
-  mskcare: {
-    t: ["From the clinic to your door", "من العيادة إلى باب البيت"],
-    p: ["MskCare books physiotherapy appointments, at the clinic or as a home visit. I built the app on my own, from the first screen to the store release: booking, doctor schedules, payment and family accounts.", "MskCare لحجز مواعيد العلاج الطبيعي، في العيادة أو زيارة منزلية. بنيت التطبيق بمفردي من أول شاشة حتى النشر على المتاجر: الحجز وجداول الأطباء والدفع وحسابات العائلة."],
-    facts: [[["Solo", "بمفردي"], ["I built the whole app", "بنيت التطبيق كاملًا"]], [["2 ways", "طريقتان"], ["to book: at the clinic or a home visit", "للحجز: في العيادة أو زيارة منزلية"]], [["2 ways", "طريقتان"], ["to pay: card or Apple Pay", "للدفع: البطاقة أو Apple Pay"]]],
-    ch: [
-      [["Built alone", "بنيته بمفردي"], ["I built the app on my own from the designs and the backend API, from the first screen to the release on the App Store and Google Play.", "بنيت التطبيق بمفردي من التصميمات والـ API، من أول شاشة حتى النشر على App Store و Google Play."]],
-      [["Clinic or home", "العيادة أو البيت"], ["The patient picks a clinic visit or a home visit. For the clinic, the app lists the branches with their distance; for a home visit, the patient marks the address on the map.", "المريض يختار موعدًا في العيادة أو زيارة منزلية. للعيادة يعرض التطبيق الفروع مع المسافة، وللزيارة المنزلية يحدد المريض عنوانه على الخريطة."]],
-      [["Service, doctor and hour", "الخدمة والطبيب والساعة"], ["Then the service, the doctor with their degree, rating and price, and a day and hour from the doctor's schedule. Taken hours are marked, and the booking is reviewed before it is sent.", "ثم الخدمة، والطبيب مع مؤهله وتقييمه وسعره، ثم اليوم والساعة من جدول الطبيب. الساعات المحجوزة مميزة، ويراجع المريض الحجز قبل إرساله."]],
-      [["Pay in the app", "الدفع داخل التطبيق"], ["Each appointment is paid by card or Apple Pay through Moyasar, with a promo code and the VAT shown before paying.", "كل موعد يُدفع بالبطاقة أو Apple Pay عبر Moyasar، مع رمز ترويجي وتظهر الضريبة قبل الدفع."]],
-      [["The whole family", "العائلة كلها"], ["Children are added under the same account, and adults get a request to join. Each member has a medical file, and the appointments list switches between members.", "الأطفال يُضافون تحت نفس الحساب، والبالغون يصلهم طلب انضمام. لكل فرد ملف طبي، وقائمة المواعيد تتنقل بين أفراد العائلة."]],
-      [["Sign-in and updates", "الدخول والتحديثات"], ["Sign-in with a phone number and a one-time code, push notifications through Firebase, Arabic and English, and a required update when the server asks for a newer version.", "الدخول برقم الهاتف ورمز لمرة واحدة، وإشعارات عبر Firebase، بالعربية والإنجليزية، وتحديث إجباري عندما يطلب السيرفر نسخة أحدث."]],
-      [["Shipped", "النشر"], ["The app was published on the App Store and Google Play. The client later stopped the service, so its server is offline.", "نُشر التطبيق على App Store و Google Play، ثم أوقف العميل الخدمة، فالسيرفر متوقف الآن."]],
-    ], noRole: true,
-    motionTitle: ["App tour", "جولة في التطبيق"],
-    motionNote: ["Recorded in the real app, with demo data while its server is offline.", "تسجيلات من التطبيق الحقيقي، ببيانات تجريبية لأن السيرفر متوقف."],
-    motion: [
-      { g: ["Start", "البداية"], tone: 2, items: [
-        ["start", ["Phone number and code, then home.", "رقم الهاتف والرمز، ثم الرئيسية."]],
-      ] },
-      { g: ["Book", "الحجز"], tone: 0, items: [
-        ["clinic", ["Clinic, service, doctor and an hour.", "العيادة والخدمة والطبيب والساعة."]],
-        ["home", ["A home visit: the address on the map first.", "زيارة منزلية: العنوان على الخريطة أولًا."]],
-      ] },
-      { g: ["Pay", "الدفع"], tone: 1, items: [
-        ["pay", ["A promo code, then the card form.", "رمز ترويجي، ثم نموذج البطاقة."]],
-      ] },
-      { g: ["Family", "العائلة"], tone: 2, items: [
-        ["family", ["Adding a child to the account.", "إضافة طفل إلى الحساب."]],
-      ] },
-    ] },
-  satax: {
-    t: ["A shipment, from pickup to doorstep", "الشحنة من الاستلام لباب البيت"],
-    p: ["Sata Express is a shipping service with two apps: one for customers who send shipments, and one for the drivers who deliver them. I built both Flutter apps on my own at Marslia, connected to the company's server.", "Sata Express خدمة شحن بتطبيقين: تطبيق للعملاء الذين يرسلون الشحنات، وتطبيق للسائقين الذين يوصلونها. بنيت تطبيقي Flutter بمفردي في Marslia، متصلين بسيرفر الشركة."],
-    facts: [[["Solo", "بمفردي"], ["I built both apps", "بنيت التطبيقين"]], [["2 apps", "تطبيقان"], ["customer and driver", "العميل والسائق"]], [["2 points", "نقطتان"], ["on the map: pickup and delivery", "على الخريطة: الاستلام والتسليم"]]],
-    ch: [
-      [["Sending a shipment", "إرسال شحنة"], ["The customer adds the sender's name, the shipment type and its weight, and marks the pickup address on the map. The app turns the pin into a street address.", "العميل يكتب اسم المرسل ونوع الشحنة ووزنها، ويحدد عنوان الاستلام على الخريطة، والتطبيق يحوّل الدبوس إلى عنوان الشارع."]],
-      [["The recipient", "المستلم"], ["Then the recipient: name, delivery address on the map, phone number with a country picker, postal code and notes. The whole order is reviewed on one screen before it is confirmed.", "ثم المستلم: الاسم وعنوان التوصيل على الخريطة ورقم الهاتف مع اختيار الدولة والرمز البريدي والملاحظات. ويراجع العميل الطلب كله في شاشة واحدة قبل التأكيد."]],
-      [["Orders and tracking", "الطلبات والتتبع"], ["My Orders shows each shipment with its status and price. The customer rates a delivered order with stars and a comment, and tracks any order by its number.", "صفحة طلباتي تعرض كل شحنة بحالتها وسعرها. العميل يقيّم الطلب المُسلَّم بالنجوم وتعليق، ويتتبع أي طلب برقمه."]],
-      [["The driver app", "تطبيق السائق"], ["Drivers sign up with a phone number and a one-time code, then send their national ID, driving licence and a photo of the car. The home screen lists new orders; each one opens with the sender and recipient details and buttons to accept or decline.", "السائق يسجّل برقم الهاتف ورمز لمرة واحدة، ثم يرسل البطاقة الشخصية ورخصة القيادة وصورة السيارة. الرئيسية تعرض الطلبات الجديدة، وكل طلب يفتح ببيانات المرسل والمستلم وزرّي القبول والرفض."]],
-      [["Built alone", "بنيتهما بمفردي"], ["I built both apps on my own and connected them to the company's server, in Arabic and English. They were not released on the stores.", "بنيت التطبيقين بمفردي ووصلتهما بسيرفر الشركة، بالعربية والإنجليزية. لم يُنشرا على المتاجر."]],
-    ], noRole: true,
-    motionTitle: ["App tour", "جولة في التطبيق"],
-    motionNote: ["Recorded in the real apps, with demo data in place of the server.", "تسجيلات من التطبيقين الحقيقيين، ببيانات تجريبية بدل السيرفر."],
-    motion: [
-      { g: ["Start", "البداية"], tone: 2, items: [
-        ["start", ["Onboarding, sign-in, then home.", "شاشات التعريف وتسجيل الدخول، ثم الرئيسية."]],
-      ] },
-      { g: ["Send", "الإرسال"], tone: 0, items: [
-        ["sender", ["The sender and the pickup point on the map.", "المرسل ونقطة الاستلام على الخريطة."]],
-        ["recipient", ["The recipient, then the order review.", "المستلم، ثم مراجعة الطلب."]],
-      ] },
-      { g: ["Orders", "الطلبات"], tone: 1, items: [
-        ["orders", ["Rating a delivery and tracking an order.", "تقييم شحنة وتتبع طلب."]],
-      ] },
-      { g: ["Driver", "السائق"], tone: 2, items: [
-        ["driver", ["Sign-in, new orders and an order's details.", "تسجيل الدخول والطلبات الجديدة وتفاصيل الطلب."]],
-      ] },
-    ] },
-  gradvest: {
-    t: ["Where graduation projects meet investors", "حيث تلتقي مشاريع التخرج بالمستثمرين"],
-    p: ["Gradvest is a marketplace for graduation projects. Graduates and specialists list their projects with a budget, and students and investors browse them, talk to the owner and buy. I built the Flutter app as a freelancer.", "Gradvest سوق لمشاريع التخرج. الخريجون والمتخصصون يعرضون مشاريعهم بميزانية، والطلاب والمستثمرون يتصفحونها ويتحدثون مع صاحب المشروع ويشترون. بنيت تطبيق Flutter كمطوّر مستقل."],
-    facts: [[["4", "4"], ["user types: graduated, specialist, student and investor", "أنواع مستخدمين: خريج، متخصص، طالب ومستثمر"]], [["2 sides", "طرفان"], ["owners and buyers, each with their own screens", "أصحاب المشاريع والمشترون، لكل منهم شاشاته"]], [["Live", "مباشرة"], ["chat between buyer and owner", "محادثة بين المشتري وصاحب المشروع"]]],
-    ch: [
-      [["Two kinds of users", "نوعان من المستخدمين"], ["The user picks a type at sign-up. Graduates and specialists get a button to add projects. Students and investors get Buy Now and a chat button on every project.", "يختار المستخدم نوعه عند التسجيل. الخريجون والمتخصصون لهم زر لإضافة المشاريع، والطلاب والمستثمرون لهم \"اشترِ الآن\" وزر محادثة في كل مشروع."]],
-      [["Listing a project", "إضافة مشروع"], ["Title, description, budget and a photo from the phone.", "العنوان والوصف والميزانية وصورة من الهاتف."]],
-      [["Browsing and buying", "التصفح والشراء"], ["A feed of projects with photo and budget, a details page, then an order summary with taxes before paying.", "قائمة مشاريع بالصورة والميزانية، وصفحة تفاصيل، ثم ملخص الطلب مع الضريبة قبل الدفع."]],
-      [["Offers and chat", "العروض والمحادثة"], ["The owner sees the offers list and replies in a chat that updates live (Cloud Firestore).", "صاحب المشروع يرى قائمة العروض ويرد في محادثة تتحدث مباشرة (Cloud Firestore)."]],
-    ], noRole: true,
-    motionTitle: ["App tour", "جولة في التطبيق"],
-    motionNote: ["Recorded in the real app with demo projects; the chat runs on demo data.", "تسجيلات من التطبيق الحقيقي بمشاريع تجريبية، والمحادثة ببيانات تجريبية."],
-    motion: [
-      { g: ["Start", "البداية"], tone: 2, items: [
-        ["start", ["Sign-up and the four user types.", "التسجيل وأنواع المستخدمين الأربعة."]],
-      ] },
-      { g: ["Owner", "صاحب المشروع"], tone: 0, items: [
-        ["add", ["Adding a project.", "إضافة مشروع."]],
-        ["chat", ["Replying to an offer.", "الرد على عرض."]],
-      ] },
-      { g: ["Buyer", "المشتري"], tone: 1, items: [
-        ["buy", ["A project, Buy Now, then the order summary.", "مشروع، ثم \"اشترِ الآن\"، ثم ملخص الطلب."]],
-      ] },
-    ] },
-  seyamy: {
-    t: ["Count the days, and get a reminder for each one", "عُدّ الأيام، وتذكير لكل يوم منها"],
-    p: ["Seyamy helps you keep track of the days you still have to fast. You set how many, the app reminds you the night before and again before suhoor, and the counter goes down each time you mark a day as fasted. Mostafa Fawzi designed it, and I built it and published it on Google Play.", "صيامي يساعدك تتابع الأيام المتبقية عليك من الصيام. تحدد عددها، والتطبيق يذكّرك في الليلة السابقة ومرة أخرى قبل السحور، والعدّاد ينقص كلما سجّلت أنك صمت يومًا. صمّمه مصطفى فوزي، وأنا بنيته ونشرته على Google Play."],
-    facts: [[["10K+", "+10 آلاف"], ["downloads on Google Play", "تحميل على Google Play"]], [["4.5", "4.5"], ["rating on Google Play", "تقييم على Google Play"]], [["3 kinds", "3 أنواع"], ["of reminders: your days, Mondays and Thursdays, the white days", "من التذكير: أيامك، والاثنين والخميس، والأيام البيض"]]],
-    ch: [
-      [["Design and build", "التصميم والبناء"], ["A personal project. Mostafa Fawzi designed the screens; I built the app in Flutter, published it on Google Play, and keep its source code public on GitHub.", "مشروع شخصي. صمّم مصطفى فوزي الشاشات، وأنا بنيت التطبيق بـ Flutter ونشرته على Google Play، والكود مفتوح على GitHub."]],
-      [["Your days, counted", "أيامك معدودة"], ["Pick the number of days from a wheel. Each time you tap \"Fast for a day\" the counter goes down, with a short congratulation and confetti. When it reaches zero, the reminders stop.", "تختار عدد الأيام من عجلة أرقام. كل مرة تضغط \"صمت يومًا\" ينقص العدّاد، مع تهنئة قصيرة واحتفال. وعندما يصل للصفر تتوقف التذكيرات."]],
-      [["Reminded on time", "تذكير في وقته"], ["A reminder the evening before each fasting day and another before suhoor. You can also turn on weekly reminders for Mondays and Thursdays, and for the white days, the 13th, 14th and 15th of each Hijri month.", "تذكير في مساء اليوم السابق لكل يوم صيام، وآخر قبل السحور. ويمكن أيضًا تفعيل تذكير أسبوعي بصيام الاثنين والخميس، وتذكير بالأيام البيض: 13 و14 و15 من كل شهر هجري."]],
-      [["The virtues of fasting", "فضل الصيام"], ["Seven sections with hadith on the ten days of Dhul-Hijjah, Mondays and Thursdays, Shawwal, the white days, Ashura and Arafah, plus what breaks a fast.", "سبعة أقسام بالأحاديث عن العشر من ذي الحجة، والاثنين والخميس، والست من شوال، والأيام البيض، وعاشوراء، وعرفة، ومبطلات الصيام."]],
-      [["Two languages, light and dark", "لغتان، فاتح وداكن"], ["Arabic and English with the layout turning right-to-left, a dark or automatic theme, and small Rive and Lottie animations.", "العربية والإنجليزية مع قلب الواجهة من اليمين لليسار، ووضع داكن أو تلقائي، وحركات بسيطة بـ Rive و Lottie."]],
-      [["Published", "النشر"], ["Seyamy is live on Google Play with more than 10,000 downloads and a 4.5 rating.", "صيامي متاح على Google Play بأكثر من 10 آلاف تحميل وتقييم 4.5."]],
-    ], noRole: true,
-    motionTitle: ["App tour", "جولة في التطبيق"],
-    motionNote: ["Recorded in the real app.", "تسجيلات من التطبيق الحقيقي."],
-    motion: [
-      { g: ["Start", "البداية"], tone: 2, items: [
-        ["start", ["The logo, the welcome pages, then home.", "الشعار، ثم صفحات الترحيب، ثم الرئيسية."]],
-      ] },
-      { g: ["Fasting", "الصيام"], tone: 0, items: [
-        ["count", ["Set the days, then mark one as fasted.", "تحديد الأيام، ثم تسجيل يوم صيام."]],
-        ["virtues", ["The virtues of fasting, one section open.", "فضل الصيام، مع فتح أحد الأقسام."]],
-      ] },
-      { g: ["Settings", "الإعدادات"], tone: 2, items: [
-        ["settings", ["Reminders on, English, then dark mode.", "تفعيل التذكير، ثم الإنجليزية، ثم الوضع الداكن."]],
-      ] },
-    ] },
-  bareeq: {
-    t: ["A car wash that comes with photos", "غسيل سيارات بالصور قبل وبعد"],
-    p: ["Bareeq is a car wash service that comes to the car. I built its two Flutter apps: one where customers buy wash packages and follow their orders, and one where workers take the orders and photograph each car before and after the wash.", "Bareeq خدمة غسيل سيارات تأتي إلى مكان السيارة. بنيت تطبيقيها بـ Flutter: تطبيق يشتري فيه العميل باقات الغسيل ويتابع طلباته، وتطبيق يستلم فيه العامل الطلبات ويصوّر كل سيارة قبل الغسيل وبعده."],
-    facts: [[["2 apps", "تطبيقان"], ["one for customers, one for workers", "واحد للعملاء وواحد للعمال"]], [["Monthly", "شهرية"], ["wash packages, paid by card", "باقات غسيل، والدفع بالبطاقة"]], [["Before & after", "قبل وبعد"], ["photos for each wash", "صور لكل غسلة"]]],
-    ch: [
-      [["Two apps, one service", "تطبيقان لخدمة واحدة"], ["The customer app sells the washes and shows each order. The worker app lists the orders waiting, with the car, the plate, the area and the customer's preferred time.", "تطبيق العميل يبيع الغسلات ويعرض كل طلب. وتطبيق العامل يعرض الطلبات المنتظرة، مع السيارة واللوحة والمنطقة والوقت المفضل للعميل."]],
-      [["Packages and payment", "الباقات والدفع"], ["Monthly packages with the number of washes and a price that includes tax, paid by card through a payment page inside the app. A single wash outside the packages can be ordered too.", "باقات شهرية بعدد الغسلات وسعر شامل الضريبة، والدفع بالبطاقة عبر صفحة دفع داخل التطبيق. ويمكن أيضًا طلب غسلة واحدة خارج الباقات."]],
-      [["Where and when", "المكان والموعد"], ["The customer adds the car, confirms its location on the map, where the app checks it is inside the service area, and picks the preferred days and times. An appointment can be postponed.", "العميل يضيف سيارته ويؤكد موقعها على الخريطة، ويتأكد التطبيق أنه داخل منطقة الخدمة، ثم يختار الأيام والأوقات المفضلة. ويمكن تأجيل الموعد."]],
-      [["Photos as proof", "الصور كدليل"], ["The worker photographs the car before cleaning and again after. Sending the after photos finishes the order, and the customer sees both in the order, then rates the worker.", "العامل يصوّر السيارة قبل التنظيف ثم بعده. إرسال صور ما بعد التنظيف ينهي الطلب، ويرى العميل الصورتين في الطلب ثم يقيّم العامل."]],
-      [["Workers are checked", "العمال موثّقون"], ["A new worker uploads both sides of their national ID, and the account waits for the admin to approve it before any order comes in.", "العامل الجديد يرفع وجهي بطاقته الشخصية، وينتظر حسابه موافقة الإدارة قبل أن تصله أي طلبات."]],
-    ], noRole: true,
-    motionTitle: ["App tour", "جولة في التطبيق"],
-    motionNote: ["Recorded in the real apps, with demo data while their server is offline.", "تسجيلات من التطبيقين الحقيقيين، ببيانات تجريبية لأن السيرفر متوقف."],
-    motion: [
-      { g: ["Start", "البداية"], tone: 2, items: [
-        ["start", ["Sign in, then the washes left this month.", "تسجيل الدخول، ثم الغسلات المتبقية هذا الشهر."]],
-      ] },
-      { g: ["Customer", "العميل"], tone: 0, items: [
-        ["plans", ["A package, its details, then the payment summary.", "باقة وتفاصيلها، ثم ملخص الدفع."]],
-        ["orders", ["An order with photos before and after, then a rating.", "طلب بصور قبل وبعد، ثم التقييم."]],
-      ] },
-      { g: ["Worker", "العامل"], tone: 1, items: [
-        ["worker", ["The order's details, then photos before the wash.", "تفاصيل الطلب، ثم الصور قبل الغسيل."]],
-        ["after", ["Photos after the wash, ready to finish the order.", "الصور بعد الغسيل، جاهزة لإنهاء الطلب."]],
-      ] },
-    ] },
-  donedeal: {
-    t: ["From listing to commission", "من الإعلان إلى العمولة"],
-    p: ["Done Deal pays property marketers a commission: they find a listing, send it to a client, and upload the signed contract. I led the project at first, then redesigned the app, connected it to the backend and took it live.", "Done Deal يتيح لمسوّقي العقارات كسب عمولة: يجدون العقار، ويرسلونه لعميل، ثم يرفعون العقد الموقّع. قُدت المشروع في البداية، ثم أعدت تصميم التطبيق وربطته بالـ backend ونشرته."],
-    facts: [[["2 accounts", "نوعان من الحسابات"], ["marketer and regular user", "مسوّق ومستخدم عادي"]], [["6 filters", "6 فلاتر"], ["area, price, space, rooms, baths and floor", "المنطقة والسعر والمساحة والغرف والحمامات والدور"]], [["2 languages", "لغتان"], ["Arabic and English", "العربية والإنجليزية"]]],
-    ch: [
-      [["Led, then rebuilt", "القيادة ثم إعادة البناء"], ["I led the project in its first phase. Later I redesigned the app, connected every screen to the backend API and released it live.", "قُدت المشروع في مرحلته الأولى، ثم أعدت تصميم التطبيق وربطت كل شاشاته بالـ API ونشرته."]],
-      [["Sign-up and review", "التسجيل والمراجعة"], ["Sign-up with a phone number and a 4-digit code, then the marketer uploads the national ID, front and back. The account waits for review before it can work.", "التسجيل برقم الهاتف ورمز من 4 أرقام، ثم يرفع المسوّق البطاقة من الأمام والخلف، ويُراجَع الحساب قبل تفعيله."]],
-      [["Find a property", "البحث عن عقار"], ["A feed of listings with photos, price, rooms, baths and space. Search by name or filter by six fields, and keep a favourites list.", "إعلانات بالصور والسعر والغرف والحمامات والمساحة، وبحث بالاسم أو بستة فلاتر، وقائمة مفضلة."]],
-      [["A request for a client", "طلب لعميل"], ["The property page shows the photos, features and description. A request sends the client's name, phone and a message.", "صفحة العقار تعرض الصور والمميزات والوصف، والطلب يرسل اسم العميل ورقمه ورسالة."]],
-      [["Contract and commission", "العقد والعمولة"], ["The marketer picks the developer, adds the client and uploads a photo of the contract. The transactions list shows each commission percentage and amount, and the balance sits on the profile.", "يختار المسوّق الشركة ويضيف بيانات العميل ويرفع صورة العقد. قائمة المعاملات تعرض نسبة العمولة والمبلغ، والرصيد في الملف الشخصي."]],
-      [["News and chat", "الأخبار والمحادثة"], ["A news section, chat with the Done Deal team through Firestore, and changing the name and password, in Arabic and English.", "قسم للأخبار، ومحادثة مع فريق Done Deal عبر Firestore، وتغيير الاسم وكلمة المرور، بالعربية والإنجليزية."]],
-      [["Shipped", "النشر"], ["The app went live. Its server is offline now.", "نُشر التطبيق، والسيرفر متوقف الآن."]],
-    ], noRole: true,
-    motionTitle: ["App tour", "جولة في التطبيق"],
-    motionNote: ["Recorded in the real app, with demo data while its server is offline.", "تسجيلات من التطبيق الحقيقي، ببيانات تجريبية لأن السيرفر متوقف."],
-    motion: [
-      { g: ["Start", "البداية"], tone: 2, items: [
-        ["start", ["Welcome screen, sign-in, then the listings.", "شاشة الترحيب وتسجيل الدخول، ثم الإعلانات."]],
-      ] },
-      { g: ["Find", "البحث"], tone: 0, items: [
-        ["search", ["Filter by area and rooms.", "فلترة بالمنطقة وعدد الغرف."]],
-        ["request", ["A property's photos, then a request for a client.", "صور العقار، ثم طلب لعميل."]],
-      ] },
-      { g: ["Earn", "العمولة"], tone: 1, items: [
-        ["contract", ["Send a contract, then see the commission.", "إرسال العقد، ثم العمولة."]],
-      ] },
-    ] },
-};
-/* Colleagues' words, quoted from his public LinkedIn recommendations; the Arabic is a translation. */
-const SAY = {
-  daar: [["Mazin Hafiz", ["Software Engineer, backend on Daar", "مهندس برمجيات، backend في Daar"], ["He is the only mobile developer on the team, so he plans the mobile work, owns its timelines and guides how the screens and flows are built. From the backend side he is easy to work with: he is clear about what he needs from an API and raises problems early.", "هو مطوّر الموبايل الوحيد في الفريق، فيخطط لعمل الموبايل ويتولى مواعيده ويوجّه طريقة بناء الشاشات ومسارات الاستخدام. ومن جهة الـ backend العمل معه سهل: واضح فيما يحتاجه من الـ API وينبّه للمشاكل مبكرًا."]],
-    ["Mostafa Fawzi", ["UX/UI & Product Designer on Daar", "مصمم UX/UI والمنتج في Daar"], ["On Daar, Haitham is the only mobile developer. He plans the mobile work, owns its timeline and guides how the screens and flows are built. He is easy to work with.", "في Daar، هيثم هو مطوّر الموبايل الوحيد. يخطط لعمل الموبايل ويتولى جدوله الزمني ويوجّه طريقة بناء الشاشات ومسارات الاستخدام. والعمل معه سهل."]]],
-  mufead: [["Baraa Samy", ["Software Engineer, backend on Mufead", "مهندس برمجيات، backend في Mufead"], ["He set the timeline for the mobile work and explained how each feature should behave in the client and lawyer apps, which made it clear what the backend had to deliver. He is dependable and a good teammate.", "حدّد الجدول الزمني لعمل الموبايل وشرح كيف تعمل كل خاصية في تطبيقي العميل والمحامي، فكان واضحًا ما على الـ backend تسليمه. يُعتمد عليه وزميل جيد."]],
-    ["Mohamed Habib", ["Senior Software Engineer, backend on Mufead", "Senior Software Engineer، backend في Mufead"], ["He built both mobile apps, for clients and for lawyers, in Flutter. He came to each feature knowing what the app needed from the API, so we agreed on things quickly. He is organized, direct and reliable.", "بنى تطبيقي الموبايل للعملاء وللمحامين بـ Flutter. كان يأتي لكل خاصية وهو يعرف ما يحتاجه التطبيق من الـ API، فكنا نتفق بسرعة. منظّم وواضح ويُعتمد عليه."]],
-    ["Mostafa Fawzi", ["UX/UI & Product Designer on Mufead", "مصمم UX/UI والمنتج في Mufead"], ["At Mufead, Haitham owned the mobile app from requirements to release. As the designer I always knew what each screen needed and why, and he kept the timeline realistic.", "في Mufead، تولّى هيثم تطبيق الموبايل من المتطلبات حتى النشر. كمصمم كنت أعرف دائمًا ما تحتاجه كل شاشة ولماذا، وكان يحافظ على جدول زمني واقعي."]]],
-  fitpod: [["Mohamed Idris", ["Senior Full Stack Developer, worked on MskCare and Fitpod", "Senior Full Stack Developer، عمل على MskCare و Fitpod"], ["He treats every project as if it were his own and gives it everything he has. That dedication shows in the quality of his work and in how much the team can rely on him.", "يتعامل مع كل مشروع كأنه مشروعه ويعطيه كل ما عنده. ويظهر ذلك في جودة عمله وفي مدى اعتماد الفريق عليه."]], ["Mostafa Fawzi", ["UX/UI & Product Designer at Elmam", "مصمم UX/UI والمنتج في Elmam"], ["He took the requirements from the client, explained how the screens and flows should work, and owned the timeline. His direction on the design was clear, and what he built in Flutter matched what we agreed on.", "أخذ المتطلبات من العميل، وشرح كيف تعمل الشاشات ومسارات الاستخدام، وتولّى الجدول الزمني. توجيهه في التصميم كان واضحًا، وما بناه بـ Flutter طابق ما اتفقنا عليه."]]],
-  laundry: [["Mahmoud Ashri", ["Flutter Developer, built the driver app with me", "مطوّر Flutter، بنى معي تطبيق السائق"], ["He led the Laundry Locker project, and we built the driver app together. He planned the work, set the timeline and guided me through my part of it.", "قاد مشروع Laundry Locker وبنينا تطبيق السائق معًا. خطط للعمل وحدّد الجدول الزمني ووجّهني في الجزء الخاص بي."]],
-    ["Wali Eldin Elbasheer", ["Software Engineer, worked on the laundry system", "مهندس برمجيات، عمل على نظام المغسلة"], ["He demonstrated strong technical skills, a solid understanding of mobile development, and the ability to translate requirements into reliable and user-friendly solutions.", "أظهر مهارات تقنية قوية وفهمًا متينًا لتطوير الموبايل، وقدرة على تحويل المتطلبات إلى حلول موثوقة وسهلة الاستخدام."]], ["Mostafa Fawzi", ["UX/UI & Product Designer at Elmam", "مصمم UX/UI والمنتج في Elmam"], ["He took the requirements from the client, explained how the screens and flows should work, and owned the timeline. His direction on the design was clear, and what he built in Flutter matched what we agreed on.", "أخذ المتطلبات من العميل، وشرح كيف تعمل الشاشات ومسارات الاستخدام، وتولّى الجدول الزمني. توجيهه في التصميم كان واضحًا، وما بناه بـ Flutter طابق ما اتفقنا عليه."]]],
-};
-SAY.mskcare = SAY.fitpod;
-const SAYS = "https://www.linkedin.com/in/haitham-ahmed-a4626a19b/details/recommendations/";
-function sayHtml(id, one) { const qs = SAY[id]; return qs ? (one ? qs.slice(0, 1) : qs).map((q) => `<figure class="say"><blockquote>${L("“" + q[2][0] + "”", "«" + q[2][1] + "»")}</blockquote><figcaption><span><b>${q[0]}</b> · ${L(...q[1])}</span><a href="${SAYS}" target="_blank" rel="noopener">${L("On LinkedIn", "الأصل بالإنجليزية على LinkedIn")} ↗︎</a></figcaption></figure>`).join("") : ""; }
-/* One recommendation per person for the main page, and a few of their words beside each project. Both point into SAY. */
-const VOICES = [["mskcare", 0], ["daar", 0], ["mufead", 2], ["mufead", 1], ["laundry", 0], ["mufead", 0], ["laundry", 1]];
-const SHORT = {"daar": [0, "he is clear about what he needs from an API and raises problems early", "واضح فيما يحتاجه من الـ API وينبّه للمشاكل مبكرًا"], "mufead": [1, "He is organized, direct and reliable.", "منظّم وواضح ويُعتمد عليه."], "fitpod": [1, "what he built in Flutter matched what we agreed on", "وما بناه بـ Flutter طابق ما اتفقنا عليه"], "laundry": [0, "He planned the work, set the timeline and guided me through my part of it.", "خطط للعمل وحدّد الجدول الزمني ووجّهني في الجزء الخاص بي."], "mskcare": [0, "He treats every project as if it were his own", "يتعامل مع كل مشروع كأنه مشروعه"]};
-const quoted = (en, a) => L("“" + en + "”", "«" + a + "»");
-function voicesHtml() {
-  const who = (q) => `<figcaption><b>${q[0]}</b>${L(...q[1])}</figcaption>`, [lead, ...rest] = VOICES.map(([id, i]) => SAY[id][i]);
-  return `<figure class="lead1"><blockquote>${quoted(...lead[2]).split(" ").map((w) => `<span class="w">${w}</span>`).join(" ")}</blockquote>${who(lead)}</figure>
-    <div class="voices">${rest.map((q) => `<figure><blockquote>${quoted(...q[2])}</blockquote>${who(q)}</figure>`).join("")}</div>
-    <a class="btn" href="${SAYS}" target="_blank" rel="noopener">${L("Read them on LinkedIn", "النص الأصلي بالإنجليزية على LinkedIn")} ↗︎</a>`;
-}
-function shortHtml(id) { const s = SHORT[id]; return s ? `<p class="by">${quoted(s[1], s[2])}<b>${SAY[id][s[0]][0]}</b></p>` : ""; }
-const linksHtml = (p) => (p.links.length ? `<div class="acts" style="margin-top:22px">${p.links.map(([t, u], i) => `<a class="btn mag${i ? "" : " main"}" href="${u}" target="_blank" rel="noopener">${t} ↗︎</a>`).join("")}</div>` : "");
-const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-const vidHtml = (src, poster, alt) => `<video src="${src}" poster="${poster}" muted loop playsinline preload="none" aria-label="${alt}"${calm() ? " controls" : ""} onclick="this.paused ? this.play() : this.pause()"></video>`;
-const clipHtml = (c) => (c ? `<figure class="phone">${vidHtml(c.src, c.poster, L(...c.alt))}<figcaption>${L(...c.cap)}</figcaption></figure>` : "");
-const motionHtml = (p, s) => (s.motion ? `<div class="motion"><h4>${L(...(s.motionTitle || ["Motion", "الحركة"]))}</h4><p>${L(...(s.motionNote || ["Short clips from the real app, sample data.", "مقاطع قصيرة من التطبيق الحقيقي ببيانات تجريبية."]))}</p>
-    <div class="reel"${s.motion[0].g ? ` style="--n:${s.motion.reduce((a, gr) => a + gr.items.length, 0)}"` : ""}>${(s.motion[0].g ? s.motion : [{ items: s.motion }]).map((gr, gi) => gr.items.map(([k, c]) => `<figure>${gr.g ? `<span class="tag t${gr.tone ?? gi}">${L(...gr.g)}</span>` : ""}${vidHtml(`assets/${p.id}-motion-${k}.mp4`, `assets/${p.id}-motion-${k}.jpg`, L(...c))}<figcaption>${L(...c)}</figcaption></figure>`).join("")).join("")}</div></div>` : "");
-function storyHtml(p) { const s = STORY[p.id]; if (!s) return "";
-  return `<div class="story"><h3>${L(...s.t)}</h3><p class="lead">${L(...s.p)}</p>${linksHtml(p)}${s.facts ? `<div class="facts">${s.facts.map(([n, t]) => `<div><b>${L(...n)}</b>${L(...t)}</div>`).join("")}</div>` : ""}
-    <div class="tale${s.clip ? " clip" : ""}"><div class="chs${s.ch.length === 3 ? " three" : ""}">${s.ch.map(([h, t]) => `<div><h4>${L(...h)}</h4><p>${L(...t)}</p></div>`).join("")}</div>${clipHtml(s.clip)}</div>${motionHtml(p, s)}</div>`; }
-
-/* project detail */
-const modal = $("modal"); let opened = null;
-function openProject(id) {
-  const p = PJ.find((x) => x.id === id); if (!p) return; opened = id;
-  const pts = p.pts || XP[p.xp].pts, m = MORE[p.id], st = STORY[p.id];
-  $("modalBox").innerHTML = `<div class="top">${(p.land && !p.ico) || p.noicon ? "" : `<img src="assets/${p.id}-icon.${p.ext}${p.iv ? "?v=" + p.iv : ""}" alt="">`}<div><h2>${p.n}</h2><div class="sub">${L(...p.sub)} · ${L(...p.s)}</div></div></div>
-    <div class="shots${p.framed ? " framed" : ""}" dir="ltr">${Array.from({ length: p.shots }, (_, i) => `<img src="${shot(p, i + 1)}" alt="${p.n} ${i + 1}" style="--i:${i}">`).join("")}</div>
-    <p class="credit">${p.own ? L("Mockups I prepared for the app.", "صور جهّزتها للتطبيق.") : L("Screens as published on the app's store page.", "الصور كما هي منشورة على صفحة التطبيق في المتجر.")}</p>
-    ${storyHtml(p)}
-    <div class="cols"><div>${st ? "" : `<p class="lead">${L(...p.lead)}</p>${linksHtml(p)}`}
-      <h4>${L("Built with", "التقنيات")}</h4>${chips(m.tech)}</div>
-    <div>${st?.noRole ? "" : `<h4>${L("My role", "دوري")}</h4><ul>${pts.map((x) => `<li>${L(...x)}</li>`).join("")}</ul>`}
-      <h4>${L("What the app does", "ماذا يفعل التطبيق")}</h4><ul>${m.feat.map((x) => `<li>${L(...x)}</li>`).join("")}</ul></div></div>${sayHtml(p.id)}`;
-  pushPanel(); modal.scrollTop = 0; void modal.offsetWidth; modal.classList.add("on"); modal.setAttribute("aria-hidden", "false"); document.documentElement.style.overflow = "hidden"; ask();
-  if (!calm()) modal.querySelectorAll("video").forEach((v) => seen.observe(v));
-}
-const seen = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting && opened) v.play().catch(() => {}); else v.pause(); }), { root: modal, threshold: 0.6 });
-function openContact() {
-  opened = "@contact";
-  const up = (i, h) => `<div class="up" style="--i:${i}">${h}</div>`;
-  $("modalBox").innerHTML = `<div class="ct"><h2>${L(["Let's work", "together"], ["خلّينا نشتغل", "سوا"]).map((t, i) => `<span class="ln"><span style="--i:${i}">${t}</span></span>`).join("")}</h2>
-    ${up(0, `<p class="lead">${L("Open to new roles. Reach me directly, or write to me right here.", "متاح لفرص جديدة. راسلني مباشرة أو اكتب لي من هنا.")}</p>`)}
-    <div class="cols"><div>${up(1, `<div class="acts"><a class="btn main mag" href="mailto:${EMAIL}">${EMAIL}</a><a class="btn mag" href="https://wa.me/201018198902" target="_blank" rel="noopener">WhatsApp</a><a class="btn mag" href="https://www.linkedin.com/in/haitham-ahmed-a4626a19b/" target="_blank" rel="noopener">LinkedIn</a><a class="btn mag" href="Haitham_Ahmed_CV.pdf" download>${L("Download CV", "تنزيل السيرة الذاتية")} ${DL}</a></div>`)}</div>
-    <form id="form2">${up(2, `<input name="name" required autocomplete="name" placeholder="${L("Your name", "اسمك")}">`)}${up(3, `<input name="email" type="email" required autocomplete="email" dir="ltr" placeholder="${L("Your email", "إيميلك")}">`)}${up(4, `<textarea name="message" required placeholder="${L("Your message", "رسالتك")}"></textarea>`)}${up(5, `<button class="btn main mag" type="submit">${L("Send", "إرسال")}</button>`)}<div class="status"></div></form></div></div>`;
-  $("form2").onsubmit = sendForm;
-  pushPanel(); modal.scrollTop = 0; void modal.offsetWidth; modal.classList.add("on"); modal.setAttribute("aria-hidden", "false"); document.documentElement.style.overflow = "hidden"; ask();
-}
-const reopen = () => (opened === "@contact" ? openContact() : openProject(opened));
-function closeProject(fromBack) { if (!opened) return; opened = null; if (fromBack !== true && history.state?.panel) history.back(); document.activeElement?.blur(); modal.classList.remove("on"); modal.querySelectorAll("video").forEach((v) => { seen.unobserve(v); v.pause(); }); modal.setAttribute("aria-hidden", "true"); document.documentElement.style.overflow = ""; ask(); }
-$("modalX").onclick = () => closeProject();
-addEventListener("popstate", () => closeProject(true));
-const pushPanel = () => { if (!history.state?.panel) history.pushState({ panel: 1 }, ""); };
-addEventListener("keydown", (e) => { if (e.key === "Escape") closeProject(); if (e.key === "Enter" && e.target.dataset?.open) openProject(e.target.dataset.open); });
-document.addEventListener("click", (e) => { const c = e.target.closest('.btn[href="#contact"]'); if (c) { e.preventDefault(); return openContact(); } const t = e.target.closest("[data-open]"); if (t) openProject(t.dataset.open); else if (e.target.matches(".shots img") && matchMedia("(hover: hover)").matches) window.open(e.target.src, "_blank", "noopener"); });
-
-/* contact form */
-async function sendForm(e) {
-  e.preventDefault();
-  const f = e.target, st = f.querySelector(".status"), btn = f.querySelector("button"), v = Object.fromEntries(new FormData(f));
-  const viaEmail = () => { location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Portfolio message from " + v.name)}&body=${encodeURIComponent(v.message + "\n\n" + v.name + "\n" + v.email)}`; st.className = "status"; st.textContent = L("Opening your email app to send it…", "جارٍ فتح برنامج البريد لإرسالها…"); };
-  if (!FORM_KEY) return viaEmail();
-  btn.disabled = true; st.className = "status"; st.textContent = L("Sending…", "جارٍ الإرسال…");
-  try {
-    const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ access_key: FORM_KEY, subject: "Portfolio message from " + v.name, ...v }) });
-    if (!res.ok) throw 0;
-    f.reset(); st.className = "status ok"; st.textContent = L("Sent. I'll reply soon.", "تم الإرسال. سأرد قريبًا.");
-  } catch { viaEmail(); }
-  btn.disabled = false;
-}
-$("form").onsubmit = sendForm;
-
-/* language */
-document.querySelectorAll("[data-ar]").forEach((el) => (el.dataset.en = el.innerHTML));
-document.querySelectorAll("[data-ph-ar]").forEach((el) => (el.dataset.phEn = el.placeholder));
-/* Safari keeps the sideways row at its old edge when the direction flips, so the last app would show first */
-function rowStart() { const row = $("early"), go = () => (row.scrollLeft = 0); row.style.scrollSnapType = "none"; go(); requestAnimationFrame(() => { go(); requestAnimationFrame(() => { go(); row.style.scrollSnapType = ""; }); }); }
-/* after the curtain, show the strips for a moment so Safari picks up the page colour again */
-function recolour() { if (covered) return; const ls = [...document.querySelectorAll(".lid")]; ls.forEach((e) => { e.style.background = draw.tint || "var(--bg)"; e.classList.add("on"); }); setTimeout(() => ls.forEach((e) => { e.style.background = ""; e.classList.toggle("on", covered); }), 400); }
-function swapLang() {
-  ar = !ar; document.documentElement.dir = ar ? "rtl" : "ltr"; document.documentElement.lang = ar ? "ar" : "en";
-  document.querySelectorAll("[data-ar]").forEach((el) => (el.innerHTML = ar ? el.dataset.ar : el.dataset.en));
-  document.querySelectorAll("[data-ph-ar]").forEach((el) => (el.placeholder = ar ? el.dataset.phAr : el.dataset.phEn));
-  $("lang").textContent = ar ? "English" : "العربية"; $("status").textContent = ""; render(); rowStart(); if (opened) reopen();
-  try { localStorage.setItem("lang", ar ? "ar" : "en"); } catch {}
-}
-/* language switch: a curtain rises with the new language's name, the page flips under it, then it lifts */
-const cur = $("swap"); let busy = false;
-$("lang").onclick = () => {
-  if (busy) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return swapLang();
-  busy = true; $("swapWord").textContent = ar ? "English" : "العربية";
-  cur.className = "swap in";
-  setTimeout(() => { swapLang(); scrollTo({ top: scrollY, behavior: "instant" }); cur.className = "swap in out"; }, 750);
-  setTimeout(() => { cur.className = "swap"; busy = false; recolour(); }, 1500);
-};
-render();
-/* open in the language from ?lang=ar or the visitor's last choice */
-try { const want = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang"); if (want === "ar") swapLang(); } catch {}
-if (history.state?.panel) history.replaceState(null, "");
-</script>
-<script type="module">
-/* Below the phone: headings and cards ease in on scroll. Without GSAP or with reduced motion the page simply shows everything. */
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
-  gsap.registerPlugin(ScrollTrigger); sections(gsap, ScrollTrigger);
-}).catch(() => {});
-function sections(gsap, ScrollTrigger) {
-  const enter = (els, from, stagger = 0.08) => { els = [...document.querySelectorAll(els)].filter((e) => e.getBoundingClientRect().top > innerHeight); if (!els.length) return;
-    gsap.set(els, { opacity: 0, ...from });
-    ScrollTrigger.batch(els, { start: "top 90%", once: true, onEnter: (b) => gsap.to(b, { opacity: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, duration: 1, ease: "power3.out", stagger, overwrite: true, clearProps: "opacity,transform" }) }); };
-  enter("main section > h2, .end h2", { y: 70 });
-  /* the first recommendation comes into focus word by word as it is read; looked up live, so a language switch keeps working */
-  ScrollTrigger.create({ trigger: ".lead1", start: "top 88%", end: "top 38%", onUpdate: (s) => focusWords(s.progress), onRefresh: (s) => focusWords(s.progress) });
-  function focusWords(p) { const ws = document.querySelectorAll(".lead1 .w"); ws.forEach((w, i) => (w.style.opacity = Math.max(0.2, Math.min(1, p * (ws.length + 6) - i) / 1))); }
-  enter("#nums > div", { y: 50 });
-  enter("#early article", { y: 70, rotationY: -35, transformPerspective: 900 }, 0.09);
-  enter("#xp .item, #sk .sk, #how > div", { y: 46 });
-  enter(".end form > *", { y: 36 });
-  document.getElementById("lang").addEventListener("click", () => setTimeout(() => ScrollTrigger.refresh(), 50));
-  /* the small phones lean towards the pointer */
-  if (matchMedia("(hover: hover)").matches) {
-    const row = document.getElementById("early"), clear = (a) => gsap.to(a.querySelector(".tile"), { rotationX: 0, rotationY: 0, duration: 0.8, ease: "power3.out" });
-    row.addEventListener("pointermove", (e) => { const a = e.target.closest("article"); if (!a) return; const t = a.querySelector(".tile"), r = a.getBoundingClientRect();
-      gsap.to(t, { transformPerspective: 700, rotationY: ((e.clientX - r.left) / r.width - 0.5) * 18, rotationX: (0.5 - (e.clientY - r.top) / r.height) * 10, duration: 0.5 }); });
-    row.addEventListener("pointerout", (e) => { const a = e.target.closest("article"); if (a && !a.contains(e.relatedTarget)) clear(a); });
-  }
-}
-</script>
+<div class="safari-strip"></div>
+<div class="safari-strip low"></div>
+<!-- Project pages and the contact page open here -->
+<div class="panel" id="panel" aria-hidden="true">
+  <button class="panel-close" id="panel-close" aria-label="Close">✕</button>
+  <div class="panel-content" id="panel-content"></div>
+</div>
 </body>
 </html>

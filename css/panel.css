@@ -1,0 +1,77 @@
+/* Panel that slides up over the page: project pages and the contact page */
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--panel);
+  translate: 0 102%;
+  border-radius: 40px 40px 0 0;
+  transition: translate 0.75s cubic-bezier(0.76, 0, 0.24, 1), border-radius 0.75s;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  visibility: hidden;
+}
+.panel.on {
+  translate: 0 0;
+  border-radius: 0;
+  visibility: visible;
+}
+.panel:not(.on) {
+  transition: translate 0.6s cubic-bezier(0.76, 0, 0.24, 1), border-radius 0.6s, visibility 0s 0.6s;
+}
+.panel .panel-content {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(64px, 10vh, 100px) clamp(20px, 5vw, 72px) 60px;
+}
+.panel .panel-close {
+  position: sticky;
+  top: 18px;
+  display: block;
+  margin: 0 auto -46px;
+  margin-inline-end: 18px;
+  padding: 0;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--x-bg);
+  color: var(--hi);
+  font-size: 17px;
+  cursor: pointer;
+}
+.panel h2 {
+  display: block;
+  font-size: clamp(36px, 6vw, 80px);
+  letter-spacing: -0.04em;
+  text-transform: none;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--hi);
+  margin: 0;
+}
+.panel .columns {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 5vw, 72px);
+  margin-top: 34px;
+}
+.panel .lead {
+  font-size: clamp(17px, 1.7vw, 21px);
+  color: var(--ink);
+  line-height: 1.5;
+}
+.panel h4 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin: 30px 0 12px;
+}
+.panel .columns > div > h4:first-child { margin-top: 0; }
+
+@media (max-width: 900px) {
+  .panel .columns { grid-template-columns: minmax(0, 1fr); }
+}

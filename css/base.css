@@ -1,0 +1,118 @@
+/* Reset and page defaults */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--body);
+  font-family: Alexandria, "SF Arabic", "Geeza Pro", Tahoma, sans-serif;
+  font-weight: 350;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--a); color: var(--on-a); }
+:focus-visible { outline: 2px solid var(--a); outline-offset: 3px; }
+
+/* Arabic letters must stay joined, so no letter spacing */
+[lang="ar"] h2,
+[lang="ar"] h3,
+[lang="ar"] h4,
+[lang="ar"] .about-text p {
+  letter-spacing: 0 !important;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 40px;
+  padding: 11px 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.25s, border-color 0.25s, color 0.25s;
+}
+.btn:hover { border-color: var(--ink); }
+.btn.main {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.btn.main:hover { background: transparent; color: var(--ink); }
+.btn.main .download-icon svg { stroke: var(--ink) !important; }
+.btn.main:hover .download-icon svg { stroke: var(--bg) !important; }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Round download icon inside buttons */
+.download-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+  display: grid;
+  place-items: center;
+  margin-inline-end: -8px;
+}
+.download-icon svg {
+  width: 13px;
+  height: 13px;
+  stroke: var(--bg);
+}
+.btn.main .download-icon svg { stroke: var(--a); }
+
+/* Tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 18px;
+}
+.tags i {
+  font-style: normal;
+  font-size: 12.5px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 3px 12px;
+}
+.tags i[data-open] {
+  cursor: pointer;
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  font-weight: 500;
+}
+
+/* Theme switch */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-fade,
+.theme-fade * {
+  transition: background-color 0.5s, color 0.5s, border-color 0.5s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,333 @@
+/* The scroll area and the fixed stage inside it */
+.track { position: relative; height: calc(100svh + var(--n) * 105svh); }
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  --ph: min(100svh - 184px, 740px);
+  --pw: calc(var(--ph) * 0.46 + 20px);
+}
+
+/* One layer per app, words on both sides of the phone */
+.layer {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  color: var(--body);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--pw) minmax(0, 1fr);
+  column-gap: clamp(20px, 3vw, 52px);
+  align-items: start;
+  padding: 0 clamp(20px, 4vw, 60px);
+  will-change: clip-path;
+}
+.layer > div { padding-top: calc(50svh - 0.95em); font-size: var(--fs, 100px); }
+.layer .side-start { text-align: end; }
+.layer .side-end { grid-column: 3; }
+.headline {
+  display: block;
+  width: max-content;
+  max-width: none;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 1em;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+[lang="ar"] .layer.color .headline { letter-spacing: 0; line-height: 1.25; }
+.layer .side-start .headline { margin-inline-start: auto; }
+.layer .details {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+.layer .details b {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+.layer .side-start .details { max-width: 21em; margin-inline-start: auto; }
+.layer .side-end .details { max-width: 19em; }
+.layer .actions { font-size: 14px; margin-top: 20px; }
+.hero .side-start { text-align: right; }
+.hero .side-end { text-align: left; }
+.hero .side-start .details[dir="rtl"] { margin: 18px 0 0 auto; }
+.last-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.layer .details .mobile-intro { display: none; }
+.available {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ok);
+  font-weight: 500;
+}
+.available i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* A colleague's short quote */
+.layer .short-quote {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 21em;
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.layer .short-quote b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+/* The phone */
+.device {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: calc(50svh - 12px);
+  translate: -50% -50%;
+  width: var(--pw);
+  height: calc(var(--ph) + 20px);
+  padding: 10px;
+  border: 0;
+  border-radius: calc(var(--ph) * 0.078);
+  background: #07090c;
+  box-shadow: 0 0 0 1.5px #3a424c, 0 50px 80px -30px rgba(0,0,0,0.6);
+  cursor: pointer;
+  animation: up 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes up {
+  from { translate: -50% 60%; }
+}
+.device::before,
+.device::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  background: #3a424c;
+  border-radius: 2px;
+}
+.device::before {
+  left: -4px;
+  top: 22%;
+  height: 9%;
+}
+.device::after {
+  right: -4px;
+  top: 26%;
+  height: 13%;
+}
+.screen {
+  display: block;
+  position: relative;
+  height: 100%;
+  border-radius: calc(var(--ph) * 0.064);
+  overflow: hidden;
+  background: #000;
+}
+.screen video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  translate: 0 100%;
+  border-radius: 40px;
+  transition: translate 0.6s cubic-bezier(0.3, 0.8, 0.2, 1), border-radius 0.6s;
+}
+.screen video.past { translate: 0 0; }
+.screen video.on { translate: 0 0; border-radius: 0; }
+
+/* App icons at the bottom */
+.dock {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 14px;
+  translate: -50% 0;
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 22px;
+  background: rgba(12,17,23,0.28);
+}
+[data-theme="dark"] .dock { background: rgba(255,255,255,0.14); }
+.dock button {
+  border: 0;
+  background: none;
+  padding: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: translate 0.25s, box-shadow 0.25s;
+}
+.dock img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 11px;
+  object-fit: cover;
+}
+.dock button:hover { translate: 0 -4px; }
+.dock button.on { box-shadow: 0 0 0 2.5px #fff; }
+
+/* Phones only: strips that give Safari the colour for its bars */
+.safari-strip {
+  display: none;
+  position: fixed;
+  inset: 0 0 auto;
+  height: 16px;
+  z-index: 41;
+  background: var(--bg);
+  pointer-events: none;
+}
+.safari-strip.low { inset: auto 0 0; height: 20px; }
+@media (max-width: 900px) {
+  .safari-strip.on { display: block; }
+}
+.safari-skirt {
+  display: none;
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 3;
+}
+
+@media (max-width: 900px) {
+  .track { height: calc(100lvh + var(--n) * 105svh); }
+  .stage {
+    height: 100lvh;
+    --low: 258px;
+    --pw: min(72vw, clamp(200px, calc((100svh - 426px) * 0.95), 350px));
+    --ph: calc((var(--pw) - 20px) / 0.46);
+  }
+  .device {
+    top: calc(176px + (var(--ph) + 20px) / 2);
+    --cut: calc(100svh - 176px - var(--low));
+    -webkit-mask-image: linear-gradient(#000 calc(var(--cut) - 90px), transparent var(--cut));
+    mask-image: linear-gradient(#000 calc(var(--cut) - 90px), transparent var(--cut));
+    clip-path: inset(-6px -6px max(0px, calc(100% - var(--cut))) -6px);
+  }
+  .layer { display: block; text-align: center; }
+  .layer > div,
+  .hero .side-start,
+  .hero .side-end {
+    text-align: center;
+  }
+  .layer > div {
+    position: absolute;
+    inset-inline: 20px;
+    padding: 0;
+  }
+  .layer .side-start { top: 62px; text-align: center; }
+  .layer .side-start .headline,
+  .layer .side-end .headline {
+    margin-inline: auto;
+  }
+  .layer .side-start .headline { height: 60px; line-height: 60px !important; }
+  .layer .side-start .details,
+  .hero .side-start .details[dir] {
+    max-width: 24em;
+    margin: 4px auto 0;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .layer.color .side-start .details b { display: none; }
+  .layer .side-end {
+    bottom: calc(100lvh - 100svh + 92px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0 9px;
+  }
+  .layer.color .side-end .headline {
+    font-size: 34px;
+    line-height: 1.2;
+    margin: 0;
+  }
+  .layer .side-end .details {
+    margin: 0;
+    max-width: none;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .layer .side-end .actions {
+    flex: 0 0 100%;
+    order: 3;
+    justify-content: center;
+    margin: 14px 0 0;
+  }
+  .layer .short-quote {
+    flex: 0 0 100%;
+    order: 2;
+    max-width: none;
+    margin: 4px 0 0;
+    padding: 0;
+    border: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .layer .short-quote b {
+    display: inline;
+    font-size: 14px;
+    margin: 0;
+    margin-inline-start: 6px;
+    white-space: nowrap;
+  }
+  [lang="ar"] .layer .short-quote { margin-top: 12px; }
+  .hero .last-name {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  .hero .side-end > .headline,
+  .layer .headline br {
+    display: none;
+  }
+  .hero .side-start .details span { display: none; }
+  .hero .side-end .details { flex: 0 0 100%; }
+  .layer .details .mobile-intro {
+    display: block;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--body);
+    max-width: 23em;
+    margin: 0 auto 8px;
+    text-wrap: balance;
+  }
+  .dock {
+    bottom: calc(100lvh - 100svh + 24px);
+    gap: 8px;
+    padding: 6px;
+    border-radius: 18px;
+  }
+  .dock button {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  .dock img { border-radius: 10px; }
+}
+
+@media (max-width: 900px) and (max-height: 610px) {
+  .hero .mobile-intro { display: none !important; }
+  .stage { --low: 204px; }
+  .layer .short-quote { display: none; }
+}

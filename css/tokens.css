@@ -1,0 +1,48 @@
+/* Colours. Dark is the default; coloured areas (.layer.color, .end) are always light on dark. */
+:root {
+  --bg: #0b0e12;
+  --ink: #f2f5f8;
+  --body: #a3adb9;
+  --dim: #7f8a97;
+  --line: rgba(255,255,255,0.14);
+  --a: #7cc0ff;
+  --card: rgba(255,255,255,0.05);
+  --a-rgb: 124,192,255;
+  --hi: #fff;
+  --on-a: #0b0e12;
+  --ok: #6ee7b7;
+  --panel: #0b0e12;
+  --x-bg: #1a1f26;
+  --shadow: #000;
+  --field: rgba(255,255,255,0.06);
+}
+[data-theme="light"] {
+  --bg: #f1f4f7;
+  --ink: #0c1117;
+  --body: #46505c;
+  --dim: #66717e;
+  --line: rgba(12,17,23,0.14);
+  --a: #0553b1;
+  --card: rgba(12,17,23,0.04);
+  --a-rgb: 5,83,177;
+  --hi: #0c1117;
+  --on-a: #fff;
+  --ok: #0a7d56;
+  --panel: #f1f4f7;
+  --x-bg: #e2e7ec;
+  --shadow: rgba(20,35,55,0.4);
+  --field: rgba(12,17,23,0.04);
+}
+.layer.color,
+.contact {
+  --ink: #fff;
+  --body: rgba(255,255,255,0.86);
+  --dim: rgba(255,255,255,0.74);
+  --line: rgba(255,255,255,0.3);
+  --hi: #fff;
+  --a: #fff;
+  --a-rgb: 255,255,255;
+  --field: rgba(255,255,255,0.12);
+  --card: rgba(255,255,255,0.1);
+  --ok: #c9ffe4;
+}

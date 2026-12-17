@@ -562,6 +562,36 @@ const STORY = {
         ["settings", ["Arabic to English, then dark mode.", "من العربية للإنجليزية، ثم الوضع الداكن."]],
       ] },
     ] },
+  mskcare: {
+    t: ["From the clinic to your door", "من العيادة إلى باب البيت"],
+    p: ["MskCare books physiotherapy appointments, at the clinic or as a home visit. I built the app on my own, from the first screen to the store release: booking, doctor schedules, payment and family accounts.", "MskCare لحجز مواعيد العلاج الطبيعي، في العيادة أو زيارة منزلية. بنيت التطبيق بمفردي من أول شاشة حتى النشر على المتاجر: الحجز وجداول الأطباء والدفع وحسابات العائلة."],
+    facts: [[["Solo", "بمفردي"], ["I built the whole app", "بنيت التطبيق كاملًا"]], [["2 ways", "طريقتان"], ["to book: at the clinic or a home visit", "للحجز: في العيادة أو زيارة منزلية"]], [["2 ways", "طريقتان"], ["to pay: card or Apple Pay", "للدفع: البطاقة أو Apple Pay"]]],
+    ch: [
+      [["Built alone", "بنيته بمفردي"], ["I built the app on my own from the designs and the backend API, from the first screen to the release on the App Store and Google Play.", "بنيت التطبيق بمفردي من التصميمات والـ API، من أول شاشة حتى النشر على App Store و Google Play."]],
+      [["Clinic or home", "العيادة أو البيت"], ["The patient picks a clinic visit or a home visit. For the clinic, the app lists the branches with their distance; for a home visit, the patient marks the address on the map.", "المريض يختار موعدًا في العيادة أو زيارة منزلية. للعيادة يعرض التطبيق الفروع مع المسافة، وللزيارة المنزلية يحدد المريض عنوانه على الخريطة."]],
+      [["Service, doctor and hour", "الخدمة والطبيب والساعة"], ["Then the service, the doctor with their degree, rating and price, and a day and hour from the doctor's schedule. Taken hours are marked, and the booking is reviewed before it is sent.", "ثم الخدمة، والطبيب مع مؤهله وتقييمه وسعره، ثم اليوم والساعة من جدول الطبيب. الساعات المحجوزة مميزة، ويراجع المريض الحجز قبل إرساله."]],
+      [["Pay in the app", "الدفع داخل التطبيق"], ["Each appointment is paid by card or Apple Pay through Moyasar, with a promo code and the VAT shown before paying.", "كل موعد يُدفع بالبطاقة أو Apple Pay عبر Moyasar، مع رمز ترويجي وتظهر الضريبة قبل الدفع."]],
+      [["The whole family", "العائلة كلها"], ["Children are added under the same account, and adults get a request to join. Each member has a medical file, and the appointments list switches between members.", "الأطفال يُضافون تحت نفس الحساب، والبالغون يصلهم طلب انضمام. لكل فرد ملف طبي، وقائمة المواعيد تتنقل بين أفراد العائلة."]],
+      [["Sign-in and updates", "الدخول والتحديثات"], ["Sign-in with a phone number and a one-time code, push notifications through Firebase, Arabic and English, and a required update when the server asks for a newer version.", "الدخول برقم الهاتف ورمز لمرة واحدة، وإشعارات عبر Firebase، بالعربية والإنجليزية، وتحديث إجباري عندما يطلب السيرفر نسخة أحدث."]],
+      [["Shipped", "النشر"], ["The app was published on the App Store and Google Play. The client later stopped the service, so its server is offline.", "نُشر التطبيق على App Store و Google Play، ثم أوقف العميل الخدمة، فالسيرفر متوقف الآن."]],
+    ], noRole: true,
+    motionTitle: ["App tour", "جولة في التطبيق"],
+    motionNote: ["Recorded in the real app, with demo data while its server is offline.", "تسجيلات من التطبيق الحقيقي، ببيانات تجريبية لأن السيرفر متوقف."],
+    motion: [
+      { g: ["Start", "البداية"], tone: 2, items: [
+        ["start", ["Phone number and code, then home.", "رقم الهاتف والرمز، ثم الرئيسية."]],
+      ] },
+      { g: ["Book", "الحجز"], tone: 0, items: [
+        ["clinic", ["Clinic, service, doctor and an hour.", "العيادة والخدمة والطبيب والساعة."]],
+        ["home", ["A home visit: the address on the map first.", "زيارة منزلية: العنوان على الخريطة أولًا."]],
+      ] },
+      { g: ["Pay", "الدفع"], tone: 1, items: [
+        ["pay", ["A promo code, then the card form.", "رمز ترويجي، ثم نموذج البطاقة."]],
+      ] },
+      { g: ["Family", "العائلة"], tone: 2, items: [
+        ["family", ["Adding a child to the account.", "إضافة طفل إلى الحساب."]],
+      ] },
+    ] },
 };
 /* Colleagues' words, quoted from his public LinkedIn recommendations; the Arabic is a translation. */
 const SAY = {

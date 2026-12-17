@@ -138,6 +138,7 @@
   .shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; padding: 34px 0 18px; margin-top: 10px; scrollbar-width: thin; scrollbar-color: #2a2f3d transparent; }
   .shots img { flex: none; height: min(62vh, 560px); border-radius: 18px; outline: 1px solid var(--line); outline-offset: -1px; scroll-snap-align: start; cursor: zoom-in; opacity: 0; translate: 0 30px; transition: opacity .6s, translate .6s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i) * 70ms + 450ms); }
   .modal.on .shots img { opacity: 1; translate: 0 0; }
+  .shots.framed img { box-sizing: border-box; border: 7px solid #16181f; border-radius: 34px; background: #16181f; outline: none; box-shadow: 0 24px 40px -24px var(--shadow), 0 0 0 1px var(--line); }
   .ct h2 { font-size: clamp(44px, 8vw, 120px); margin-bottom: 26px; } .ct h2 .ln { display: block; overflow: hidden; padding-bottom: .08em; }
   .ct h2 .ln span { display: block; translate: 0 115%; transition: translate .9s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i) * 110ms + 380ms); } .modal.on .ct h2 .ln span { translate: 0 0; }
   .ct .up { opacity: 0; translate: 0 26px; transition: opacity .6s, translate .7s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i) * 80ms + 650ms); } .modal.on .ct .up { opacity: 1; translate: 0 0; }
@@ -330,7 +331,7 @@ const PJ = [
   { id: "donedeal", ico: true, n: "Done Deal", ext: "jpg", shots: 1, land: true, own: true, old: true, s: ["Real estate", "عقارات"], sub: ["Flutter Developer at Marslia · 2022", "مطوّر Flutter في Marslia · 2022"],
     d: ["Real estate app.", "تطبيق عقارات."], lead: ["A real estate app shipped at Marslia.", "تطبيق عقارات تم تسليمه في Marslia."],
     pts: [["Shipped the app at Marslia.", "سلّمت التطبيق في Marslia."]], links: [] },
-  { id: "satax", c: ["#ff8a5c", "#b83222"], n: "Sata Express", ext: "jpg", shots: 4, own: true, old: true, noicon: true, s: ["Shipping", "شحن"], sub: ["Flutter Developer at Marslia · 2022", "مطوّر Flutter في Marslia · 2022"],
+  { id: "satax", framed: true, c: ["#ff8a5c", "#b83222"], n: "Sata Express", ext: "jpg", shots: 4, own: true, old: true, noicon: true, s: ["Shipping", "شحن"], sub: ["Flutter Developer at Marslia · 2022", "مطوّر Flutter في Marslia · 2022"],
     d: ["Shipping app.", "تطبيق شحن."], lead: ["A shipping app shipped at Marslia.", "تطبيق شحن تم تسليمه في Marslia."],
     pts: [["Shipped the app at Marslia.", "سلّمت التطبيق في Marslia."]], links: [] },
   { id: "gradvest", n: "Gradvest", ext: "jpg", shots: 1, land: true, own: true, old: true, s: ["Freelance", "عمل حر"], sub: ["Freelance Flutter Developer", "مطوّر Flutter مستقل"],
@@ -783,7 +784,7 @@ function openProject(id) {
   const p = PJ.find((x) => x.id === id); if (!p) return; opened = id;
   const pts = p.pts || XP[p.xp].pts, m = MORE[p.id], st = STORY[p.id];
   $("modalBox").innerHTML = `<div class="top">${(p.land && !p.ico) || p.noicon ? "" : `<img src="assets/${p.id}-icon.${p.ext}${p.iv ? "?v=" + p.iv : ""}" alt="">`}<div><h2>${p.n}</h2><div class="sub">${L(...p.sub)} · ${L(...p.s)}</div></div></div>
-    <div class="shots" dir="ltr">${Array.from({ length: p.shots }, (_, i) => `<img src="${shot(p, i + 1)}" alt="${p.n} ${i + 1}" style="--i:${i}">`).join("")}</div>
+    <div class="shots${p.framed ? " framed" : ""}" dir="ltr">${Array.from({ length: p.shots }, (_, i) => `<img src="${shot(p, i + 1)}" alt="${p.n} ${i + 1}" style="--i:${i}">`).join("")}</div>
     <p class="credit">${p.own ? L("Mockups I prepared for the app.", "صور جهّزتها للتطبيق.") : L("Screens as published on the app's store page.", "الصور كما هي منشورة على صفحة التطبيق في المتجر.")}</p>
     ${storyHtml(p)}
     <div class="cols"><div>${st ? "" : `<p class="lead">${L(...p.lead)}</p>${linksHtml(p)}`}

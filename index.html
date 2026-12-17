@@ -321,13 +321,13 @@ const PJ = [
     lead: ["An Arabic and English fasting tracker that I designed, built and published alone.", "متتبّع صيام بالعربية والإنجليزية صمّمته وبنيته ونشرته بمفردي."],
     pts: [["10K+ downloads on Google Play.", "+10 آلاف تحميل على Google Play."], ["Source code is public on GitHub.", "الكود مفتوح على GitHub."]],
     links: [["Google Play", GP + "com.seyamy.seyamy"], ["GitHub", "https://github.com/HaithamAhmed01/seyamy"]] },
-  { id: "fff", n: "FFF Real Estate", ext: "jpg", shots: 3, land: true, own: true, old: true, s: ["User and agent apps", "تطبيقا المستخدم والوكيل"], sub: ["Flutter Developer at Grids Apps · 2022", "مطوّر Flutter في Grids Apps · 2022"],
+  { id: "fff", ico: true, n: "FFF Real Estate", ext: "jpg", shots: 3, land: true, own: true, old: true, s: ["User and agent apps", "تطبيقا المستخدم والوكيل"], sub: ["Flutter Developer at Grids Apps · 2022", "مطوّر Flutter في Grids Apps · 2022"],
     d: ["Real estate app with user and agent apps.", "تطبيق عقارات بتطبيقين للمستخدم والوكيل."], lead: ["A real estate product with two apps: one for users and one for agents.", "منتج عقاري بتطبيقين: واحد للمستخدمين وواحد للوكلاء."],
     pts: [["Built the user and agent apps at Grids Apps.", "بنيت تطبيقي المستخدم والوكيل في Grids Apps."]], links: [] },
-  { id: "bareeq", n: "Bareeq", ext: "jpg", shots: 2, land: true, own: true, old: true, s: ["Customer and worker apps", "تطبيقا العميل والعامل"], sub: ["Flutter Developer at Marslia · 2022", "مطوّر Flutter في Marslia · 2022"],
+  { id: "bareeq", ico: true, n: "Bareeq", ext: "jpg", shots: 2, land: true, own: true, old: true, s: ["Customer and worker apps", "تطبيقا العميل والعامل"], sub: ["Flutter Developer at Marslia · 2022", "مطوّر Flutter في Marslia · 2022"],
     d: ["Car wash app with customer and worker apps.", "تطبيق غسيل سيارات بتطبيقين للعميل والعامل."], lead: ["A car wash service with two apps: one for customers and one for workers.", "خدمة غسيل سيارات بتطبيقين: واحد للعملاء وواحد للعمال."],
     pts: [["Shipped the customer and worker apps at Marslia.", "سلّمت تطبيقي العميل والعامل في Marslia."]], links: [] },
-  { id: "donedeal", n: "Done Deal", ext: "jpg", shots: 1, land: true, own: true, old: true, s: ["Real estate", "عقارات"], sub: ["Flutter Developer at Marslia · 2022", "مطوّر Flutter في Marslia · 2022"],
+  { id: "donedeal", ico: true, n: "Done Deal", ext: "jpg", shots: 1, land: true, own: true, old: true, s: ["Real estate", "عقارات"], sub: ["Flutter Developer at Marslia · 2022", "مطوّر Flutter في Marslia · 2022"],
     d: ["Real estate app.", "تطبيق عقارات."], lead: ["A real estate app shipped at Marslia.", "تطبيق عقارات تم تسليمه في Marslia."],
     pts: [["Shipped the app at Marslia.", "سلّمت التطبيق في Marslia."]], links: [] },
   { id: "satax", c: ["#ff8a5c", "#b83222"], n: "Sata Express", ext: "jpg", shots: 4, own: true, old: true, noicon: true, s: ["Shipping", "شحن"], sub: ["Flutter Developer at Marslia · 2022", "مطوّر Flutter في Marslia · 2022"],
@@ -348,7 +348,7 @@ const chips = (a, open = []) => (a.length + open.length ? `<div class="chips">${
 const shot = (p, i) => `assets/${p.id}-${i}.${p.ext}`;
 function render() {
   $("xp").innerHTML = XP.map((x) => `<article class="item rv"><div class="when">${L(...x.when)}</div><div><h3>${L(...x.role)} · <em>${x.co}</em></h3>${x.where[0] ? `<div class="where">${L(...x.where)}</div>` : ""}${x.note ? `<div class="where">${L(...x.note)}</div>` : ""}<ul>${x.pts.map((p) => `<li>${L(...p)}</li>`).join("")}</ul>${chips(x.chips, x.open)}</div></article>`).join("");
-  const icon = (p) => (p.land || p.noicon ? `<div class="mono">${p.n[0]}</div>` : `<img src="assets/${p.id}-icon.${p.ext}${p.iv ? "?v=" + p.iv : ""}" alt="">`);
+  const icon = (p) => ((p.land && !p.ico) || p.noicon ? `<div class="mono">${p.n[0]}</div>` : `<img src="assets/${p.id}-icon.${p.ext}${p.iv ? "?v=" + p.iv : ""}" alt="">`);
   const card = (p) => `<article class="proj rv${p.wide ? " wide" : ""}" data-open="${p.id}" tabindex="0"><div class="cover${p.land ? " land" : ""}"${p.c ? ` style="background:linear-gradient(140deg,${p.c[0]},${p.c[1]})"` : ""}>${(p.land ? [1] : p.wide ? [1, 2, 3, 4] : [1, 2]).map((i) => `<img src="${shot(p, i)}" alt="" loading="lazy">`).join("")}</div><div class="head">${icon(p)}<div><h3>${p.n}</h3><div class="stat">${L(...p.s)}</div></div><span>↗</span></div><p>${L(...p.d)}</p></article>`;
   $("pj").innerHTML = PJ.filter((p) => !p.old).map(card).join("") + `<h3 class="sep rv">${L("Earlier work", "أعمال سابقة")}</h3>` + PJ.filter((p) => p.old).map(card).join("");
   $("sk").innerHTML = SK.map(([t, a]) => `<div class="rv"><h3>${L(...t)}</h3>${chips(a)}</div>`).join("");
@@ -651,7 +651,7 @@ const modal = $("modal"); let opened = null;
 function openProject(id) {
   const p = PJ.find((x) => x.id === id); if (!p) return; opened = id;
   const pts = p.pts || XP[p.xp].pts, m = MORE[p.id], st = STORY[p.id];
-  $("modalBox").innerHTML = `<div class="top">${p.land || p.noicon ? "" : `<img src="assets/${p.id}-icon.${p.ext}${p.iv ? "?v=" + p.iv : ""}" alt="">`}<div><h2>${p.n}</h2><div class="sub">${L(...p.sub)} · ${L(...p.s)}</div></div></div>
+  $("modalBox").innerHTML = `<div class="top">${(p.land && !p.ico) || p.noicon ? "" : `<img src="assets/${p.id}-icon.${p.ext}${p.iv ? "?v=" + p.iv : ""}" alt="">`}<div><h2>${p.n}</h2><div class="sub">${L(...p.sub)} · ${L(...p.s)}</div></div></div>
     <div class="shots" dir="ltr">${Array.from({ length: p.shots }, (_, i) => `<img src="${shot(p, i + 1)}" alt="${p.n} ${i + 1}" style="--i:${i}">`).join("")}</div>
     <p class="credit">${p.own ? L("Mockups I prepared for the app.", "صور جهّزتها للتطبيق.") : L("Screens as published on the app's store page.", "الصور كما هي منشورة على صفحة التطبيق في المتجر.")}</p>
     ${storyHtml(p)}

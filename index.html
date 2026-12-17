@@ -83,7 +83,7 @@
   .ab { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 6vw, 100px); } .ab p:first-child { color: var(--ink); font-size: clamp(20px, 2.1vw, 30px); line-height: 1.5; letter-spacing: -.02em; } .ab b { font-weight: 600; color: var(--ink); } .ab p + p { font-size: 16px; align-self: end; }
   .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: clamp(40px, 7vh, 72px); } .nums b { display: block; color: var(--ink); font-size: clamp(34px, 4.6vw, 68px); letter-spacing: -.05em; line-height: 1.1; font-weight: 600; } .nums span { font-size: 14px; line-height: 1.5; display: block; margin-top: 6px; }
 
-  .early { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
+  .early { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 1.4vw, 20px); }
   .early article { cursor: pointer; } .early .tile { display: block; border-radius: 24px; overflow: hidden; height: clamp(260px, 25vw, 380px); padding: 26px 18% 0; background: var(--c); } .early video { display: block; width: 100%; aspect-ratio: 540 / 1174; border-radius: 22px; border: 5px solid #07090c; background: #07090c; transition: translate .5s cubic-bezier(.2, .8, .2, 1); } .early article:hover video { translate: 0 -14px; }
   .early h3 { color: var(--ink); font-size: 17px; font-weight: 600; margin-top: 14px; line-height: 1.3; } .early p { font-size: 13.5px; line-height: 1.5; margin-top: 3px; }
 
@@ -306,10 +306,9 @@ const ST = [
   { id: "mufead", bg: "#0a6b4c", v: "order", n: ["8K+", "+8 آلاف"], l: ["downloads on both stores", "تحميل على المتجرين"] },
   { id: "fitpod", bg: "#b84a00", v: "find", n: ["13K+", "+13 ألف"], l: ["downloads on both stores", "تحميل على المتجرين"] },
   { id: "laundry", bg: "#066f81", v: "order", n: ["3", "3"], l: ["people on the team I led", "أشخاص في الفريق الذي قدته"] },
-  { id: "mskcare", bg: "#9c1f3f", v: "home", n: ["Solo", "بمفردي"], l: ["I built the whole app", "بنيت التطبيق كاملًا"] },
-  { id: "seyamy", bg: "#24506b", v: "count", n: ["10K+", "+10 آلاف"], l: ["downloads on Google Play", "تحميل على Google Play"] },
+  { id: "mskcare", bg: "#9c1f3f", v: "home", n: ["Solo", "بمفردي"], l: ["I built the whole app", "بنيت التطبيق كاملًا"] }
 ];
-const OLD = { fff: ["start", "#2f4b7c"], bareeq: ["worker", "#1f6f8b"], donedeal: ["start", "#3d5a45"], satax: ["recipient", "#b83222"], gradvest: ["start", "#4a4f8f"] };
+const OLD = { seyamy: ["count", "#24506b"], fff: ["start", "#2f4b7c"], bareeq: ["worker", "#1f6f8b"], donedeal: ["start", "#3d5a45"], satax: ["recipient", "#b83222"], gradvest: ["start", "#4a4f8f"] };
 const byId = (id) => PJ.find((p) => p.id === id);
 const iconSrc = (p) => `assets/${p.id}-icon.${p.ext}${p.iv ? "?v=" + p.iv : ""}`;
 const stage = $("stage"), track = $("top"), bar = $("bar");
@@ -321,7 +320,7 @@ const vids = [...$("screen").children];
 function render() {
   $("layers").innerHTML = ST.map((s) => { const p = byId(s.id); return `<div class="layer color" style="--bg:${s.bg}"><div class="l"><h2 class="big">${p.n.replace(" ", " <br>")}</h2><div class="sub2"><b>${L(...p.sub).split(" · ")[0]}</b>${L(...p.d)}</div></div><div class="r"><span class="big">${L(...s.n)}</span><div class="sub2">${L(...s.l)}</div><div class="acts"><button class="btn main" data-open="${s.id}">${L("View project", "شاهد المشروع")}</button></div></div></div>`; }).join("");
   $("dock").innerHTML = ST.map((s, i) => `<button data-go="${i + 1}" aria-label="${byId(s.id).n}" title="${byId(s.id).n}"><img src="${iconSrc(byId(s.id))}" alt=""></button>`).join("");
-  $("early").innerHTML = PJ.filter((p) => p.old).map((p) => { const [v, c] = OLD[p.id]; return `<article data-open="${p.id}" tabindex="0" role="button"><span class="tile" style="--c:${c}"><video src="assets/${p.id}-motion-${v}.mp4" poster="assets/${p.id}-motion-${v}.jpg" muted loop playsinline preload="none"></video></span><h3>${p.n}</h3><p>${L(...p.d)}</p></article>`; }).join("");
+  $("early").innerHTML = Object.keys(OLD).map(byId).map((p) => { const [v, c] = OLD[p.id]; return `<article data-open="${p.id}" tabindex="0" role="button"><span class="tile" style="--c:${c}"><video src="assets/${p.id}-motion-${v}.mp4" poster="assets/${p.id}-motion-${v}.jpg" muted loop playsinline preload="none"></video></span><h3>${p.n}</h3><p>${L(...p.d)}</p></article>`; }).join("");
   $("early").querySelectorAll("article").forEach((a) => { const v = a.querySelector("video"); a.onpointerenter = () => still.matches || v.play().catch(() => {}); a.onpointerleave = () => v.pause(); });
   $("xp").innerHTML = XP.map((x) => `<article class="item"><div><h3>${x.co === "Freelance" ? L("Freelance", "عمل حر") : x.co}</h3><div class="when">${L(...x.when)}</div></div><div><div class="role">${L(...x.role)}</div>${x.where[0] ? `<div class="where">${L(...x.where)}</div>` : ""}${x.note ? `<div class="where">${L(...x.note)}</div>` : ""}<ul>${x.pts.map((p) => `<li>${L(...p)}</li>`).join("")}</ul>${chips(x.chips, x.open)}</div></article>`).join("");
   $("sk").innerHTML = SK.map(([t, a]) => `<div class="sk"><h3>${L(...t)}</h3><p>${a.map((c) => `<bdi>${c}</bdi>`).join(L(", ", "، "))}</p></div>`).join("");

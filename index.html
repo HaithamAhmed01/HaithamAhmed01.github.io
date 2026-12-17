@@ -562,6 +562,33 @@ const STORY = {
         ["settings", ["Arabic to English, then dark mode.", "من العربية للإنجليزية، ثم الوضع الداكن."]],
       ] },
     ] },
+  fff: {
+    t: ["Two apps, one property market", "تطبيقان لسوق عقاري واحد"],
+    p: ["FFF Real Estate connects people looking for a home with the agents who list them. At Grids Apps I built both apps on my own in Flutter, with no designer and one backend developer on the API: one app where users browse projects and properties, and one where agents post their listings and follow them.", "FFF Real Estate يربط من يبحث عن عقار بالوكلاء الذين يعرضونه. في Grids Apps بنيت التطبيقين بمفردي بـ Flutter، دون مصمم ومع مطوّر باك إند واحد للـ API: تطبيق يتصفح فيه المستخدم المشاريع والعقارات، وتطبيق ينشر فيه الوكيل عقاراته ويتابعها."],
+    facts: [[["2 apps", "تطبيقان"], ["one for users, one for agents", "واحد للمستخدمين وواحد للوكلاء"]], [["8", "8"], ["property types, from apartments to offices", "أنواع عقارات، من الشقق إلى المكاتب"]], [["Solo", "بمفردي"], ["both apps, with no designer", "التطبيقان، دون مصمم"]]],
+    ch: [
+      [["Browse and save", "تصفّح واحفظ"], ["The home screen shows featured projects and the latest properties. Each listing opens with a photo gallery, rooms, area and location, and a heart saves it to favourites.", "الشاشة الرئيسية تعرض المشاريع المميزة وأحدث العقارات. كل عقار يفتح بمعرض صور وعدد الغرف والمساحة والموقع، وزر القلب يحفظه في المفضلة."]],
+      [["Search that narrows down", "بحث يضيّق النتائج"], ["Filters for sale or rent, property type, price and area ranges, and bedrooms, bathrooms and floors, for properties or projects.", "فلاتر للبيع أو الإيجار، ونوع العقار، ونطاق السعر والمساحة، وعدد غرف النوم والحمامات والطوابق، للعقارات أو المشاريع."]],
+      [["Projects and agents", "المشاريع والوكلاء"], ["Projects show their blocks, floors and flats. Every agent has a profile with their listings, and the enquiry form opens already filled with the property's name.", "المشاريع تعرض عدد المباني والطوابق والشقق. لكل وكيل صفحة بعقاراته، ونموذج الاستفسار يفتح وفيه اسم العقار جاهزًا."]],
+      [["The agent app", "تطبيق الوكيل"], ["Agents see how many listings are approved, pending or rejected, and add a new one with its type, category, photos, location, rooms, price and currency. Each listing waits for approval before it goes live.", "الوكيل يرى عدد عقاراته المقبولة والمنتظرة والمرفوضة، ويضيف عقارًا جديدًا بنوعه وتصنيفه وصوره وموقعه وغرفه وسعره وعملته. وكل عقار ينتظر الموافقة قبل أن يظهر."]],
+      [["Credits to post", "رصيد للنشر"], ["Agents buy packages of post credits and see their transactions in the app.", "الوكيل يشتري باقات رصيد للنشر، ويتابع معاملاته داخل التطبيق."]],
+      [["Arabic and English", "العربية والإنجليزية"], ["Both apps switch between Arabic and English, with the layout turning right-to-left and the listings in the chosen language.", "التطبيقان يتنقلان بين العربية والإنجليزية، مع قلب الواجهة من اليمين لليسار وعرض العقارات باللغة المختارة."]],
+      [["Shipped", "النشر"], ["Both apps were published on the stores. The project stopped after that, so the server is offline.", "نُشر التطبيقان على المتاجر، ثم توقف المشروع، فالسيرفر متوقف الآن."]],
+    ], noRole: true,
+    motionTitle: ["App tour", "جولة في التطبيق"],
+    motionNote: ["Recorded in the real apps, with demo data while the server is offline.", "تسجيلات من التطبيقين الحقيقيين، ببيانات تجريبية لأن السيرفر متوقف."],
+    motion: [
+      { g: ["User app", "تطبيق المستخدم"], tone: 0, items: [
+        ["start", ["The logo, the welcome pages, then the home screen.", "الشعار، ثم صفحات الترحيب، ثم الرئيسية."]],
+        ["property", ["Save a property, open its gallery, then ask about it.", "حفظ عقار، ثم معرض صوره، ثم الاستفسار عنه."]],
+        ["search", ["Filter for rent and two bedrooms.", "فلتر للإيجار وغرفتي نوم."]],
+        ["arabic", ["The app in Arabic, then a project's details.", "التطبيق بالعربية، ثم تفاصيل مشروع."]],
+      ] },
+      { g: ["Agent app", "تطبيق الوكيل"], tone: 1, items: [
+        ["agent", ["The dashboard, my listings, then credit packages.", "لوحة التحكم، ثم عقاراتي، ثم باقات الرصيد."]],
+        ["add", ["Adding a new property, step by step.", "إضافة عقار جديد، خطوة بخطوة."]],
+      ] },
+    ] },
   mskcare: {
     t: ["From the clinic to your door", "من العيادة إلى باب البيت"],
     p: ["MskCare books physiotherapy appointments, at the clinic or as a home visit. I built the app on my own, from the first screen to the store release: booking, doctor schedules, payment and family accounts.", "MskCare لحجز مواعيد العلاج الطبيعي، في العيادة أو زيارة منزلية. بنيت التطبيق بمفردي من أول شاشة حتى النشر على المتاجر: الحجز وجداول الأطباء والدفع وحسابات العائلة."],

@@ -150,6 +150,7 @@
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
 </style>
+<script type="importmap">{ "imports": { "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/+esm", "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollTrigger/+esm" } }</script>
 </head>
 <body>
 <div class="swap" id="swap"><span id="swapWord"></span></div>
@@ -838,6 +839,30 @@ render();
 /* open in the language from ?lang=ar or the visitor's last choice */
 try { const want = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang"); if (want === "ar") swapLang(); } catch {}
 if (history.state?.panel) history.replaceState(null, "");
+</script>
+<script type="module">
+/* Below the phone: headings and cards ease in on scroll. Without GSAP or with reduced motion the page simply shows everything. */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
+  gsap.registerPlugin(ScrollTrigger); sections(gsap, ScrollTrigger);
+}).catch(() => {});
+function sections(gsap, ScrollTrigger) {
+  const enter = (els, from, stagger = 0.08) => { els = [...document.querySelectorAll(els)].filter((e) => e.getBoundingClientRect().top > innerHeight); if (!els.length) return;
+    gsap.set(els, { opacity: 0, ...from });
+    ScrollTrigger.batch(els, { start: "top 90%", once: true, onEnter: (b) => gsap.to(b, { opacity: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, duration: 1, ease: "power3.out", stagger, overwrite: true, clearProps: "opacity,transform" }) }); };
+  enter("main section > h2, .end h2", { y: 70 });
+  enter("#nums > div", { y: 50 });
+  enter("#early article", { y: 70, rotationY: -35, transformPerspective: 900 }, 0.09);
+  enter("#xp .item, #sk .sk, #how > div", { y: 46 });
+  enter(".end form > *", { y: 36 });
+  document.getElementById("lang").addEventListener("click", () => setTimeout(() => ScrollTrigger.refresh(), 50));
+  /* the small phones lean towards the pointer */
+  if (matchMedia("(hover: hover)").matches) {
+    const row = document.getElementById("early"), clear = (a) => gsap.to(a.querySelector(".tile"), { rotationX: 0, rotationY: 0, duration: 0.8, ease: "power3.out" });
+    row.addEventListener("pointermove", (e) => { const a = e.target.closest("article"); if (!a) return; const t = a.querySelector(".tile"), r = a.getBoundingClientRect();
+      gsap.to(t, { transformPerspective: 700, rotationY: ((e.clientX - r.left) / r.width - 0.5) * 18, rotationX: (0.5 - (e.clientY - r.top) / r.height) * 10, duration: 0.5 }); });
+    row.addEventListener("pointerout", (e) => { const a = e.target.closest("article"); if (a && !a.contains(e.relatedTarget)) clear(a); });
+  }
+}
 </script>
 </body>
 </html>

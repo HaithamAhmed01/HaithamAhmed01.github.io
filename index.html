@@ -531,6 +531,37 @@ const STORY = {
         ["plans", ["Session packages, by card or Apple Pay.", "باقات الحصص، بالبطاقة أو Apple Pay."]],
       ] },
     ] },
+  laundry: {
+    t: ["From a locker at the door to the laundry and back", "من لوكر عند الباب إلى المغسلة ورجوعًا"],
+    p: ["Laundry Locker puts a locker at the customer's door. The customer leaves clothes in it, and a driver takes them to the laundry and brings them back. As Mobile Lead I ran a team of three, set the timeline and guided the developer working with me, and we shipped two apps: one for customers and one for drivers.", "Laundry Locker يضع لوكر عند باب العميل. العميل يترك ملابسه فيه، والمندوب يأخذها إلى المغسلة ويعيدها. كقائد للموبايل أدرت فريقًا من ثلاثة، وحدّدت الجدول الزمني ووجّهت المطوّر الذي عمل معي، وسلّمنا تطبيقين: واحد للعملاء وواحد للمندوبين."],
+    facts: [[["2 apps", "تطبيقان"], ["one for customers, one for drivers", "واحد للعملاء وواحد للمندوبين"]], [["3", "3"], ["people on the team I led", "أشخاص في الفريق الذي قدته"]], [["3 ways", "3 طرق"], ["to order: by piece, by quantity or furniture", "للطلب: بالقطعة أو بالكمية أو الأثاث"]]],
+    ch: [
+      [["Leading the build", "قيادة البناء"], ["I set the timeline and split the work between the customer app and the driver app. I built them with Mahmoud Ashri, who worked under me, and guided how he built his part.", "حدّدت الجدول الزمني وقسّمت العمل بين تطبيق العميل وتطبيق المندوب. بنيتهما مع محمود عشري الذي عمل تحت إدارتي، ووجّهته في طريقة بناء الجزء الخاص به."]],
+      [["A locker at your door", "لوكر عند بابك"], ["The customer picks a subscription plan, marks the spot on the map and pays by card or Apple Pay through Moyasar. The app then follows the locker: confirmed, on the way, installed, and shows its number and code.", "العميل يختار باقة اشتراك، ويحدد مكانه على الخريطة، ويدفع بالبطاقة أو Apple Pay عبر Moyasar. ثم يتابع التطبيق اللوكر: تأكيد، في الطريق، تم التركيب، ويعرض رقمه ورمزه السري."]],
+      [["Order what you need", "اطلب ما تحتاجه"], ["By piece, by quantity or furniture, then washing, ironing or both. The cart holds the pieces, with an urgent option, notes and a coupon code, and the VAT is shown before paying. A one-time order works without a locker too.", "بالقطعة أو بالكمية أو الأثاث، ثم غسيل أو كوي أو الاثنين. السلة تجمع القطع، مع خيار الطلب المستعجل والملاحظات وكود الخصم، وتظهر الضريبة قبل الدفع. ويمكن الطلب لمرة واحدة بدون لوكر أيضًا."]],
+      [["Every order tracked", "كل طلب متابَع"], ["Each order moves through confirmed, received, in progress, on the way and delivered, and a problem can be reported from the same screen.", "كل طلب يمر بمراحل: تأكيد، استلام، قيد العمل، في الطريق، وصل. ويمكن الإبلاغ عن مشكلة من نفس الشاشة."]],
+      [["Two languages, light and dark", "لغتان، فاتح وداكن"], ["Arabic and English with the layout turning right-to-left, and a light, dark or automatic theme.", "العربية والإنجليزية مع قلب الواجهة من اليمين لليسار، ووضع فاتح أو داكن أو تلقائي."]],
+      [["The driver app", "تطبيق المندوب"], ["Drivers go online, accept orders and move each one forward step by step.", "المندوب يفعّل الاستقبال، ويقبل الطلبات، ويتابع كل طلب خطوة بخطوة."]],
+      [["Shipped", "النشر"], ["The app was published on the stores. The project owner later stopped the service, so its server is offline.", "نُشر التطبيق على المتاجر، ثم أوقف صاحب المشروع الخدمة، فالسيرفر متوقف الآن."]],
+    ], noRole: true,
+    motionTitle: ["App tour", "جولة في التطبيق"],
+    motionNote: ["Recorded in the real app, with demo data while its server is offline.", "تسجيلات من التطبيق الحقيقي، ببيانات تجريبية لأن السيرفر متوقف."],
+    motion: [
+      { g: ["Start", "البداية"], tone: 2, items: [
+        ["start", ["The logo animates, then the welcome pages and sign-in.", "الشعار يتحرك، ثم صفحات الترحيب وتسجيل الدخول."]],
+      ] },
+      { g: ["Locker", "اللوكر"], tone: 0, items: [
+        ["locker", ["Pick a plan, the spot on the map, then pay.", "باقة، ثم المكان على الخريطة، ثم الدفع."]],
+        ["status", ["The locker on its way, then its number and code.", "اللوكر في الطريق، ثم رقمه ورمزه."]],
+      ] },
+      { g: ["Laundry", "الغسيل"], tone: 1, items: [
+        ["order", ["Pieces into the cart, then checkout.", "القطع في السلة، ثم الدفع."]],
+        ["orders", ["Orders and the steps of each one.", "الطلبات ومراحل كل طلب."]],
+      ] },
+      { g: ["Settings", "الإعدادات"], tone: 2, items: [
+        ["settings", ["Arabic to English, then dark mode.", "من العربية للإنجليزية، ثم الوضع الداكن."]],
+      ] },
+    ] },
 };
 /* Colleagues' words, quoted from his public LinkedIn recommendations; the Arabic is a translation. */
 const SAY = {

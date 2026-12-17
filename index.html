@@ -40,7 +40,7 @@
   a { color: inherit; text-decoration: none; } button { font: inherit; color: inherit; }
   ::selection { background: var(--a); color: var(--on-a); }
   :focus-visible { outline: 2px solid var(--a); outline-offset: 3px; }
-  .swap { position: fixed; inset: 0; z-index: 60; background: #0553b1; display: grid; place-items: center; color: #fff; font-size: clamp(40px, 8vw, 110px); font-weight: 600; translate: 0 100%; visibility: hidden; }
+  .swap { position: fixed; inset: 0; z-index: 60; background: #0b0e12; display: grid; place-items: center; color: #fff; font-size: clamp(40px, 8vw, 110px); font-weight: 600; translate: 0 100%; visibility: hidden; }
   .swap.in { visibility: visible; translate: 0 0; transition: translate .7s cubic-bezier(.76, 0, .24, 1); } .swap.in.out { translate: 0 -100%; }
 
   .btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 40px; padding: 11px 20px; font-size: 14px; line-height: 1.5; font-weight: 500; cursor: pointer; white-space: nowrap; transition: background .25s, border-color .25s, color .25s; }
@@ -76,12 +76,23 @@
   .dock { position: absolute; z-index: 6; left: 50%; bottom: 14px; translate: -50% 0; display: flex; gap: 10px; padding: 8px; border-radius: 22px; background: rgba(12,17,23,.28); } [data-theme="dark"] .dock { background: rgba(255,255,255,.14); }
   .dock button { border: 0; background: none; padding: 0; width: 42px; height: 42px; border-radius: 11px; cursor: pointer; transition: translate .25s, box-shadow .25s; } .dock img { display: block; width: 100%; height: 100%; border-radius: 11px; object-fit: cover; } .dock button:hover { translate: 0 -4px; } .dock button.on { box-shadow: 0 0 0 2.5px #fff; }
 
+  /* phones: Safari takes the colour under its toolbar from this strip */
+  .lid { display: none; position: fixed; inset: 0 0 auto; height: 16px; z-index: 41; background: var(--bg); pointer-events: none; } .lid.low { inset: auto 0 0; height: 20px; }
+  @media (max-width: 900px) { .lid.on { display: block; } }
+  .skirt { display: none; position: fixed; inset: auto 0 0; z-index: 3; }
+
   /* the rest of the page */
   main { position: relative; z-index: 2; background: var(--bg); max-width: 1520px; margin: 0 auto; padding: clamp(70px, 12vh, 130px) clamp(20px, 4vw, 60px) 0; }
   main section { padding-bottom: clamp(80px, 14vh, 150px); scroll-margin-top: 90px; }
   main section > h2 { color: var(--ink); font-size: clamp(34px, 5vw, 72px); line-height: 1.1; letter-spacing: -.045em; font-weight: 600; margin-bottom: clamp(28px, 5vh, 52px); } [lang="ar"] h2, [lang="ar"] h3, [lang="ar"] h4, [lang="ar"] .ab p { letter-spacing: 0 !important; }
   .ab { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 6vw, 100px); } .ab p:first-child { color: var(--ink); font-size: clamp(20px, 2.1vw, 30px); line-height: 1.5; letter-spacing: -.02em; } .ab b { font-weight: 600; color: var(--ink); } .ab p + p { font-size: 16px; align-self: end; }
   .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: clamp(40px, 7vh, 72px); } .nums b { display: block; color: var(--ink); font-size: clamp(34px, 4.6vw, 68px); letter-spacing: -.05em; line-height: 1.1; font-weight: 600; } .nums span { font-size: 14px; line-height: 1.5; display: block; margin-top: 6px; }
+
+  /* colleagues' words on the main page */
+  .lead1 blockquote { color: var(--ink); font-size: clamp(25px, 3.5vw, 54px); line-height: 1.28; letter-spacing: -.035em; font-weight: 500; max-width: 24em; text-wrap: pretty; } [lang="ar"] .lead1 blockquote { letter-spacing: 0; line-height: 1.55; }
+  #voices figcaption { font-size: 14px; line-height: 1.5; margin-top: 18px; } #voices figcaption b { display: block; color: var(--ink); font-size: 16px; font-weight: 600; } #voices > .btn { margin-top: clamp(28px, 5vh, 48px); }
+  .voices { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 6vw, 100px); margin-top: clamp(44px, 8vh, 84px); } .voices figure { border-top: 1px solid var(--line); padding: 28px 0 36px; display: flex; flex-direction: column; justify-content: space-between; } .voices blockquote { color: var(--ink); font-size: 17px; line-height: 1.65; }
+  .layer .by { font-size: 15px; line-height: 1.55; color: var(--ink); max-width: 21em; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); } .layer .by b { display: block; font-size: 13.5px; font-weight: 600; margin-top: 6px; }
 
   .early { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 1.4vw, 20px); }
   .early article { cursor: pointer; } .early .tile { display: block; border-radius: 24px; overflow: hidden; height: clamp(260px, 25vw, 380px); padding: 26px 18% 0; background: var(--c); } .early video { display: block; width: 100%; aspect-ratio: 540 / 1174; border-radius: 22px; border: 5px solid #07090c; background: #07090c; transition: translate .5s cubic-bezier(.2, .8, .2, 1); } .early article:hover video { translate: 0 -14px; }
@@ -95,7 +106,7 @@
   .modal { position: fixed; inset: 0; z-index: 40; background: var(--panel); translate: 0 102%; border-radius: 40px 40px 0 0; transition: translate .75s cubic-bezier(.76, 0, .24, 1), border-radius .75s; overflow-y: auto; overscroll-behavior: contain; visibility: hidden; }
   .modal.on { translate: 0 0; border-radius: 0; visibility: visible; } .modal:not(.on) { transition: translate .6s cubic-bezier(.76, 0, .24, 1), border-radius .6s, visibility 0s .6s; }
   .modal .box { max-width: 1240px; margin: 0 auto; padding: clamp(64px, 10vh, 100px) clamp(20px, 5vw, 72px) 60px; }
-  .modal .x { position: fixed; top: 18px; inset-inline-end: 18px; z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--x-bg); color: var(--hi); font-size: 17px; cursor: pointer; }
+  .modal .x { position: sticky; top: 18px; display: block; margin: 0 auto -46px; margin-inline-end: 18px; padding: 0; z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--x-bg); color: var(--hi); font-size: 17px; cursor: pointer; }
   .modal .top { display: flex; align-items: center; gap: 18px; } .modal .top img { width: clamp(56px, 7vw, 84px); border-radius: 22%; outline: 1px solid var(--line); outline-offset: -1px; }
   .modal h2 { display: block; font-size: clamp(36px, 6vw, 80px); letter-spacing: -.04em; text-transform: none; line-height: 1; font-weight: 500; color: var(--hi); margin: 0; }
   .modal .sub { color: var(--a); font-weight: 600; font-size: 14px; margin-top: 6px; }
@@ -131,23 +142,31 @@
   .reel figure { scroll-snap-align: start; } .reel video { display: block; box-sizing: content-box; width: calc(100% - 14px); aspect-ratio: 540 / 1174; border-radius: 34px; border: 7px solid #16181f; background: #16181f; box-shadow: 0 24px 40px -24px var(--shadow), 0 0 0 1px var(--line); cursor: pointer; } .reel figcaption { font-size: 12.5px; line-height: 1.45; color: var(--dim); margin-top: 10px; }
   .say { margin-top: 34px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); } .say blockquote { color: var(--ink); font-size: 16px; line-height: 1.6; } .say figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 14px; font-size: 13px; } .say figcaption b { color: var(--ink); font-weight: 600; } .say a { color: var(--a); font-weight: 600; } .say a:hover { text-decoration: underline; } .modal .say { margin-top: 44px; } .modal .say + .say { margin-top: 16px; } .modal .say blockquote { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.5; }
 
-  .end { position: relative; z-index: 2; --bg: #0553b1; background: #0553b1; padding: clamp(70px, 13vh, 150px) clamp(20px, 4vw, 60px) 40px; color: var(--body); }
+  .end { position: relative; z-index: 2; --bg: #0b0e12; background: #0b0e12; padding: clamp(70px, 13vh, 150px) clamp(20px, 4vw, 60px) 40px; color: var(--body); }
   .end .inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 6vw, 100px); align-items: start; }
+  [dir="rtl"] input[type="email"] { text-align: right; } [data-theme="dark"] .end { border-top: 1px solid rgba(255,255,255,.14); }
   .end h2 { font-size: clamp(44px, 7.4vw, 116px); letter-spacing: -.055em; line-height: 1.02; font-weight: 600; color: #fff; margin-bottom: 24px; } .end .acts { margin-top: 28px; }
   form { display: grid; gap: 12px; } form input, form textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px; width: 100%; outline: none; } ::placeholder { color: var(--dim); opacity: 1; } form input:focus, form textarea:focus { border-color: var(--ink); } form textarea { min-height: 130px; resize: vertical; } form .btn { justify-self: start; } .status { font-size: 13px; min-height: 1.4em; } .status.ok { color: var(--ok); }
   .foot { max-width: 1400px; margin: 80px auto 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
+  @media (min-width: 901px) and (max-width: 1020px) { .bar, .bar nav { gap: 15px; } }
   @media (max-width: 900px) {
     .bar nav { display: none; } .bar { height: 60px; gap: 14px; }
-    .stage { --ph: max(100svh - 346px, 250px); } .device { top: calc(176px + var(--ph) / 2); }
-    .layer { display: block; } .layer > div { position: absolute; inset-inline: 20px; padding: 0; } .layer .l { top: 66px; text-align: start; } .layer .l .big { margin: 0; } .layer .l .sub2 { max-width: none; margin: 4px 0 0; font-size: 13.5px; line-height: 1.45; } .layer .l .sub2 b { display: none; }
-    .layer .r { top: calc(204px + var(--ph)); display: flex; align-items: center; gap: 12px; } .layer.color .r .big { font-size: 34px; line-height: 1.1; } .layer .r .sub2 { margin: 0; max-width: none; font-size: 13px; line-height: 1.35; flex: 1; } .layer .r .acts { margin: 0; flex-wrap: nowrap; }
-    .hero .l .big { font-size: min(13vw, 50px); line-height: .98; } .hero .second { display: block; position: static; width: auto; height: auto; clip-path: none; } .hero .l { text-align: left; } .hero .l .sub2, .hero .r > .big { display: none; } .hero .r { flex-wrap: wrap; row-gap: 8px; } .hero .r .sub2 { flex-basis: 100%; } .layer .big br, .hero .open { display: none; } .layer .sub2 .mrole { display: block; font-size: 14px; } [lang="ar"] .layer.color .l .big { line-height: 1.08; }
-    .dock { bottom: 10px; gap: 8px; padding: 6px; border-radius: 18px; } .dock button { width: 36px; height: 36px; border-radius: 10px; } .dock img { border-radius: 10px; }
+    .bar { transition: color .3s; } .bar.solid { backdrop-filter: none; }
+    .track { height: calc(100lvh + var(--n) * 105svh); } .stage { height: 100lvh; --low: 258px; --pw: min(72vw, clamp(200px, calc((100svh - 426px) * .95), 350px)); --ph: calc((var(--pw) - 20px) / .46); }
+    .device { top: calc(176px + (var(--ph) + 20px) / 2); --cut: calc(100svh - 176px - var(--low)); -webkit-mask-image: linear-gradient(#000 calc(var(--cut) - 90px), transparent var(--cut)); mask-image: linear-gradient(#000 calc(var(--cut) - 90px), transparent var(--cut)); clip-path: inset(-6px -6px max(0px, calc(100% - var(--cut))) -6px); }
+    .layer { display: block; text-align: center; } .layer > div, .hero .l, .hero .r { text-align: center; } .layer > div { position: absolute; inset-inline: 20px; padding: 0; }
+    .layer .l { top: 62px; text-align: center; } .layer .l .big, .layer .r .big { margin-inline: auto; } .layer .l .big { height: 60px; line-height: 60px !important; } .layer .l .sub2, .hero .l .sub2[dir] { max-width: 24em; margin: 4px auto 0; font-size: 15px; line-height: 1.4; } .layer.color .l .sub2 b { display: none; }
+    .layer .r { bottom: calc(100lvh - 100svh + 92px); display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 9px; } .layer.color .r .big { font-size: 34px; line-height: 1.2; margin: 0; } .layer .r .sub2 { margin: 0; max-width: none; font-size: 15px; line-height: 1.4; } .layer .r .acts { flex: 0 0 100%; order: 3; justify-content: center; margin: 14px 0 0; }
+    .layer .by { flex: 0 0 100%; order: 2; max-width: none; margin: 4px 0 0; padding: 0; border: 0; font-size: 14px; line-height: 1.4; text-wrap: balance; } .layer .by b { display: inline; font-size: 14px; margin: 0; margin-inline-start: 6px; white-space: nowrap; }
+    [lang="ar"] .layer .by { margin-top: 12px; } .hero .second { position: static; width: auto; height: auto; clip-path: none; } .hero .r > .big, .layer .big br { display: none; } .hero .l .sub2 span { display: none; } .hero .r .sub2 { flex: 0 0 100%; } .layer .sub2 .mrole { display: block; font-size: 15px; font-weight: 400; color: var(--body); max-width: 23em; margin: 0 auto 8px; text-wrap: balance; }
+    .voices { grid-template-columns: minmax(0, 1fr); } .voices blockquote { font-size: 16px; } .voices figure { padding: 22px 0 26px; }
+    .dock { bottom: calc(100lvh - 100svh + 24px); gap: 8px; padding: 6px; border-radius: 18px; } .dock button { width: 36px; height: 36px; border-radius: 10px; } .dock img { border-radius: 10px; }
     .ab, .item, .sk, .end .inner, .modal .cols { grid-template-columns: minmax(0, 1fr); } .item, .sk { gap: 12px; } .nums { grid-template-columns: 1fr 1fr; }
     .early { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; scrollbar-width: none; } .early article { flex: 0 0 58vw; scroll-snap-align: start; } .early .tile { height: 78vw; }
     .shots img { height: 56vh; } .chs, .chs.three, .tale.clip { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr; gap: 16px; } .phone { position: static; width: min(260px, 72vw); margin: 0 auto; } .reel, .reel[style*="--n"] { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 58vw; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
   }
+  @media (max-width: 900px) and (max-height: 610px) { .hero .mrole { display: none !important; } .stage { --low: 204px; } .layer .by { display: none; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
 </style>
 <script type="importmap">{ "imports": { "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/+esm", "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollTrigger/+esm" } }</script>
@@ -156,17 +175,18 @@
 <div class="swap" id="swap"><span id="swapWord"></span></div>
 <header class="bar" id="bar">
   <a class="me" href="#top">Haitham Ahmed</a>
-  <nav id="nav"><a href="#projects" data-ar="المشاريع">Projects</a><a href="#about" data-ar="نبذة">About</a><a href="#experience" data-ar="الخبرة">Experience</a><a href="#skills" data-ar="المهارات">Skills</a><a href="#contact" data-ar="تواصل">Contact</a></nav>
+  <nav id="nav"><a href="#projects" data-ar="المشاريع">Projects</a><a href="#people" data-ar="التوصيات">Recommendations</a><a href="#about" data-ar="نبذة">About</a><a href="#experience" data-ar="الخبرة">Experience</a><a href="#skills" data-ar="المهارات">Skills</a><a href="#contact" data-ar="تواصل">Contact</a></nav>
   <button class="txt" id="lang">العربية</button>
   <button class="tg" id="theme" onclick="flipTheme()"><i><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></i></button>
   <a class="btn main" href="Haitham_Ahmed_CV.pdf" download>CV</a>
 </header>
 
+<div class="skirt" id="skirt" aria-hidden="true"></div>
 <div class="track" id="top">
   <div class="stage" id="stage">
     <div class="layer hero" dir="ltr">
       <div class="l"><h1 class="big">Haitham<span class="second"> Ahmed</span></h1><div class="sub2" data-dir><b>Senior Flutter Developer · Mobile Lead</b><span data-ar="5 سنوات في بناء وقيادة تطبيقات iOS و Android للسوق السعودي.">5 years building and leading iOS and Android apps for the Saudi market.</span></div></div>
-      <div class="r"><span class="big" aria-hidden="true">Ahmed</span><div class="sub2" data-dir><b class="mrole">Senior Flutter Developer · Mobile Lead</b><span class="open"><i></i><span data-ar="متاح لفرص جديدة">Open to new roles</span></span></div><div class="acts"><a class="btn main" href="Haitham_Ahmed_CV.pdf" download data-ar="تنزيل السيرة الذاتية <span class='dl'><svg viewBox='0 0 24 24' fill='none' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5v14M6 13l6 6 6-6'/></svg></span>">Download CV <span class='dl'><svg viewBox='0 0 24 24' fill='none' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5v14M6 13l6 6 6-6'/></svg></span></a><a class="btn" href="#contact" data-ar="تواصل معي">Contact me</a></div></div>
+      <div class="r"><span class="big" aria-hidden="true">Ahmed</span><div class="sub2" data-dir><b class="mrole" data-ar="5 سنوات في بناء وقيادة تطبيقات iOS و Android للسوق السعودي.">5 years building and leading iOS and Android apps for the Saudi market.</b><span class="open"><i></i><span data-ar="متاح لفرص جديدة">Open to new roles</span></span></div><div class="acts"><a class="btn main" href="Haitham_Ahmed_CV.pdf" download data-ar="تنزيل السيرة الذاتية <span class='dl'><svg viewBox='0 0 24 24' fill='none' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5v14M6 13l6 6 6-6'/></svg></span>">Download CV <span class='dl'><svg viewBox='0 0 24 24' fill='none' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5v14M6 13l6 6 6-6'/></svg></span></a><a class="btn" href="#contact" data-ar="تواصل معي">Contact me</a></div></div>
     </div>
     <div id="layers"></div>
     <button class="device" id="device"><span class="screen" id="screen"></span></button>
@@ -175,6 +195,10 @@
 </div>
 
 <main>
+  <section id="people">
+    <h2 data-ar="ماذا يقول من عملت معهم">What my colleagues say</h2>
+    <div id="voices"></div>
+  </section>
   <section id="about">
     <h2 data-ar="نبذة">About</h2>
     <div class="ab"><p data-ar="Senior Flutter Developer بخبرة <b>5 سنوات</b> في بناء تطبيقات iOS و Android للسوق السعودي. خبرة في <b>Clean Architecture</b> و <b>BLoC</b> و REST APIs وبوابات الدفع والشات اللحظي وأمان التطبيقات.">Senior Flutter Developer with <b>5 years</b> of experience building iOS and Android apps for the Saudi market. Experienced in <b>Clean Architecture</b>, <b>BLoC</b>, REST APIs, payment gateways, real-time chat and app security.</p>
@@ -185,10 +209,9 @@
         <div><b data-n="13" data-s="K+">13K+</b><span data-ar="تحميل لتطبيق Fitpod">Fitpod downloads</span></div>
         <div><b data-n="4" data-s="">4</b><span data-ar="مطوّرين درّبتهم">developers I mentored</span></div>
       </div>
-    <div id="homeSay"></div>
   </section>
   <section id="earlier"><h2 data-ar="أعمال سابقة">Earlier work</h2><div class="early" id="early"></div></section>
-  <section id="experience"><h2 data-ar="الخبرة">Experience</h2><div id="xp"></div><a class="btn more" href="Haitham_Ahmed_CV.pdf" target="_blank" rel="noopener"><span data-ar="عرض السيرة الذاتية كاملة">View full CV</span> <span>↗</span></a></section>
+  <section id="experience"><h2 data-ar="الخبرة">Experience</h2><div id="xp"></div><a class="btn more" href="Haitham_Ahmed_CV.pdf" target="_blank" rel="noopener"><span data-ar="عرض السيرة الذاتية كاملة">View full CV</span> <span>↗︎</span></a></section>
   <section id="skills"><h2 data-ar="المهارات">Skills</h2><div id="sk"></div><div class="chs how" id="how"></div></section>
 </main>
 
@@ -216,6 +239,7 @@
   <div class="foot"><span>© 2026 Haitham Ahmed</span><span>Senior Flutter Developer · Mobile Lead</span></div>
 </section>
 
+<div class="lid"></div><div class="lid low"></div>
 <div class="modal" id="modal" aria-hidden="true"><button class="x" id="modalX" aria-label="Close">✕</button><div class="box" id="modalBox"></div></div>
 
 <script>
@@ -301,7 +325,7 @@ const HOW = [
   [["How I choose an architecture", "كيف أختار المعمارية"], ["Small and fast-moving apps get feature-first MVVM: each feature has its repo, Cubit and views, with GetIt and GoRouter. It is quick to build and easy for one or two developers, as in Fitpod, MskCare, Laundry Locker and Mufead. Large apps that will live for years get Clean Architecture: data, domain and presentation layers with use cases, and tests that fail when a layer rule is broken, as in both Daar apps.", "التطبيقات الصغيرة والسريعة أبنيها بـ MVVM مقسّمة حسب الخاصية: لكل خاصية repo و Cubit وشاشات، مع GetIt و GoRouter. سريعة في البناء وسهلة لمطوّر أو اثنين، كما في Fitpod و MskCare و Laundry Locker و Mufead. والتطبيقات الكبيرة التي ستعيش سنوات أبنيها بـ Clean Architecture: طبقات data و domain و presentation مع use cases، واختبارات تفشل عند كسر قاعدة في الطبقات، كما في تطبيقي Daar."]],
   [["Mentoring", "التدريب"], ["I mentored 4 Flutter developers with a weekly meeting and code reviews. Together we built a training app on the same architecture I use in my own work.", "درّبت 4 مطوّري Flutter باجتماع أسبوعي ومراجعة للكود، وبنينا معًا تطبيقًا تدريبيًا بنفس المعمارية التي أستخدمها في عملي."]],
 ];
-const chips = (a, open = []) => (a.length + open.length ? `<div class="chips">${open.map((id) => `<i data-open="${id}">${PJ.find((p) => p.id === id).n} ↗</i>`).join("")}${a.map((c) => `<i>${c}</i>`).join("")}</div>` : "");
+const chips = (a, open = []) => (a.length + open.length ? `<div class="chips">${open.map((id) => `<i data-open="${id}">${PJ.find((p) => p.id === id).n} ↗︎</i>`).join("")}${a.map((c) => `<i>${c}</i>`).join("")}</div>` : "");
 const shot = (p, i) => `assets/${p.id}-${i}.${p.ext}`;
 /* stage: one state per app. v = which clip plays, n = the one number (or word) worth remembering */
 const ST = [
@@ -321,14 +345,14 @@ $("screen").innerHTML = ST.map((s) => `<video src="assets/${s.id}-motion-${s.v}.
 const vids = [...$("screen").children];
 
 function render() {
-  $("layers").innerHTML = ST.map((s) => { const p = byId(s.id); return `<div class="layer color" style="--bg:${s.bg}"><div class="l"><h2 class="big">${p.n.replace(" ", " <br>")}</h2><div class="sub2"><b>${L(...p.sub).split(" · ")[0]}</b>${L(...p.d)}</div></div><div class="r"><span class="big">${L(...s.n)}</span><div class="sub2">${L(...s.l)}</div><div class="acts"><button class="btn main" data-open="${s.id}">${L("View project", "شاهد المشروع")}</button></div></div></div>`; }).join("");
+  $("layers").innerHTML = ST.map((s) => { const p = byId(s.id); return `<div class="layer color" style="--bg:${s.bg}"><div class="l"><h2 class="big">${p.n.replace(" ", " <br>")}</h2><div class="sub2"><b>${L(...p.sub).split(" · ")[0]}</b>${L(...p.d)}</div></div><div class="r"><span class="big">${L(...s.n)}</span><div class="sub2">${L(...s.l)}</div><div class="acts"><button class="btn main" data-open="${s.id}">${L("View project", "شاهد المشروع")}</button></div>${shortHtml(s.id)}</div></div>`; }).join("");
   $("dock").innerHTML = ST.map((s, i) => `<button data-go="${i + 1}" aria-label="${byId(s.id).n}" title="${byId(s.id).n}"><img src="${iconSrc(byId(s.id))}" alt=""></button>`).join("");
   $("early").innerHTML = Object.keys(OLD).map(byId).map((p) => { const [v, c] = OLD[p.id]; return `<article data-open="${p.id}" tabindex="0" role="button"><span class="tile" style="--c:${c}"><video src="assets/${p.id}-motion-${v}.mp4" poster="assets/${p.id}-motion-${v}.jpg" muted loop playsinline preload="none"></video></span><h3>${p.n}</h3><p>${L(...p.d)}</p></article>`; }).join("");
   $("early").querySelectorAll("article").forEach((a) => { const v = a.querySelector("video"); a.onpointerenter = () => still.matches || v.play().catch(() => {}); a.onpointerleave = () => v.pause(); });
   $("xp").innerHTML = XP.map((x) => `<article class="item"><div><h3>${x.co === "Freelance" ? L("Freelance", "عمل حر") : x.co}</h3><div class="when">${L(...x.when)}</div></div><div><div class="role">${L(...x.role)}</div>${x.where[0] ? `<div class="where">${L(...x.where)}</div>` : ""}${x.note ? `<div class="where">${L(...x.note)}</div>` : ""}<ul>${x.pts.map((p) => `<li>${L(...p)}</li>`).join("")}</ul>${chips(x.chips, x.open)}</div></article>`).join("");
   $("sk").innerHTML = SK.map(([t, a]) => `<div class="sk"><h3>${L(...t)}</h3><p>${a.map((c) => `<bdi>${c}</bdi>`).join(L(", ", "، "))}</p></div>`).join("");
   $("how").innerHTML = HOW.map(([h, t]) => `<div><h4>${L(...h)}</h4><p>${L(...t)}</p></div>`).join("");
-  $("homeSay").innerHTML = sayHtml("daar", true);
+  $("voices").innerHTML = voicesHtml();
   document.querySelectorAll("[data-dir]").forEach((e) => (e.dir = ar ? "rtl" : "ltr"));
   fit(); draw(true);
 }
@@ -337,7 +361,7 @@ function render() {
 function fit() {
   const small = innerWidth <= 900;
   stage.querySelectorAll(".layer").forEach((la) => {
-    const max = small ? 50 : Math.min(innerWidth * .098, innerHeight * .2), sides = [...la.children];
+    const max = small ? 58 : Math.min(innerWidth * .098, innerHeight * .2), sides = [...la.children];
     la.style.setProperty("--fs", max + "px");
     const k = Math.min(1, ...(small ? sides.slice(0, 1) : sides).map((s) => s.clientWidth / s.querySelector(".big").offsetWidth));
     la.style.setProperty("--fs", Math.floor(max * k) + "px");
@@ -345,7 +369,7 @@ function fit() {
 }
 
 /* scroll position -> which app, and how far its colour has spread from the phone */
-const FROM = .35, TO = .85; let act = -1, shownVid = -1;
+const FROM = .35, TO = .85; let act = -1, shownVid = -1, covered = false;
 const span = () => (track.offsetHeight - stage.offsetHeight) / ST.length;
 function draw(force) {
   const y = scrollY - track.offsetTop, p = Math.max(0, Math.min(ST.length, y / span())), base = Math.min(ST.length - 1, Math.floor(p)), k = p - base;
@@ -356,6 +380,14 @@ function draw(force) {
   const now = base + (f > 0 ? 1 : 0), inStage = y < track.offsetHeight - 60;
   bar.classList.toggle("white", inStage && (f > 0 ? (e * R > cy + 10 || base > 0) : base > 0)); bar.classList.toggle("solid", !inStage);
   if (now !== act || force) { act = now; document.querySelectorAll("#dock button").forEach((b, i) => { b.classList.toggle("on", i + 1 === act); b.setAttribute("aria-current", i + 1 === act); }); const s = ST[Math.max(0, act - 1)]; d.setAttribute("aria-label", L("View project: ", "شاهد المشروع: ") + byId(s.id).n); d.dataset.open = s.id; }
+  /* Safari shows the page's own colour behind the status bar and its toolbar, so it follows the app on screen */
+  const low = f === 1 || e * R > innerHeight - 10 - cy ? now : base, over = f === 1 || e * R > cy + 10 ? now : base, tint = !covered && inStage && over > 0 ? ST[over - 1].bg : "", pinned = !covered && y <= track.offsetHeight - h + 2, root = pinned ? tint : $("contact").getBoundingClientRect().top < 1 ? "#0b0e12" : "";
+  if (root !== draw.tint || force) { draw.tint = root; document.documentElement.style.backgroundColor = document.body.style.backgroundColor = root; $("tc").content = root || getComputedStyle(document.body).backgroundColor; }
+  const small = innerWidth <= 900, page = getComputedStyle(document.documentElement).getPropertyValue("--bg"), col = (i) => i > 0 ? ST[i - 1].bg : page;
+  bar.style.backgroundColor = small ? tint || page : ""; bar.style.backgroundImage = small && pinned && f > 0 && f < 1 ? `radial-gradient(circle at 50% ${cy}px, ${col(now)} ${e * R}px, ${col(base)} ${e * R + 1}px)` : "";
+  const gap = innerHeight - $("dock").getBoundingClientRect().bottom - 3;
+  $("skirt").style.cssText = small && pinned && gap > 12 ? `display:block;height:${gap}px;background:${f > 0 && f < 1 ? `radial-gradient(circle at 50% ${cy - innerHeight + gap}px, ${col(now)} ${e * R}px, ${col(base)} ${e * R + 1}px) ` : ""}${col(low)}` : "";
+  draw.f = f; draw.base = base; draw.y = y;
   play(Math.max(0, act - 1), y < track.offsetHeight - 200);
 }
 function play(i, visible) {
@@ -363,9 +395,18 @@ function play(i, visible) {
   if (i !== shownVid) { vids.forEach((v, j) => { v.className = j === i ? "on" : j < i ? "past" : ""; if (j !== i) v.pause(); }); vids[i].currentTime = 0; if (vids[i + 1]) vids[i + 1].preload = "metadata"; shownVid = i; }
   if (run && vids[i].paused) vids[i].play().catch(() => {}); else if (!run && !vids[i].paused) vids[i].pause();
 }
+new MutationObserver(() => draw(true)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+/* an open project page owns the screen: hand the bars back to the page colour once it has slid up. Safari ignores layers that fill the screen, so two thin strips (.lid) carry the colour */
+let cover = 0; new MutationObserver(() => { const on = $("modal").classList.contains("on"); clearTimeout(cover); cover = setTimeout(() => { covered = on; document.querySelectorAll(".lid").forEach((e) => e.classList.toggle("on", on)); draw(true); }, on ? 700 : 0); }).observe($("modal"), { attributes: true, attributeFilter: ["class"] });
 let tick = 0; const ask = () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; draw(); }); };
 addEventListener("scroll", ask, { passive: true }); document.addEventListener("visibilitychange", ask);
 addEventListener("resize", () => { fit(); draw(); }); document.fonts?.ready.then(() => { fit(); draw(); });
+let rest = 0, touching = false;
+addEventListener("touchstart", () => { touching = true; clearTimeout(rest); }, { passive: true });
+addEventListener("touchend", () => { touching = false; settle(); }, { passive: true });
+function settle() { clearTimeout(rest); rest = setTimeout(() => { if (touching || still.matches || covered || opened) return; const f = draw.f;
+  if (f > 0 && f < 1 && draw.y >= 0 && draw.y < track.offsetHeight - stage.offsetHeight) go(draw.base + (f < .5 ? 0 : 1)); }, 160); }
+addEventListener("scroll", settle, { passive: true });
 const go = (i) => scrollTo({ top: track.offsetTop + span() * i, behavior: still.matches ? "auto" : "smooth" });
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) return go(+b.dataset.go); if (e.target.closest('a[href="#projects"]')) { e.preventDefault(); go(1); } });
 const links = [...document.querySelectorAll("#nav a")];
@@ -755,8 +796,19 @@ const SAY = {
 };
 SAY.mskcare = SAY.fitpod;
 const SAYS = "https://www.linkedin.com/in/haitham-ahmed-a4626a19b/details/recommendations/";
-function sayHtml(id, one) { const qs = SAY[id]; return qs ? (one ? qs.slice(0, 1) : qs).map((q) => `<figure class="say"><blockquote>${L("“" + q[2][0] + "”", "«" + q[2][1] + "»")}</blockquote><figcaption><span><b>${q[0]}</b> · ${L(...q[1])}</span><a href="${SAYS}" target="_blank" rel="noopener">${L("On LinkedIn", "الأصل بالإنجليزية على LinkedIn")} ↗</a></figcaption></figure>`).join("") : ""; }
-const linksHtml = (p) => (p.links.length ? `<div class="acts" style="margin-top:22px">${p.links.map(([t, u], i) => `<a class="btn mag${i ? "" : " main"}" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join("")}</div>` : "");
+function sayHtml(id, one) { const qs = SAY[id]; return qs ? (one ? qs.slice(0, 1) : qs).map((q) => `<figure class="say"><blockquote>${L("“" + q[2][0] + "”", "«" + q[2][1] + "»")}</blockquote><figcaption><span><b>${q[0]}</b> · ${L(...q[1])}</span><a href="${SAYS}" target="_blank" rel="noopener">${L("On LinkedIn", "الأصل بالإنجليزية على LinkedIn")} ↗︎</a></figcaption></figure>`).join("") : ""; }
+/* One recommendation per person for the main page, and a few of their words beside each project. Both point into SAY. */
+const VOICES = [["mskcare", 0], ["daar", 0], ["mufead", 2], ["mufead", 1], ["laundry", 0], ["mufead", 0], ["laundry", 1]];
+const SHORT = {"daar": [0, "he is clear about what he needs from an API and raises problems early", "واضح فيما يحتاجه من الـ API وينبّه للمشاكل مبكرًا"], "mufead": [1, "He is organized, direct and reliable.", "منظّم وواضح ويُعتمد عليه."], "fitpod": [1, "what he built in Flutter matched what we agreed on", "وما بناه بـ Flutter طابق ما اتفقنا عليه"], "laundry": [0, "He planned the work, set the timeline and guided me through my part of it.", "خطط للعمل وحدّد الجدول الزمني ووجّهني في الجزء الخاص بي."], "mskcare": [0, "He treats every project as if it were his own", "يتعامل مع كل مشروع كأنه مشروعه"]};
+const quoted = (en, a) => L("“" + en + "”", "«" + a + "»");
+function voicesHtml() {
+  const who = (q) => `<figcaption><b>${q[0]}</b>${L(...q[1])}</figcaption>`, [lead, ...rest] = VOICES.map(([id, i]) => SAY[id][i]);
+  return `<figure class="lead1"><blockquote>${quoted(...lead[2]).split(" ").map((w) => `<span class="w">${w}</span>`).join(" ")}</blockquote>${who(lead)}</figure>
+    <div class="voices">${rest.map((q) => `<figure><blockquote>${quoted(...q[2])}</blockquote>${who(q)}</figure>`).join("")}</div>
+    <a class="btn" href="${SAYS}" target="_blank" rel="noopener">${L("Read them on LinkedIn", "النص الأصلي بالإنجليزية على LinkedIn")} ↗︎</a>`;
+}
+function shortHtml(id) { const s = SHORT[id]; return s ? `<p class="by">${quoted(s[1], s[2])}<b>${SAY[id][s[0]][0]}</b></p>` : ""; }
+const linksHtml = (p) => (p.links.length ? `<div class="acts" style="margin-top:22px">${p.links.map(([t, u], i) => `<a class="btn mag${i ? "" : " main"}" href="${u}" target="_blank" rel="noopener">${t} ↗︎</a>`).join("")}</div>` : "");
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const vidHtml = (src, poster, alt) => `<video src="${src}" poster="${poster}" muted loop playsinline preload="none" aria-label="${alt}"${calm() ? " controls" : ""} onclick="this.paused ? this.play() : this.pause()"></video>`;
 const clipHtml = (c) => (c ? `<figure class="phone">${vidHtml(c.src, c.poster, L(...c.alt))}<figcaption>${L(...c.cap)}</figcaption></figure>` : "");
@@ -820,11 +872,15 @@ $("form").onsubmit = sendForm;
 /* language */
 document.querySelectorAll("[data-ar]").forEach((el) => (el.dataset.en = el.innerHTML));
 document.querySelectorAll("[data-ph-ar]").forEach((el) => (el.dataset.phEn = el.placeholder));
+/* Safari keeps the sideways row at its old edge when the direction flips, so the last app would show first */
+function rowStart() { const row = $("early"), go = () => (row.scrollLeft = 0); row.style.scrollSnapType = "none"; go(); requestAnimationFrame(() => { go(); requestAnimationFrame(() => { go(); row.style.scrollSnapType = ""; }); }); }
+/* after the curtain, show the strips for a moment so Safari picks up the page colour again */
+function recolour() { if (covered) return; const ls = [...document.querySelectorAll(".lid")]; ls.forEach((e) => { e.style.background = draw.tint || "var(--bg)"; e.classList.add("on"); }); setTimeout(() => ls.forEach((e) => { e.style.background = ""; e.classList.toggle("on", covered); }), 400); }
 function swapLang() {
   ar = !ar; document.documentElement.dir = ar ? "rtl" : "ltr"; document.documentElement.lang = ar ? "ar" : "en";
   document.querySelectorAll("[data-ar]").forEach((el) => (el.innerHTML = ar ? el.dataset.ar : el.dataset.en));
   document.querySelectorAll("[data-ph-ar]").forEach((el) => (el.placeholder = ar ? el.dataset.phAr : el.dataset.phEn));
-  $("lang").textContent = ar ? "English" : "العربية"; $("status").textContent = ""; render(); if (opened) reopen();
+  $("lang").textContent = ar ? "English" : "العربية"; $("status").textContent = ""; render(); rowStart(); if (opened) reopen();
   try { localStorage.setItem("lang", ar ? "ar" : "en"); } catch {}
 }
 /* language switch: a curtain rises with the new language's name, the page flips under it, then it lifts */
@@ -835,7 +891,7 @@ $("lang").onclick = () => {
   busy = true; $("swapWord").textContent = ar ? "English" : "العربية";
   cur.className = "swap in";
   setTimeout(() => { swapLang(); scrollTo({ top: scrollY, behavior: "instant" }); cur.className = "swap in out"; }, 750);
-  setTimeout(() => { cur.className = "swap"; busy = false; }, 1500);
+  setTimeout(() => { cur.className = "swap"; busy = false; recolour(); }, 1500);
 };
 render();
 /* open in the language from ?lang=ar or the visitor's last choice */
@@ -852,6 +908,9 @@ function sections(gsap, ScrollTrigger) {
     gsap.set(els, { opacity: 0, ...from });
     ScrollTrigger.batch(els, { start: "top 90%", once: true, onEnter: (b) => gsap.to(b, { opacity: 1, x: 0, y: 0, rotationX: 0, rotationY: 0, duration: 1, ease: "power3.out", stagger, overwrite: true, clearProps: "opacity,transform" }) }); };
   enter("main section > h2, .end h2", { y: 70 });
+  /* the first recommendation comes into focus word by word as it is read; looked up live, so a language switch keeps working */
+  ScrollTrigger.create({ trigger: ".lead1", start: "top 88%", end: "top 38%", onUpdate: (s) => focusWords(s.progress), onRefresh: (s) => focusWords(s.progress) });
+  function focusWords(p) { const ws = document.querySelectorAll(".lead1 .w"); ws.forEach((w, i) => (w.style.opacity = Math.max(0.2, Math.min(1, p * (ws.length + 6) - i) / 1))); }
   enter("#nums > div", { y: 50 });
   enter("#early article", { y: 70, rotationY: -35, transformPerspective: 900 }, 0.09);
   enter("#xp .item, #sk .sk, #how > div", { y: 46 });
